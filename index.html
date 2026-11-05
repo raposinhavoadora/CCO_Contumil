@@ -25,7 +25,7 @@
   --bad: #ff4848;           /* occupied / stop / alarm */
   --fault: #ff9a1f;
   --radio: #b48cff;
-  --c-urb: #3fd08a; --c-reg: #5aa9ff; --c-ld: #ff7ad1; --c-int: #ffd23a; --c-merc: #d7955a; --c-esp: #c3a6ff; --c-soc: #f4f7fa;
+  --c-urb: #3fd08a; --c-reg: #5aa9ff; --c-ir: #8fa8ff; --c-ld: #ff7ad1; --c-int: #ffd23a; --c-ave: #a678e8; --c-avlo: #d66bd8; --c-iry: #ff6f7d; --c-avcp: #2cc7b8; --c-not: #7d8cff; --c-esp: #b8e07a; --c-merc: #d7955a; --c-vac: #9aa5b1; --c-soc: #f4f7fa;
   --f-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --f-body: 'Barlow', 'Segoe UI', system-ui, sans-serif;
   --f-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
@@ -61,7 +61,8 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .main { display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
 .wall { position: relative; min-width: 0; min-height: 0; background: var(--wall); }
 #cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
-.desks { position: absolute; top: 10px; left: max(10px, env(safe-area-inset-left, 0px)); display: flex; gap: 6px; flex-wrap: wrap; }
+.desks { position: absolute; top: 10px; left: max(10px, env(safe-area-inset-left, 0px)); right: 10px; display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+.desk { flex: none; }
 .desk { background: rgba(11,17,25,.88); border: 1px solid var(--line); border-radius: 4px; padding: 4px 9px; cursor: pointer; font-family: var(--f-display); font-size: 13px; letter-spacing: .05em; color: var(--ink-dim); display: flex; gap: 7px; align-items: center; }
 .desk:hover { color: var(--ink); border-color: var(--ip); }
 .desk i { font-style: normal; font-family: var(--f-mono); font-size: 10px; padding: 1px 5px; border-radius: 3px; }
@@ -95,8 +96,9 @@ table.fixed { table-layout: fixed; }
 tr.row { cursor: pointer; } tr.row:hover td { background: var(--panel-2); } tr.sel td { background: #0f2830; }
 tr.future td { color: var(--ink-faint); }
 .tag { display: inline-block; font-family: var(--f-mono); font-size: 10px; padding: 0 4px; border-radius: 3px; color: #04070c; font-weight: 600; }
-.urb { background: var(--c-urb); } .reg { background: var(--c-reg); } .ld { background: var(--c-ld); } .int { background: var(--c-int); } .merc { background: var(--c-merc); }
-.esp { background: var(--c-esp); } .soc { background: var(--c-soc); }
+.urb { background: var(--c-urb); } .reg { background: var(--c-reg); } .ir { background: var(--c-ir); } .ld { background: var(--c-ld); } .int { background: var(--c-int); } .ave { background: var(--c-ave); }
+.avlo { background: var(--c-avlo); } .iry { background: var(--c-iry); } .avcp { background: var(--c-avcp); } .not { background: var(--c-not); } .esp { background: var(--c-esp); }
+.merc { background: var(--c-merc); } .vac { background: var(--c-vac); } .soc { background: var(--c-soc); }
 .late { color: var(--warn); } .vlate { color: var(--bad); } .ontime { color: var(--ok); }
 .sec { font-family: var(--f-display); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: 12px 0 6px; }
 .card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
@@ -139,6 +141,7 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
 .deskpick input { grid-row: span 2; margin-top: 4px; accent-color: var(--warn); }
 .deskpick b { font-family: var(--f-display); font-size: 17px; letter-spacing: .03em; }
 .deskpick small { color: var(--ink-faint); font-size: 12px; }
+.deskpick h4 { grid-column: 1 / -1; margin: 8px 0 0; font-family: var(--f-display); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ip); font-weight: 600; }
 .scnpick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 4px; }
 .scnpick label { display: grid; gap: 3px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; cursor: pointer; }
 .scnpick label:has(input:checked) { border-color: var(--ip); background: #0f2830; }
@@ -174,7 +177,7 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
 <body>
 <div class="app">
   <header class="top">
-    <div class="brand"><b>CCO Contumil</b><span>Infraestruturas de Portugal · Comando de Circulação</span></div>
+    <div class="brand"><b>CCO Contumil</b><span>Comando de Circulação · Porto e Norte · horizonte 2030</span></div>
     <div class="clock" id="clock">05:30:00</div>
     <div class="seg" id="speeds" role="group" aria-label="Velocidade da simulação"></div>
     <div class="kpis" id="kpis"></div>
@@ -194,18 +197,13 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
         <button data-tab="train">Horário</button>
         <button data-tab="graph">Gráfico</button>
         <button data-tab="log">Registo <em id="alarms" hidden>0</em></button>
-        <button data-tab="help">Guia</button>
+        <button data-tab="help">Ajuda</button>
       </nav>
       <div class="pane" id="p-trains"></div>
       <div class="pane" id="p-train" hidden></div>
       <div class="pane" id="p-graph" hidden>
         <div class="filters">
-          <select id="gcor" aria-label="Linha">
-            <option value="MINHO">Linha do Minho · Porto–Valença</option>
-            <option value="BRAGA">Ramal de Braga · Porto–Braga</option>
-            <option value="GUIM">Linha de Guimarães · Porto–Guimarães</option>
-            <option value="DOURO">Linha do Douro · Porto–Régua</option>
-          </select>
+          <select id="gcor" aria-label="Linha"></select>
         </div>
         <canvas id="graph"></canvas>
         <p class="sec">Traço fino = horário previsto · traço grosso = marcha real</p>
@@ -222,12 +220,12 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
 <div class="ov" id="start">
   <div class="sheet">
     <div class="eyebrow" id="startEyebrow">Escolha o turno</div>
-    <h1>Centro de Comando Operacional de Contumil</h1>
-    <p>É o operador de circulação das linhas do Minho, Douro, Guimarães, do Ramal de Braga e da linha de mercadorias de Leixões. Estabeleça itinerários de sinal a sinal, planeie os cruzamentos em via única, dê marcha aos especiais e ao Socorro, e mantenha o horário.</p>
+    <h1>Centro de Comando Operacional de Contumil · 2030</h1>
+    <p>O Porto e o Norte com a nova linha de alta velocidade: Gaia (Devesas, General Torres e Santo Ovídio), a nova ponte sobre o Douro, Campanhã com quatro linhas novas, a passagem inferior e a Linha de Leixões duplicada até Leça do Balio, o Aeroporto, Nine, Braga AV e Valença AV até Vigo. Mais as linhas do Minho, Douro e Guimarães, o Ramal de Braga e as novas concordâncias de Ermesinde, Lousado e Nine. AV da Renfe, CP e Iryo, InterRegionais, urbanos para o Aeroporto, comboios noturnos para Madrid, Barcelona, Salamanca e Paris, e mercadorias da Medway, Takargo, Captrain e Renfe Mercancías.</p>
     <p class="sec">Turno</p>
     <div class="scnpick" id="scnpick"></div>
     <p class="sec">Mesas em comando manual</p>
-    <p>As restantes ficam em ARS, que estabelece itinerários pela ordem do horário. Pode alternar qualquer mesa durante o turno.</p>
+    <p>As restantes ficam em ARS, que estabelece os itinerários pela ordem do horário. Pode alternar qualquer mesa durante o turno com os botões no topo do quadro.</p>
     <div class="deskpick" id="deskpick"></div>
     <div class="opts">
       <label><input type="checkbox" id="optFaults" checked> Avarias aleatórias (circuitos de via, agulhas e material circulante)</label>
@@ -244,7 +242,6 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
     <div class="btns"><button class="btn pri" id="again">Novo turno</button><button class="btn" id="keep">Continuar a observar</button></div>
   </div>
 </div>
-
 <script>
 'use strict';
 // ─────────────────────────────────────────────────────────────────────────────
@@ -256,7 +253,7 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
 // travelling away from Porto (rightwards on the diagram).
 // ─────────────────────────────────────────────────────────────────────────────
 const DX = 12, CX = 14;
-const NET = { nodes: [], edges: [], signals: [], st: {}, halts: [], loc: {}, bounds: {}, points: [] };
+const NET = { nodes: [], edges: [], signals: [], st: {}, halts: [], loc: {}, bounds: {}, points: [], lines: [] };
 
 function mkNode(x, y, km, o) {
   const n = Object.assign({ id: NET.nodes.length, x, y, km, edges: [], type: 'joint' }, o || {});
@@ -316,7 +313,7 @@ function station(sp) {
     const y = st.y + t.dy;
     const W = mkNode(xw, y, st.km), E = mkNode(xe, y, st.km);
     const e = mkEdge(W, E, t.len, { v: t.v || (t.main ? st.vt : 60), st: st.id, plat: t.p || null, tname: t.n || String(i + 1), stTrack: true,
-      main: !!t.main, term: !!t.term, depot: !!t.depot });
+      main: !!t.main, term: !!t.term, depot: !!t.depot, av: !!t.av });
     st.tracks.push({ W, E, e, y, i, len: t.len, p: t.p || null, n: t.n || String(i + 1) });
   });
   st.half = Math.max(...st.tr.map(t => t.len)) / 2 + 150;
@@ -369,11 +366,12 @@ function track(nA, nB, via, kmA, kmB, L, cuts, o) {
     const pts = [[nodes[i].x, nodes[i].y]];
     for (let k = 1; k < path.length - 1; k++) { const f = cum[k] / tot; if (f > fr[i] && f < fr[i + 1]) pts.push(path[k]); }
     pts.push([nodes[i + 1].x, nodes[i + 1].y]);
-    edges.push(mkEdge(nodes[i], nodes[i + 1], L * (fr[i + 1] - fr[i]), { v: o.v, pts: pts.length > 2 ? pts : null, line: o.line, under: !!o.under }));
+    edges.push(mkEdge(nodes[i], nodes[i + 1], L * (fr[i + 1] - fr[i]), { v: o.v, pts: pts.length > 2 ? pts : null, line: o.line, under: !!o.under, tunnel: !!o.tunnel, lav: !!o.lav, ab: o.ab }));
   }
   return { nodes, edges, fr, path, cum, tot };
 }
 function addHalts(trks, halts, kmA, kmB, L) {
+  const out = [];
   for (const h of halts || []) {
     const f = (h.km - kmA) / (kmB - kmA);
     const rec = { id: 'h_' + h.n.replace(/\W/g, ''), name: h.n, km: h.km, marks: [], x: 0, y: 0 };
@@ -385,20 +383,26 @@ function addHalts(trks, halts, kmA, kmB, L) {
       }
     });
     NET.halts.push(rec); NET.loc[rec.id] = { id: rec.id, name: h.n, km: h.km, type: 'halt', rec };
+    out.push({ id: rec.id, km: h.km });
   }
+  return out;
 }
+// every line between two places, with its chainage and halts: the timetable builds its running times from these
+function recLine(a, b, kmA, kmB, halts, o) { NET.lines.push({ a, b, kmA, kmB, halts: halts || [], v: o.v || 100 }); }
 let autoN = 100;
-function lineLen(A, B, o) { return o.len || Math.max(500, Math.abs(B.km - A.km) * 1000 - A.half - B.half); }
+function lineLen(A, B, o) { return o.len || Math.max(500, Math.abs((o.kmB ?? B.km) - (o.kmA ?? A.km)) * 1000 - A.half - B.half); }
 // double line: A (west/E port index ia) → B (W port index ib)
 function dline(A, ia, B, ib, o) {
-  const pA = A.ports.E[ia], pB = B.ports.W[ib], L = lineLen(A, B, o);
+  o = Object.assign({}, o, { ab: [A.id, B.id] });
+  const pA = A.ports.E[ia], pB = B.ports.W[ib], L = lineLen(A, B, o), kA = o.kmA ?? A.km, kB = o.kmB ?? B.km;
   const nb = Math.max(1, Math.round(L / (o.blk || 2800)));
   const cuts = []; for (let i = 1; i < nb; i++) cuts.push(i / nb);
   // keep bend points strictly between the two throats, so the drawn line never doubles back on itself
   const xa = pA.top.x + 25, xb = pB.top.x - 25;
   const via = (o.via || []).map(p => [Math.min(xb, Math.max(xa, p[0])), p[1]]);
-  const T = track(pA.top, pB.top, via.map(p => [p[0], p[1] - 8]), A.km, B.km, L, cuts, o);
-  const Bt = track(pA.bot, pB.bot, via.map(p => [p[0], p[1] + 8]), A.km, B.km, L, cuts, o);
+  // o.viaT / o.viaB: explicit bends for each track (for right-angle runs, where a plain ±8 offset would overlap)
+  const T = track(pA.top, pB.top, o.viaT || via.map(p => [p[0], p[1] - 8]), kA, kB, L, cuts, o);
+  const Bt = track(pA.bot, pB.bot, o.viaB || via.map(p => [p[0], p[1] + 8]), kA, kB, L, cuts, o);
   // double track is signalled one way only (no wrong-line working)
   T.edges.forEach(e => e.oneway = 1); Bt.edges.forEach(e => e.oneway = -1);
   for (let i = 1; i < nb; i++) {
@@ -407,22 +411,55 @@ function dline(A, ia, B, ib, o) {
   }
   mkSig(T.edges[T.edges.length - 1], pB.top, 'main', `${B.short} E1▸`, B.desk);
   mkSig(Bt.edges[0], pA.bot, 'main', `${A.short} E2◂`, A.desk);
-  addHalts([T, Bt], o.halts, A.km, B.km, L);
+  recLine(A.id, B.id, kA, kB, addHalts([T, Bt], o.halts, kA, kB, L), o);
+}
+// double line leaving A and B from the same side and turning through 180° (A above B); xt = x of the outer bend.
+// West side: the outer track carries trains toward A, the inner one toward B. East side (o.side 'E'): the reverse.
+function uline(A, pa, B, pb, o) {
+  o = Object.assign({}, o, { ab: [A.id, B.id] });
+  const L = lineLen(A, B, o), kA = o.kmA ?? A.km, kB = o.kmB ?? B.km;
+  const nb = Math.max(1, Math.round(L / (o.blk || 2800))), cuts = [];
+  for (let i = 1; i < nb; i++) cuts.push(i / nb);
+  if (o.side === 'E') {
+    const Out = track(pa.top, pb.bot, [[o.xt, pa.top.y], [o.xt, pb.bot.y]], kA, kB, L, cuts, o);
+    const In = track(pa.bot, pb.top, [[o.xt - 16, pa.bot.y], [o.xt - 16, pb.top.y]], kA, kB, L, cuts, o);
+    Out.edges.forEach(e => e.oneway = 1); In.edges.forEach(e => e.oneway = -1);
+    for (let i = 1; i < nb; i++) {
+      mkSig(Out.edges[i - 1], Out.nodes[i], 'auto', 'B' + (autoN++), A.desk);
+      mkSig(In.edges[i], In.nodes[i], 'auto', 'B' + (autoN++), A.desk);
+    }
+    mkSig(Out.edges[Out.edges.length - 1], pb.bot, 'main', `${B.short} E1▸`, B.desk);
+    mkSig(In.edges[0], pa.bot, 'main', `${A.short} E2▸`, A.desk);
+    recLine(A.id, B.id, kA, kB, addHalts([Out, In], o.halts, kA, kB, L), o);
+    return;
+  }
+  const Out = track(pa.top, pb.bot, [[o.xt, pa.top.y], [o.xt, pb.bot.y]], kA, kB, L, cuts, o);
+  const In = track(pa.bot, pb.top, [[o.xt + 16, pa.bot.y], [o.xt + 16, pb.top.y]], kA, kB, L, cuts, o);
+  In.edges.forEach(e => e.oneway = 1); Out.edges.forEach(e => e.oneway = -1);
+  for (let i = 1; i < nb; i++) {
+    mkSig(In.edges[i - 1], In.nodes[i], 'auto', 'B' + (autoN++), A.desk);
+    mkSig(Out.edges[i], Out.nodes[i], 'auto', 'B' + (autoN++), A.desk);
+  }
+  mkSig(In.edges[In.edges.length - 1], pb.top, 'main', `${B.short} E1◂`, B.desk);
+  mkSig(Out.edges[0], pa.top, 'main', `${A.short} E2◂`, A.desk);
+  recLine(A.id, B.id, kA, kB, addHalts([In, Out], o.halts, kA, kB, L), o);
 }
 // single line between two S ports
 function sline(A, pa, B, pb, o) {
+  o = Object.assign({}, o, { ab: [A.id, B.id] });
   const nA = pa.node, nB = pb.node, L = lineLen(A, B, o);
   const n = Math.max(1, Math.ceil(L / 3200)), cuts = [];
   for (let i = 1; i < n; i++) cuts.push(i / n);
   const T = track(nA, nB, o.via || [], o.kmA ?? A.km, o.kmB ?? B.km, L, cuts, o);
   mkSig(T.edges[T.edges.length - 1], nB, 'main', `${B.short} E${o.hb || 1}${nB.x > T.nodes[T.nodes.length - 2].x ? '▸' : '◂'}`, B.desk);
   mkSig(T.edges[0], nA, 'main', `${A.short} E${o.ha || 2}${nA.x > T.nodes[1].x ? '▸' : '◂'}`, A.desk);
-  addHalts([T], o.halts, o.kmA ?? A.km, o.kmB ?? B.km, L);
+  recLine(A.id, B.id, o.kmA ?? A.km, o.kmB ?? B.km, addHalts([T], o.halts, o.kmA ?? A.km, o.kmB ?? B.km, L), o);
 }
 // boundary (fronteira da área de comando)
 function boundary(name, label, port, kind, side, via, far, A) {
   const mk = (p, dy) => { const n = mkNode(far[0], far[1] + dy, A.km + (side === 'E' ? 3 : -3), { type: 'boundary', bname: name }); return n; };
-  const b = { name, label, x: far[0], y: far[1] };
+  const b = { name, label, x: far[0], y: far[1], side };
+  recLine(A.id, name, A.km, A.km + (side === 'E' ? 3 : -3), [], { v: 100 });
   if (kind === 'S') {
     const fn = mk(port.node, 0);
     const T = track(port.node, fn, via, A.km, A.km + (side === 'E' ? 3 : -3), 3000, [], { v: 100 });
@@ -476,176 +513,303 @@ function finalizePoints() {
   }
 }
 
+// flat crossings (atravessamentos): in a station marked flatX, two throat circuits whose drawn
+// segments cross are the same piece of ground — a route over one is refused while the other is
+// reserved or occupied (see canSet)
+function flatCrossings() {
+  const segs = st => NET.edges.filter(e => e.st === st.id && !e.stTrack);
+  const X = (p, q, r, s) => {
+    const d = (q[0] - p[0]) * (s[1] - r[1]) - (q[1] - p[1]) * (s[0] - r[0]); if (Math.abs(d) < 1e-9) return false;
+    const t = ((r[0] - p[0]) * (s[1] - r[1]) - (r[1] - p[1]) * (s[0] - r[0])) / d, u = ((r[0] - p[0]) * (q[1] - p[1]) - (r[1] - p[1]) * (q[0] - p[0])) / d;
+    return t > 0.02 && t < 0.98 && u > 0.02 && u < 0.98;
+  };
+  let n = 0;
+  for (const st of Object.values(NET.st)) {
+    if (!st.flatX) continue;
+    const es = segs(st);
+    for (let i = 0; i < es.length; i++) for (let j = i + 1; j < es.length; j++) {
+      const a = es[i], b = es[j];
+      if (a.a === b.a || a.a === b.b || a.b === b.a || a.b === b.b) continue;
+      const pa = [N0(a.a), N0(a.b)], pb = [N0(b.a), N0(b.b)];
+      if (X(pa[0], pa[1], pb[0], pb[1])) { (a.xing = a.xing || []).push(b.id); (b.xing = b.xing || []).push(a.id); n++; }
+    }
+  }
+  return n;
+}
+const N0 = id => [NET.nodes[id].x, NET.nodes[id].y];
+
 // ═════════════════════════════════════════════════════════════════════════════
-// LAYOUT — Porto, Linha do Minho, Ramal de Braga, Linha de Guimarães,
-// Linha do Douro, Linha de Leixões. Schematic, km approximate.
-// Desks (mesas): 1 Porto · 2 Minho Sul/Braga/Guimarães · 3 Minho Norte · 4 Douro
+// LAYOUT — Porto and the north, horizonte 2030. Schematic, km approximate.
+// Gaia (south of the Douro) on the left, Campanhã and Contumil in the middle; the Linha do Minho
+// runs right along the middle band with the Braga and Guimarães lines below it and the Douro
+// line at the bottom. The new high-speed line (LAV, bitola ibérica) crosses the Douro on its own
+// bridge into Campanhã, runs through the doubled Leixões line and the Aeroporto along the top,
+// crosses the Minho lines at Nine and leaves by Tadim, Braga AV and Valença AV for Vigo.
+// Mesas: 1 Porto · 2 Gaia · 3 Leixões e Aeroporto · 4 Minho Sul · 5 Nine, Braga e LAV · 6 Minho Norte · 7 Douro
+// Left-hand running: on double track the upper track carries trains travelling rightwards.
 // ═════════════════════════════════════════════════════════════════════════════
 function buildNetwork() {
   const P = (n, dy, len, p, o) => Object.assign({ n, dy, len, p }, o || {});
-  const XS = 340, XD = 900; // eastward shift of the Minho/Braga/Guimarães and Douro groups
-  // Porto
-  const SB = station({ id: 'SB', name: 'Porto São Bento', short: 'PSB', km: 0, x: 150, y: 700, w: 150, desk: 1, vt: 40,
-    tr: [P('1', -32, 230, '1'), P('2', -16, 230, '2'), P('3', 0, 230, '3'), P('4', 16, 230, '4'), P('5', 32, 230, '5')],
-    E: [{ t: 'D', top: [1, 0], bot: [2, 3, 4] }] });
-  // Campanhã: roads 5 and 6 reach Contumil only through the underpass (passagem inferior) beneath the main lines
-  const CMP = station({ id: 'CMP', dirRoads: { E: ['1', '2', '4', '5', '6'], W: ['3', '4', '5', '6'] }, name: 'Porto Campanhã', short: 'CPM', km: 2.6, x: 720, y: 700, w: 200, desk: 1, vt: 60,
-    tr: [P('1', -40, 300, '1'), P('2', -24, 300, '2'), P('3', -8, 300, '3'), P('4', 8, 300, '4'), P('5', 24, 300, '5'), P('6', 40, 300, '6')],
-    W: [{ t: 'D', top: [1, 0], bot: [2] }, { t: 'D', top: [3], bot: [4, 5] }],
-    E: [{ t: 'D', top: [2, 1, 0], bot: [3] }, { t: 'S', tr: [4, 5] }] });
-  // Contumil: L1/L2 serve Leixões only and lead west into the single line to Campanhã (L1 also has points onto
-  // the main lines); road 1 reaches both Ermesinde and Leixões; road S is the Socorro's stabling road
-  const CTM = station({ id: 'CTM', dirRoads: { E: ['1', '2', 'L1', 'L2'], W: ['1', '3', '4', '5', 'L1', 'L2'] }, name: 'Contumil', short: 'CTM', km: 4.6, x: 1260, y: 700, w: 140, desk: 1, vt: 80,
-    tr: [P('L2', -56, 400, 'L2'), P('L1', -40, 400, 'L1'), P('1', -24, 350, '1'), P('2', -8, 350, '2', { main: 1 }), P('3', 8, 350, '3', { main: 1 }), P('4', 24, 350, '4'),
-      P('5', 40, 350, '5'), P('S', 56, 200, null, { depot: 1 })],
-    W: [{ t: 'D', top: [3, 2, 1], bot: [4, 5, 6, 7] }, { t: 'S', tr: [0, 1] }],
-    E: [{ t: 'S', tr: [0, 1, 2] }, { t: 'D', top: [3, 2], bot: [4, 5, 6, 7] }] });
-  const LXS = station({ id: 'LXS', name: 'Leixões (terminal)', short: 'LXS', km: 18.9, x: 680, y: 484, w: 180, desk: 1, vt: 40,
-    tr: [P('1', -16, 700), P('2', 0, 700), P('3', 16, 700)], E: [{ t: 'S', tr: [1, 0, 2] }] });
-  const LCB = station({ id: 'LCB', name: 'Leça do Balio', short: 'LCB', km: 14.3, x: 1000, y: 484, w: 110, desk: 1, vt: 60,
-    tr: [P('1', -16, 400, '1'), P('2', 0, 400, '2', { main: 1 }), P('3', 16, 400, '3')], W: [{ t: 'S', tr: [1, 0, 2] }], E: [{ t: 'S', tr: [1, 0, 2] }] });
-  const SGM = station({ id: 'SGM', name: 'São Gemil', short: 'SGM', km: 7.5, x: 1340, y: 484, w: 110, desk: 1, vt: 50,
-    tr: [P('1', -8, 600, '1'), P('2', 8, 600, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }, { t: 'S', tr: [1, 0] }] });
-  const ERM = station({ id: 'ERM', dirRoads: { E: ['1', '3', 'L'], W: ['2', '4', '5', 'L'] }, name: 'Ermesinde', short: 'ERM', km: 11.0, x: 1900, y: 700, w: 180, desk: 1, vt: 80,
-    tr: [P('L', -40, 650), P('1', -24, 450, '1'), P('2', -8, 450, '2', { main: 1 }), P('3', 8, 450, '3', { main: 1 }), P('4', 24, 450, '4'), P('5', 40, 450, '5')],
-    W: [{ t: 'S', tr: [0] }, { t: 'D', top: [2, 1], bot: [3, 4, 5] }],
-    E: [{ t: 'D', top: [1, 0], bot: [2] }, { t: 'D', top: [3], bot: [4, 5] }] });
-  // Minho Sul / Braga / Guimarães — goods terminals (track T, stub from the Porto side)
-  const CIM = station({ id: 'CIM', dirMain: 1, name: 'Cimpor', short: 'CIM', km: 13.2, x: 2420, y: 420, w: 70, desk: 2, vt: 140,
-    tr: [P('T', -24, 650, null, { term: 1 }), P('1', -8, 300, null, { main: 1 }), P('2', 8, 300, null, { main: 1 })],
-    W: [{ t: 'D', top: [1, 0], bot: [2] }], E: [{ t: 'D', top: [1], bot: [2] }] });
-  const LEA = station({ id: 'LEA', dirMain: 1, name: 'Leandro', short: 'LEA', km: 14.1, x: 2760, y: 420, w: 110, desk: 2, vt: 140,
-    tr: [P('T', -24, 650, null, { term: 1 }), P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2', { main: 1 })],
-    W: [{ t: 'D', top: [1, 0], bot: [2] }], E: [{ t: 'D', top: [1], bot: [2] }] });
-  const SRM = station({ id: 'SRM', dirMain: 1, name: 'São Romão', short: 'SRM', km: 18.0, x: 3100, y: 420, w: 100, desk: 2, vt: 140,
-    tr: [P('3', -24, 400, '3'), P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 })],
-    W: [{ t: 'D', top: [1, 0], bot: [2] }], E: [{ t: 'D', top: [1, 0], bot: [2] }] });
-  const TRF = station({ id: 'TRF', dirMain: 1, name: 'Trofa', short: 'TRF', km: 25.0, x: 3140 + XS, y: 420, desk: 2,
-    tr: [P('L', -24, 600), P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 }), P('3', 24, 400, '3')],
-    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
-  const LSD = station({ id: 'LSD', dirMain: 1, name: 'Lousado', short: 'LSD', km: 30.6, x: 3520 + XS, y: 420, desk: 2,
-    tr: [P('3', -24, 300, '3'), P('1', -8, 350, '1', { main: 1 }), P('2', 8, 350, '2', { main: 1 }), P('L', 24, 550)],
-    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'S', tr: [0] }, { t: 'D', top: [1], bot: [2, 3] }] });
-  const FML = station({ id: 'FML', dirMain: 1, name: 'Famalicão', short: 'FML', km: 36.4, x: 3900 + XS, y: 420, desk: 2,
-    tr: [P('3', -24, 350, '3'), P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 }), P('L', 24, 600)],
-    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
-  const NIN = station({ id: 'NIN', dirRoads: { E: ['1', '3', '4', '5'], W: ['2', '4', '5'] }, name: 'Nine', short: 'NIN', km: 42.0, x: 4280 + XS, y: 420, w: 170, desk: 2,
-    tr: [P('3', -32, 350, '3'), P('1', -16, 400, '1', { main: 1 }), P('2', 0, 400, '2', { main: 1 }), P('4', 16, 400, '4'), P('5', 32, 600, '5')],
-    W: [{ t: 'D', top: [1, 0], bot: [2, 3, 4] }], E: [{ t: 'D', top: [1, 0], bot: [2] }, { t: 'S', tr: [3, 4] }] });
-  const TDM = station({ id: 'TDM', dirMain: 1, name: 'Tadim', short: 'TDM', km: 48.0, x: 4900 + XS, y: 170, w: 110, desk: 2, vt: 140,
-    tr: [P('T', -24, 650, null, { term: 1 }), P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2', { main: 1 })],
-    W: [{ t: 'D', top: [1, 0], bot: [2] }], E: [{ t: 'D', top: [1], bot: [2] }] });
-  const BRG = station({ id: 'BRG', name: 'Braga', short: 'BRG', km: 57.0, x: 5480 + XS, y: 170, w: 150, desk: 2, vt: 60,
-    tr: [P('1', -24, 300, '1'), P('2', -8, 300, '2'), P('3', 8, 300, '3'), P('4', 24, 300, '4')],
-    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
-  const STS = station({ id: 'STS', name: 'Santo Tirso', short: 'STS', km: 37.4, x: 3780 + XS, y: 300, w: 120, desk: 2, vt: 80,
-    tr: [P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const VZL = station({ id: 'VZL', name: 'Vizela', short: 'VZL', km: 47.0, x: 4230 + XS, y: 210, w: 120, desk: 2, vt: 80,
-    tr: [P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const GMR = station({ id: 'GMR', name: 'Guimarães', short: 'GMR', km: 56.0, x: 4520 + XS, y: 120, w: 130, desk: 2, vt: 40,
-    tr: [P('1', -16, 260, '1'), P('2', 0, 260, '2'), P('3', 16, 260, '3')], W: [{ t: 'S', tr: [1, 0, 2] }] });
-  // Minho Norte (via única): Nine – Midões – Barcelos – Tamel – Barroselas
-  const MDS = station({ id: 'MDS', name: 'Midões', short: 'MDS', km: 48.6, x: 4700 + XS, y: 420, w: 100, desk: 3,
-    tr: [P('1', -8, 420, '1', { main: 1 }), P('2', 8, 420, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const BCL = station({ id: 'BCL', name: 'Barcelos', short: 'BCL', km: 52.9, x: 5000 + XS, y: 420, desk: 3,
-    tr: [P('2', -16, 380, '2'), P('1', 0, 420, '1', { main: 1 }), P('L', 16, 650)], W: [{ t: 'S', tr: [1, 0, 2] }], E: [{ t: 'S', tr: [1, 0, 2] }] });
-  const TML = station({ id: 'TML', name: 'Tamel', short: 'TML', km: 57.8, x: 5300 + XS, y: 420, w: 100, desk: 3,
-    tr: [P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const BRR = station({ id: 'BRR', name: 'Barroselas', short: 'BRR', km: 63.5, x: 5560 + XS, y: 420, w: 130, desk: 3,
-    tr: [P('1', -8, 420, '1', { main: 1 }), P('2', 8, 420, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const DRQ = station({ id: 'DRQ', name: 'Darque', short: 'DRQ', km: 78.2, x: 5900 + XS, y: 420, w: 100, desk: 3, vt: 110,
-    tr: [P('T', -16, 650, null, { term: 1 }), P('1', 0, 400, '1', { main: 1 })], W: [{ t: 'S', tr: [1, 0] }], E: [{ t: 'S', tr: [1] }] });
-  const VCT = station({ id: 'VCT', name: 'Viana do Castelo', short: 'VCT', km: 80.5, x: 6240 + XS, y: 420, w: 170, desk: 3,
-    tr: [P('3', -24, 350, '3'), P('1', -8, 420, '1', { main: 1 }), P('2', 8, 420, '2'), P('L', 24, 700)],
-    W: [{ t: 'S', tr: [1, 0, 2, 3] }], E: [{ t: 'S', tr: [1, 0, 2, 3] }] });
-  const ANC = station({ id: 'ANC', name: 'Âncora-Praia', short: 'ANC', km: 96.0, x: 6680 + XS, y: 420, w: 120, desk: 3,
-    tr: [P('1', -8, 380, '1', { main: 1 }), P('2', 8, 380, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const CMN = station({ id: 'CMN', name: 'Caminha', short: 'CMN', km: 103.5, x: 7080 + XS, y: 420, w: 140, desk: 3,
-    tr: [P('2', -16, 450, '2'), P('1', 0, 450, '1', { main: 1 }), P('L', 16, 600)], W: [{ t: 'S', tr: [1, 0, 2] }], E: [{ t: 'S', tr: [1, 0, 2] }] });
-  const VNC = station({ id: 'VNC', name: 'Vila Nova de Cerveira', short: 'VNC', km: 114.0, x: 7480 + XS, y: 420, w: 130, desk: 3,
-    tr: [P('1', -8, 520, '1', { main: 1 }), P('2', 8, 520, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const VLC = station({ id: 'VLC', name: 'Valença', short: 'VLC', km: 126.5, x: 7900 + XS, y: 420, w: 170, desk: 3,
-    tr: [P('3', -24, 400, '3'), P('1', -8, 500, '1', { main: 1 }), P('2', 8, 500, '2'), P('L', 24, 750)],
-    W: [{ t: 'S', tr: [1, 0, 2, 3] }], E: [{ t: 'S', tr: [1, 0, 2, 3] }] });
-  // Douro: Ermesinde – Valongo – São Martinho do Campo – Paredes (double track), then single track to Régua
-  const VAL = station({ id: 'VAL', dirMain: 1, name: 'Valongo', short: 'VAL', km: 15.6, x: 2440, y: 1000, w: 100, desk: 4, vt: 120,
-    tr: [P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 }), P('3', 24, 400, '3')],
-    W: [{ t: 'D', top: [0], bot: [1, 2] }], E: [{ t: 'D', top: [0], bot: [1, 2] }] });
-  const SMC = station({ id: 'SMC', dirMain: 1, name: 'São Martinho do Campo', short: 'SMC', km: 17.9, x: 2780, y: 1000, w: 70, desk: 4, vt: 120,
-    tr: [P('T', -24, 600, null, { term: 1 }), P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2', { main: 1 })],
-    W: [{ t: 'D', top: [1, 0], bot: [2] }], E: [{ t: 'D', top: [1], bot: [2] }] });
-  const PRD = station({ id: 'PRD', dirMain: 1, name: 'Paredes', short: 'PRD', km: 30.9, x: 2440 + XD, y: 1000, desk: 4,
+  const H = (list) => (list || []).map(([n, km]) => ({ n, km }));
+  const portX = p => p.t === 'S' ? p.node.x : p.top.x;
+  const S2 = (id, name, km, desk, x, len, o) => station(Object.assign({ id, name, short: id, km, x, y: 420, w: 110, desk, vt: 100,
+    tr: [P('1', -8, len, '1', { main: 1 }), P('2', 8, len, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] }, o || {}));
+  const D = (A, ia, B, ib, v, halts, o) => dline(A, ia, B, ib, Object.assign({ v, halts: H(halts) }, o || {}));
+  const SL = (A, B, v, halts, o) => sline(A, (o && o.pa) || A.ports.E[0], B, (o && o.pb) || B.ports.W[0], Object.assign({ v, halts: H(halts) }, o || {}));
+
+  // ── 2 · GAIA: Devesas, General Torres, Santo Ovídio (LAV) ──
+  // Devesas: four passenger roads and four goods roads (M1–M4) for the yard; S = Socorro road
+  const DVS = station({ id: 'DVS', name: 'Vila Nova de Gaia-Devesas', short: 'DVS', km: 334.4, x: 800, y: 700, w: 200, desk: 2, vt: 60,
+    dirRoads: { E: ['1', '2', 'M1', 'M2', 'M3', 'M4'], W: ['3', '4', 'M1', 'M2', 'M3', 'M4'] },
+    tr: [P('M1', -88, 650), P('M2', -72, 650), P('M3', -56, 600), P('M4', -40, 600), P('1', -24, 300, '1'), P('2', -8, 300, '2', { main: 1 }),
+      P('3', 8, 300, '3', { main: 1 }), P('4', 24, 300, '4'), P('S', 40, 200, null, { depot: 1 })],
+    W: [{ t: 'D', top: [5, 4, 3, 2, 1, 0], bot: [6, 7, 8] }], E: [{ t: 'D', top: [5, 4, 3, 2, 1, 0], bot: [6, 7, 8] }] });
+  const GTR = station({ id: 'GTR', dirMain: 1, name: 'Gaia-General Torres', short: 'GTR', km: 335.6, x: 1450, y: 700, w: 130, desk: 2, vt: 60, metro: 'D',
     tr: [P('3', -24, 300, '3'), P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2', { main: 1 }), P('4', 24, 300, '4')],
     W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
-  const CAI = station({ id: 'CAI', name: 'Caíde', short: 'CAI', km: 45.0, x: 2880 + XD, y: 1000, desk: 4,
+  // Santo Ovídio (LAV, subterrânea): platform roads 3/4, through roads 1/2
+  const SOV = station({ id: 'SOV', dirMain: 1, lav: true, name: 'Gaia-Santo Ovídio (AV)', short: 'SOV', km: 286.5, x: 1100, y: 960, w: 150, desk: 2, vt: 120, metro: 'D',
+    tr: [P('3', -24, 450, '3'), P('1', -8, 450, null, { main: 1 }), P('2', 8, 450, null, { main: 1 }), P('4', 24, 450, '4')],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
+
+  // ── 1 · PORTO: São Bento, Campanhã, Contumil, Ermesinde ──
+  const SB = station({ id: 'SB', name: 'Porto São Bento', short: 'PSB', km: 0, x: 1650, y: 470, w: 150, desk: 1, vt: 40, metro: 'D',
+    tr: [P('1', -32, 230, '1'), P('2', -16, 230, '2'), P('3', 0, 230, '3'), P('4', 16, 230, '4'), P('5', 32, 230, '5')],
+    E: [{ t: 'D', top: [1, 0], bot: [2, 3, 4] }] });
+  // Campanhã: São Bento (W1), Linha do Norte (W2), LAV from the new bridge (W3, roads 7–10);
+  // Contumil main lines (E1) and the doubled underpass to Contumil L1/L2 (E2, roads 5–10)
+  const CMP = station({ id: 'CMP', name: 'Porto Campanhã', short: 'CPM', km: 2.6, x: 2220, y: 700, w: 220, desk: 1, vt: 60, flatX: true, metro: 'A · B · C · E · F',
+    dirRoads: { E: ['1', '2', '4', '5', '6', '7', '9', '10'], W: ['3', '4', '5', '6', '8', '9', '10'] },
+    tr: [P('1', -40, 300, '1'), P('2', -24, 300, '2'), P('3', -8, 300, '3'), P('4', 8, 300, '4'), P('5', 24, 320, '5'), P('6', 40, 320, '6'),
+      P('7', 56, 450, '7', { av: 1 }), P('8', 72, 450, '8', { av: 1 }), P('9', 88, 450, '9', { av: 1 }), P('10', 104, 450, '10', { av: 1 })],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }, { t: 'D', top: [3, 2], bot: [4, 5] }, { t: 'D', top: [6], bot: [7, 8, 9] }],
+    E: [{ t: 'D', top: [2, 1, 0], bot: [3] }, { t: 'D', top: [6, 5, 4], bot: [7, 8, 9] }] });
+  // Contumil: L2 (towards Leça) and L1 (towards Campanhã) carry the doubled Leixões line between the
+  // underpass and São Gemil; road S is the Socorro's road
+  const CTM = station({ id: 'CTM', dirRoads: { E: ['1', '2', 'L2'], W: ['1', '3', '4', '5', 'L1'] }, name: 'Contumil', short: 'CTM', km: 4.6, x: 2760, y: 700, w: 150, desk: 1, vt: 80,
+    tr: [P('L2', -56, 450, 'L2'), P('L1', -40, 450, 'L1'), P('1', -24, 350, '1'), P('2', -8, 350, '2', { main: 1 }), P('3', 8, 350, '3', { main: 1 }), P('4', 24, 350, '4'),
+      P('5', 40, 350, '5'), P('S', 56, 200, null, { depot: 1 })],
+    W: [{ t: 'D', top: [3, 2], bot: [4, 5, 6, 7] }, { t: 'D', top: [0], bot: [1] }],
+    E: [{ t: 'D', top: [0], bot: [1] }, { t: 'D', top: [3, 2], bot: [4, 5, 6, 7] }] });
+  // Ermesinde: Leixões (W1: L and road 1), Contumil (W2); Minho (E1) and Douro (E2). Roads 1–3 reach
+  // the Douro, so a train from Leixões crosses the Minho lines in the east throat (flat crossings)
+  const ERM = station({ id: 'ERM', dirRoads: { E: ['1', '2', '3', 'L'], W: ['1', '2', '4', '5', 'L'] }, name: 'Ermesinde', short: 'ERM', km: 11.0, x: 3400, y: 700, w: 180, desk: 1, vt: 80, flatX: true,
+    tr: [P('L', -40, 650), P('1', -24, 450, '1'), P('2', -8, 450, '2', { main: 1 }), P('3', 8, 450, '3', { main: 1 }), P('4', 24, 450, '4'), P('5', 40, 450, '5')],
+    W: [{ t: 'S', tr: [0, 1] }, { t: 'D', top: [2, 1], bot: [3, 4, 5] }],
+    E: [{ t: 'D', top: [1, 0], bot: [2] }, { t: 'D', top: [3, 2, 1], bot: [4, 5] }] });
+
+  // ── 3 · LEIXÕES E AEROPORTO ──
+  const LXS = station({ id: 'LXS', name: 'Leixões (terminal)', short: 'LXS', km: 18.9, x: 2050, y: 508, w: 180, desk: 3, vt: 40,
+    tr: [P('1', -16, 700), P('2', 0, 700), P('3', 16, 700)], E: [{ t: 'S', tr: [1, 0, 2] }] });
+  // Leça do Balio: Aeroporto (W1, up), Leixões (W2); São Gemil (E)
+  const LCB = station({ id: 'LCB', dirRoads: { E: ['1', '2', '4'], W: ['3', '4'] }, name: 'Leça do Balio', short: 'LCB', km: 14.3, x: 2500, y: 484, w: 120, desk: 3, vt: 60,
+    tr: [P('1', -24, 450, '1'), P('2', -8, 450, '2'), P('3', 8, 450, '3'), P('4', 24, 450, '4')],
+    W: [{ t: 'D', top: [1, 0], bot: [2] }, { t: 'S', tr: [3, 2] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
+  // São Gemil: Leça (W); Ermesinde (E1, single) and the doubled curve down to Contumil (E2)
+  const SGM = station({ id: 'SGM', dirRoads: { E: ['1', '2', '3'], W: ['1', '2', '3', '4'] }, name: 'São Gemil', short: 'SGM', km: 7.5, x: 2840, y: 484, w: 120, desk: 3, vt: 60,
+    tr: [P('1', -24, 450, '1'), P('2', -8, 450, '2'), P('3', 8, 450, '3'), P('4', 24, 450, '4')],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'S', tr: [0, 1] }, { t: 'D', top: [2, 1], bot: [3] }] });
+  // Aeroporto: AV platforms 1 and 4, through roads 2 and 3 (straight on to Nine), conventional platforms 5 and 6
+  const AER = station({ id: 'AER', lav: true, airport: true, name: 'Aeroporto Francisco Sá Carneiro', short: 'AER', km: 18.5, x: 2750, y: 150, w: 200, desk: 3, vt: 120, metro: 'E',
+    dirRoads: { E: ['1', '2', '4', '5', '6'], W: ['1', '3', '4', '5', '6'] },
+    tr: [P('1', -40, 450, '1', { av: 1 }), P('2', -24, 450, null, { main: 1, av: 1 }), P('3', -8, 450, null, { main: 1, av: 1 }), P('4', 8, 450, '4', { av: 1 }), P('5', 24, 300, '5'), P('6', 40, 300, '6')],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3, 4, 5] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3, 4, 5] }] });
+
+  // ── 4 · MINHO SUL E GUIMARÃES ──
+  // Cimpor: goods siding T; road 3 takes the Ermesinde curve (concordância) from the Douro
+  const CIM = station({ id: 'CIM', dirMain: 1, name: 'Cimpor', short: 'CIM', km: 13.2, x: 3920, y: 420, w: 70, desk: 4, vt: 140,
+    tr: [P('T', -24, 650, null, { term: 1 }), P('1', -8, 300, null, { main: 1 }), P('2', 8, 300, null, { main: 1 }), P('3', 24, 450)],
+    W: [{ t: 'D', top: [1, 0], bot: [2] }, { t: 'S', tr: [3] }], E: [{ t: 'D', top: [1], bot: [2, 3] }] });
+  const LEA = station({ id: 'LEA', dirMain: 1, name: 'Leandro', short: 'LEA', km: 14.1, x: 4260, y: 420, w: 110, desk: 4, vt: 140,
+    tr: [P('T', -24, 650, null, { term: 1 }), P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2', { main: 1 })],
+    W: [{ t: 'D', top: [1, 0], bot: [2] }], E: [{ t: 'D', top: [1], bot: [2] }] });
+  const SRM = station({ id: 'SRM', dirMain: 1, name: 'São Romão', short: 'SRM', km: 18.0, x: 4600, y: 420, w: 100, desk: 4, vt: 140,
+    tr: [P('3', -24, 400, '3'), P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 })],
+    W: [{ t: 'D', top: [1, 0], bot: [2] }], E: [{ t: 'D', top: [1, 0], bot: [2] }] });
+  const TRF = station({ id: 'TRF', dirMain: 1, name: 'Trofa', short: 'TRF', km: 25.0, x: 4980, y: 420, w: 150, desk: 4, vt: 120,
+    tr: [P('L', -24, 600), P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 }), P('3', 24, 400, '3')],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
+  // Lousado: Famalicão (E1), Guimarães (E2, from roads 4 and 2)
+  const LSD = station({ id: 'LSD', dirMain: 1, name: 'Lousado', short: 'LSD', km: 30.6, x: 5360, y: 420, w: 150, desk: 4, vt: 120,
+    tr: [P('3', -24, 300, '3'), P('1', -8, 350, '1', { main: 1 }), P('2', 8, 350, '2', { main: 1 }), P('4', 24, 350, '4')],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'D', top: [1, 0], bot: [2] }, { t: 'S', tr: [3, 2] }] });
+  // Famalicão: road 4 takes the Lousado curve from the Guimarães line (W2)
+  const FML = station({ id: 'FML', dirMain: 1, name: 'Vila Nova de Famalicão', short: 'FML', km: 36.4, x: 5900, y: 420, w: 120, desk: 4, vt: 120,
+    tr: [P('3', -24, 350, '3'), P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 }), P('4', 24, 400, '4')],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }, { t: 'S', tr: [3] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
+  const STS = station({ id: 'STS', name: 'Santo Tirso', short: 'STS', km: 37.4, x: 5700, y: 640, w: 120, desk: 4, vt: 80,
+    tr: [P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2')], W: [{ t: 'S', tr: [1, 0] }, { t: 'S', tr: [0] }], E: [{ t: 'S', tr: [0, 1] }] });
+  const VZL = station({ id: 'VZL', name: 'Vizela', short: 'VZL', km: 47.0, x: 6000, y: 720, w: 120, desk: 4, vt: 80,
+    tr: [P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
+  const GMR = station({ id: 'GMR', name: 'Guimarães', short: 'GMR', km: 56.0, x: 6300, y: 800, w: 130, desk: 4, vt: 40,
+    tr: [P('1', -16, 260, '1'), P('2', 0, 260, '2'), P('3', 16, 260, '3')], W: [{ t: 'S', tr: [1, 0, 2] }] });
+
+  // ── 5 · NINE, BRAGA E LAV ──
+  // Nine: AV roads 6/7 on top (from the Aeroporto, W2), Minho roads in the middle (Minho Norte, E1),
+  // Braga line at the bottom (E2). AV trains to and from Braga cross the Minho lines in the east throat (flat crossings).
+  const NIN = station({ id: 'NIN', name: 'Nine', short: 'NIN', km: 42.0, x: 6400, y: 420, w: 170, desk: 5, vt: 80, flatX: true,
+    dirRoads: { E: ['1', '3', '4', '6'], W: ['1', '2', '3', '4', '5', '7'] },
+    tr: [P('6', -56, 450, '6', { av: 1 }), P('7', -40, 450, '7', { av: 1 }), P('3', -24, 350, '3'), P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 }), P('4', 24, 400, '4'),
+      P('5', 40, 600, '5'), P('S', 56, 200, null, { depot: 1 })],
+    W: [{ t: 'D', top: [3, 2], bot: [4, 5, 6, 7] }, { t: 'D', top: [0], bot: [1, 2, 3] }],
+    E: [{ t: 'D', top: [3, 2], bot: [4] }, { t: 'D', top: [5, 1, 0], bot: [6, 7] }] });
+  // Tadim: Braga (E1, roads 1/2), Braga AV (E2, roads 3/4); the Nine curve to Midões leaves road 1 (W2)
+  const TDM = station({ id: 'TDM', name: 'Tadim', short: 'TDM', km: 48.0, x: 6950, y: 640, w: 130, desk: 5, vt: 120,
+    dirRoads: { E: ['1', '2', '3'], W: ['1', '2', '4'] },
+    tr: [P('1', -24, 450, '1'), P('2', -8, 450, '2'), P('3', 8, 450, '3', { main: 1 }), P('4', 24, 450, '4', { main: 1 }), P('T', 40, 650, null, { term: 1 })],
+    W: [{ t: 'D', top: [2, 1, 0], bot: [3, 4] }, { t: 'S', tr: [0, 1] }],
+    E: [{ t: 'D', top: [0], bot: [1] }, { t: 'D', top: [2], bot: [3] }] });
+  const BRG = station({ id: 'BRG', name: 'Braga', short: 'BRG', km: 57.0, x: 7450, y: 580, w: 150, desk: 5, vt: 60,
+    tr: [P('1', -40, 300, '1'), P('2', -24, 300, '2'), P('3', -8, 300, '3'), P('4', 8, 300, '4'), P('5', 24, 300, '5'), P('6', 40, 300, '6')],
+    W: [{ t: 'D', top: [2, 1, 0], bot: [3, 4, 5] }] });
+  // Braga AV: six roads, the two middle ones straight through to Valença AV
+  const BAV = station({ id: 'BAV', lav: true, name: 'Braga AV', short: 'BAV', km: 58.0, x: 7850, y: 780, w: 200, desk: 5, vt: 120,
+    dirRoads: { E: ['1', '2', '3'], W: ['4', '5', '6'] },
+    tr: [P('1', -40, 450, '1'), P('2', -24, 450, '2'), P('3', -8, 450, null, { main: 1 }), P('4', 8, 450, null, { main: 1 }), P('5', 24, 450, '5'), P('6', 40, 450, '6')],
+    W: [{ t: 'D', top: [2, 1, 0], bot: [3, 4, 5] }], E: [{ t: 'D', top: [2, 1, 0], bot: [3, 4, 5] }] });
+  // Valença AV: two passing roads (3/4) and two through roads to Vigo
+  const VAV = station({ id: 'VAV', lav: true, dirMain: 1, name: 'Valença AV', short: 'VAV', km: 128.0, x: 10450, y: 780, w: 150, desk: 5, vt: 160,
+    tr: [P('3', -24, 450, '3'), P('1', -8, 450, null, { main: 1 }), P('2', 8, 450, null, { main: 1 }), P('4', 24, 450, '4')],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
+
+  // ── 6 · MINHO NORTE: double track Nine – Viana do Castelo (duplicação 2030), single track to Valença ──
+  const D4 = (id, name, km, x, len, o) => station(Object.assign({ id, dirMain: 1, name, short: id, km, x, y: 420, w: 120, desk: 6, vt: 120,
+    tr: [P('3', -24, len, '3'), P('1', -8, len, '1', { main: 1 }), P('2', 8, len, '2', { main: 1 }), P('4', 24, len, '4')],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] }, o || {}));
+  // Midões: road 4 takes the Nine curve from Tadim (W2)
+  const MDS = D4('MDS', 'Midões', 48.6, 6850, 450, { W: [{ t: 'D', top: [1, 0], bot: [2, 3] }, { t: 'S', tr: [3] }] });
+  // Barcelos: bay-like platforms 5 and 3 for the Gaia urbanos that turn here, L for goods
+  const BCL = station({ id: 'BCL', dirMain: 1, name: 'Barcelos', short: 'BCL', km: 52.9, x: 7200, y: 420, w: 150, desk: 6, vt: 80,
+    tr: [P('5', -40, 300, '5'), P('3', -24, 380, '3'), P('1', -8, 420, '1', { main: 1 }), P('2', 8, 420, '2', { main: 1 }), P('4', 24, 380, '4'), P('L', 40, 650)],
+    W: [{ t: 'D', top: [2, 1, 0], bot: [3, 4, 5] }], E: [{ t: 'D', top: [2, 1, 0], bot: [3, 4, 5] }] });
+  const TML = D4('TML', 'Tamel', 57.8, 7550, 450);
+  const BRR = D4('BRR', 'Barroselas', 63.5, 7850, 450);
+  const ALV = D4('ALV', 'Alvarães', 67.0, 8150, 450);
+  const DRQ = station({ id: 'DRQ', dirMain: 1, name: 'Darque', short: 'DRQ', km: 78.2, x: 8450, y: 420, w: 100, desk: 6, vt: 110,
+    tr: [P('T', -24, 650, null, { term: 1 }), P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 })],
+    W: [{ t: 'D', top: [1, 0], bot: [2] }], E: [{ t: 'D', top: [1], bot: [2] }] });
+  // Viana: end of double track; roads 3/4 for trains that turn here
+  const VCT = station({ id: 'VCT', name: 'Viana do Castelo', short: 'VCT', km: 80.5, x: 8800, y: 420, w: 170, desk: 6, vt: 80,
+    tr: [P('3', -24, 350, '3'), P('1', -8, 420, '1', { main: 1 }), P('2', 8, 420, '2'), P('4', 24, 350, '4'), P('L', 40, 700)],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3, 4] }], E: [{ t: 'S', tr: [1, 0, 2, 3, 4] }] });
+  const ANC = S2('ANC', 'Âncora-Praia', 96.0, 6, 9250, 380);
+  const CMN = station({ id: 'CMN', name: 'Caminha', short: 'CMN', km: 103.5, x: 9650, y: 420, w: 140, desk: 6, vt: 100,
+    tr: [P('2', -16, 450, '2'), P('1', 0, 450, '1', { main: 1 }), P('L', 16, 600)], W: [{ t: 'S', tr: [1, 0, 2] }], E: [{ t: 'S', tr: [1, 0, 2] }] });
+  const VNC = S2('VNC', 'Vila Nova de Cerveira', 114.0, 6, 10050, 520);
+  const VLC = station({ id: 'VLC', name: 'Valença', short: 'VLC', km: 126.5, x: 10450, y: 420, w: 170, desk: 6, vt: 80,
+    tr: [P('3', -24, 400, '3'), P('1', -8, 500, '1', { main: 1 }), P('2', 8, 500, '2'), P('L', 24, 750)],
+    W: [{ t: 'S', tr: [1, 0, 2, 3] }], E: [{ t: 'S', tr: [1, 0, 2, 3] }] });
+
+  // ── 7 · DOURO ──
+  // Valongo: road 1 takes the Ermesinde curve (W2) up to Cimpor
+  const VAL = station({ id: 'VAL', name: 'Valongo', short: 'VAL', km: 15.6, x: 3940, y: 1000, w: 100, desk: 7, vt: 120,
+    tr: [P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2', { main: 1 }), P('3', 24, 400, '3')],
+    W: [{ t: 'D', top: [1, 0], bot: [2] }, { t: 'S', tr: [0] }], E: [{ t: 'D', top: [0], bot: [1, 2] }] });
+  const SMC = station({ id: 'SMC', dirMain: 1, name: 'São Martinho do Campo', short: 'SMC', km: 17.9, x: 4280, y: 1000, w: 70, desk: 7, vt: 120,
+    tr: [P('T', -24, 600, null, { term: 1 }), P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2', { main: 1 })],
+    W: [{ t: 'D', top: [1, 0], bot: [2] }], E: [{ t: 'D', top: [1], bot: [2] }] });
+  const PRD = station({ id: 'PRD', dirMain: 1, name: 'Paredes', short: 'PRD', km: 30.9, x: 4840, y: 1000, w: 150, desk: 7, vt: 120,
+    tr: [P('3', -24, 300, '3'), P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2', { main: 1 }), P('4', 24, 300, '4')],
+    W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'D', top: [1, 0], bot: [2, 3] }] });
+  const CAI = station({ id: 'CAI', name: 'Caíde', short: 'CAI', km: 45.0, x: 5280, y: 1000, w: 150, desk: 7, vt: 100,
     tr: [P('3', -24, 260, '3'), P('1', -8, 320, '1', { main: 1 }), P('2', 8, 320, '2'), P('4', 24, 260, '4')],
     W: [{ t: 'D', top: [1, 0], bot: [2, 3] }], E: [{ t: 'S', tr: [1, 2] }] });
-  const LVR = station({ id: 'LVR', name: 'Livração', short: 'LVR', km: 52.4, x: 3300 + XD, y: 1000, w: 120, desk: 4, vt: 80,
+  const LVR = station({ id: 'LVR', name: 'Livração', short: 'LVR', km: 52.4, x: 5700, y: 1000, w: 120, desk: 7, vt: 80,
     tr: [P('1', -8, 400, '1', { main: 1 }), P('2', 8, 400, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const MCN = station({ id: 'MCN', name: 'Marco de Canaveses', short: 'MCN', km: 58.3, x: 3700 + XD, y: 1000, w: 150, desk: 4, vt: 60,
+  const MCN = station({ id: 'MCN', name: 'Marco de Canaveses', short: 'MCN', km: 58.3, x: 6100, y: 1000, w: 150, desk: 7, vt: 60,
     tr: [P('1', -16, 300, '1'), P('2', 0, 300, '2', { main: 1 }), P('3', 16, 300, '3')], W: [{ t: 'S', tr: [1, 0, 2] }], E: [{ t: 'S', tr: [1, 0, 2] }] });
-  const MST = station({ id: 'MST', name: 'Mosteirô', short: 'MST', km: 70.0, x: 4140 + XD, y: 1000, w: 120, desk: 4, vt: 60,
-    tr: [P('1', -8, 350, '1', { main: 1 }), P('2', 8, 350, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const ARG = station({ id: 'ARG', name: 'Aregos', short: 'ARG', km: 77.5, x: 4560 + XD, y: 1000, w: 120, desk: 4, vt: 60,
-    tr: [P('1', -8, 320, '1', { main: 1 }), P('2', 8, 320, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const ERD = station({ id: 'ERD', name: 'Ermida', short: 'ERD', km: 88.5, x: 4980 + XD, y: 1000, w: 120, desk: 4, vt: 60,
-    tr: [P('1', -8, 300, '1', { main: 1 }), P('2', 8, 300, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
-  const GOD = station({ id: 'GOD', name: 'Godim', short: 'GOD', km: 99.6, x: 5300 + XD, y: 1000, w: 90, desk: 4, vt: 70,
+  const SD = (id, name, km, x, len, vt) => station({ id, name, short: id, km, x, y: 1000, w: 120, desk: 7, vt,
+    tr: [P('1', -8, len, '1', { main: 1 }), P('2', 8, len, '2')], W: [{ t: 'S', tr: [0, 1] }], E: [{ t: 'S', tr: [0, 1] }] });
+  const MST = SD('MST', 'Mosteirô', 70.0, 6540, 350, 60);
+  const ARG = SD('ARG', 'Aregos', 77.5, 6960, 320, 60);
+  const ERD = SD('ERD', 'Ermida', 88.5, 7380, 300, 60);
+  const GOD = station({ id: 'GOD', name: 'Godim', short: 'GOD', km: 99.6, x: 7700, y: 1000, w: 90, desk: 7, vt: 70,
     tr: [P('T', -16, 600, null, { term: 1 }), P('1', 0, 300, '1', { main: 1 })], W: [{ t: 'S', tr: [1, 0] }], E: [{ t: 'S', tr: [1] }] });
-  const RGA = station({ id: 'RGA', name: 'Peso da Régua', short: 'RGA', km: 101.5, x: 5720 + XD, y: 1000, w: 170, desk: 4, vt: 50,
+  const RGA = station({ id: 'RGA', name: 'Peso da Régua', short: 'RGA', km: 101.5, x: 8120, y: 1000, w: 170, desk: 7, vt: 50,
     tr: [P('3', -24, 300, '3'), P('1', -8, 350, '1', { main: 1 }), P('2', 8, 350, '2'), P('4', 24, 300, '4')],
     W: [{ t: 'S', tr: [1, 0, 2, 3] }], E: [{ t: 'S', tr: [1, 0, 2] }] });
 
-  // ── lines ──
-  dline(SB, 0, CMP, 0, { v: 60, len: 2000 });
-  dline(CMP, 0, CTM, 0, { v: 80, len: 1300 });
-  // Campanhã roads 5/6 ⇄ Contumil L1/L2: single line passing under the main lines
-  sline(CMP, CMP.ports.E[1], CTM, CTM.ports.W[1], { v: 60, len: 2100, kmA: 2.6, kmB: 4.6, ha: 4, hb: 4, under: true, via: [[1000, 724], [1110, 644]] });
-  dline(CTM, 1, ERM, 1, { v: 120, halts: [{ n: 'Rio Tinto', km: 7.2 }, { n: 'Águas Santas/Palmilheira', km: 9.3 }] });
-  sline(LXS, LXS.ports.E[0], LCB, LCB.ports.W[0], { v: 50 });
-  sline(LCB, LCB.ports.E[0], SGM, SGM.ports.W[0], { v: 60, halts: [{ n: 'Arroteia', km: 12.7 }, { n: 'São Mamede de Infesta', km: 11.6 }, { n: 'Hospital São João', km: 9.3 }] });
-  sline(SGM, SGM.ports.E[1], CTM, CTM.ports.E[0], { v: 50, len: 2300, kmA: 7.5, kmB: 4.6, via: [[1480, 492], [1480, 600], [1420, 644]] });
-  sline(SGM, SGM.ports.E[0], ERM, ERM.ports.W[0], { v: 60, len: 4200, kmA: 7.5, kmB: 11.0, via: [[1500, 476], [1690, 640]] });
-  dline(ERM, 0, CIM, 0, { v: 140, via: [[2120, 684], [2250, 420]], halts: [{ n: 'Travagem', km: 12.3 }] });
-  dline(CIM, 0, LEA, 0, { v: 140 });
-  dline(LEA, 0, SRM, 0, { v: 140, halts: [{ n: 'São Frutuoso', km: 15.7 }] });
-  dline(SRM, 0, TRF, 0, { v: 140, halts: [{ n: 'Portela', km: 21.2 }] });
-  dline(TRF, 0, LSD, 0, { v: 140 });
-  dline(LSD, 1, FML, 0, { v: 140, halts: [{ n: 'Esmeriz', km: 33.2 }] });
-  dline(FML, 0, NIN, 0, { v: 140 });
-  dline(NIN, 0, TDM, 0, { v: 140, via: [[4485 + XS, 412], [4640 + XS, 170]], halts: [{ n: 'Arentim', km: 45.4 }] });
-  dline(TDM, 0, BRG, 0, { v: 140, halts: [{ n: 'Ruilhe', km: 50.0 }, { n: 'Mazagão', km: 52.2 }, { n: 'Aveleda', km: 54.0 }, { n: 'Ferreiros', km: 55.6 }] });
-  sline(LSD, LSD.ports.E[0], STS, STS.ports.W[0], { v: 90, halts: [{ n: 'Caniços', km: 34.6 }] });
-  sline(STS, STS.ports.E[0], VZL, VZL.ports.W[0], { v: 90, halts: [{ n: 'Vila das Aves', km: 41.0 }, { n: 'Lordelo', km: 44.2 }] });
-  sline(VZL, VZL.ports.E[0], GMR, GMR.ports.W[0], { v: 90, halts: [{ n: 'Pereirinhas', km: 50.4 }, { n: 'Covas', km: 53.4 }] });
-  sline(NIN, NIN.ports.E[1], MDS, MDS.ports.W[0], { v: 100, halts: [{ n: 'Carreira', km: 45.7 }] });
-  sline(MDS, MDS.ports.E[0], BCL, BCL.ports.W[0], { v: 100 });
-  sline(BCL, BCL.ports.E[0], TML, TML.ports.W[0], { v: 100, halts: [{ n: 'Silva', km: 55.0 }] });
-  sline(TML, TML.ports.E[0], BRR, BRR.ports.W[0], { v: 100, halts: [{ n: 'Durrães', km: 60.5 }] });
-  sline(BRR, BRR.ports.E[0], DRQ, DRQ.ports.W[0], { v: 110, halts: [{ n: 'Alvarães', km: 67.0 }] });
-  sline(DRQ, DRQ.ports.E[0], VCT, VCT.ports.W[0], { v: 110 });
-  sline(VCT, VCT.ports.E[0], ANC, ANC.ports.W[0], { v: 100, halts: [{ n: 'Areosa', km: 83.4 }, { n: 'Carreço', km: 86.6 }, { n: 'Afife', km: 89.6 }] });
-  sline(ANC, ANC.ports.E[0], CMN, CMN.ports.W[0], { v: 100, halts: [{ n: 'Moledo', km: 101.0 }] });
-  sline(CMN, CMN.ports.E[0], VNC, VNC.ports.W[0], { v: 100, halts: [{ n: 'Seixas', km: 106.3 }, { n: 'Lanhelas', km: 109.7 }] });
-  sline(VNC, VNC.ports.E[0], VLC, VLC.ports.W[0], { v: 100, halts: [{ n: 'Gondarém', km: 117.6 }, { n: 'São Pedro da Torre', km: 122.3 }] });
-  dline(ERM, 1, VAL, 0, { v: 120, via: [[2120, 716], [2260, 1000]], halts: [{ n: 'Suzão', km: 13.6 }] });
-  dline(VAL, 0, SMC, 0, { v: 120 });
-  dline(SMC, 0, PRD, 0, { v: 120, halts: [{ n: 'Terronhas', km: 19.9 }, { n: 'Trancoso', km: 21.4 }, { n: 'Recarei-Sobreira', km: 23.6 }, { n: 'Parada', km: 25.3 }, { n: 'Cête', km: 27.0 }] });
-  dline(PRD, 0, CAI, 0, { v: 120, halts: [{ n: 'Penafiel', km: 37.4 }, { n: 'Bustelo', km: 39.9 }, { n: 'Meinedo', km: 42.1 }] });
-  sline(CAI, CAI.ports.E[0], LVR, LVR.ports.W[0], { v: 90, halts: [{ n: 'Vila Caiz', km: 48.6 }] });
-  sline(LVR, LVR.ports.E[0], MCN, MCN.ports.W[0], { v: 90 });
-  sline(MCN, MCN.ports.E[0], MST, MST.ports.W[0], { v: 80, halts: [{ n: 'Juncal', km: 61.9 }, { n: 'Pala', km: 66.2 }] });
-  sline(MST, MST.ports.E[0], ARG, ARG.ports.W[0], { v: 80 });
-  sline(ARG, ARG.ports.E[0], ERD, ERD.ports.W[0], { v: 70, halts: [{ n: 'Barqueiros', km: 83.4 }] });
-  sline(ERD, ERD.ports.E[0], GOD, GOD.ports.W[0], { v: 70, halts: [{ n: 'Rede', km: 94.0 }] });
-  sline(GOD, GOD.ports.E[0], RGA, RGA.ports.W[0], { v: 70 });
-  // boundaries
-  boundary('NORTE', '← Linha do Norte (Devesas)', CMP.ports.W[1], 'D', 'W', [[400, 860], [470, 716]], [330, 900], CMP);
-  boundary('TUI', 'Tui / Vigo (ADIF) →', VLC.ports.E[0], 'S', 'E', [], [8190 + XS, 420], VLC);
-  boundary('POC', 'Pinhão / Pocinho →', RGA.ports.E[0], 'S', 'E', [], [6000 + XD, 1000], RGA);
-  finalizePoints();
-}
+  // ── lines: Gaia and the Douro bridges ──
+  D(DVS, 0, GTR, 0, 80, [], { kmA: 334.4, kmB: 335.6 });
+  D(GTR, 0, CMP, 1, 60, [], { kmA: 335.6, kmB: 337.0 });                                  // Ponte de São João
+  D(SOV, 0, CMP, 2, 120, [], { kmA: 286.5, kmB: 290.0, lav: true, via: [[1500, 960], [1700, 860], [1950, 764]] }); // nova ponte LAV
+  // ── Porto ──
+  D(SB, 0, CMP, 0, 60, [], { len: 2000, via: [[1880, 470], [1960, 684]], tunnel: false });
+  D(CMP, 0, CTM, 0, 80, [], { len: 1300 });
+  // the underpass (passagem inferior) beneath the main lines, now double track
+  D(CMP, 1, CTM, 1, 80, [], { len: 2100, kmA: 2.6, kmB: 4.6, tunnel: true, via: [[2480, 764], [2560, 652]] });
+  D(CTM, 1, ERM, 1, 120, [['Rio Tinto', 7.2], ['Águas Santas/Palmilheira', 9.3]]);
+  // ── Leixões line (doubled Contumil – São Gemil – Leça) and the LAV to the Aeroporto ──
+  uline(SGM, SGM.ports.E[1], CTM, CTM.ports.E[0], { v: 80, side: 'E', xt: 3030, kmA: 7.5, kmB: 4.6, len: 2900 });
+  D(LCB, 0, SGM, 0, 80, [['Hospital São João', 9.3], ['São Mamede de Infesta', 11.6], ['Arroteia', 12.7]], { kmA: 14.3, kmB: 7.5 });
+  SL(LXS, LCB, 40, [], { pb: LCB.ports.W[1], kmA: 18.9, kmB: 14.3 });
+  sline(SGM, SGM.ports.E[0], ERM, ERM.ports.W[0], { v: 60, len: 4800, kmA: 7.5, kmB: 12.3, via: [[3080, 460], [3250, 650]] });
+  uline(AER, AER.ports.W[0], LCB, LCB.ports.W[0], { v: 120, xt: 2300, kmA: 18.5, kmB: 14.3, lav: true });
+  D(AER, 0, NIN, 1, 250, [], { kmA: 18.5, kmB: 43.5, lav: true, via: [[6000, 134], [6150, 372]] });
+  // ── Minho ──
+  D(ERM, 0, CIM, 0, 140, [['Travagem', 12.3]], { via: [[3620, 684], [3750, 420]] });
+  D(CIM, 0, LEA, 0, 140);
+  D(LEA, 0, SRM, 0, 140, [['São Frutuoso', 15.7]]);
+  D(SRM, 0, TRF, 0, 140, [['Portela', 21.2]]);
+  D(TRF, 0, LSD, 0, 140);
+  D(LSD, 0, FML, 0, 140, [['Esmeriz', 33.2]]);
+  D(FML, 0, NIN, 0, 140);
+  // Nine – Tadim (Ramal de Braga, shared with the LAV): down the left of the Nine curve
+  D(NIN, 1, TDM, 0, 160, [['Arentim', 45.4]], { viaT: [[6620, 444], [6620, 648]], viaB: [[6604, 460], [6604, 664]] });
+  D(TDM, 0, BRG, 0, 120, [['Ruilhe', 50.0], ['Mazagão', 52.2], ['Aveleda', 54.0], ['Ferreiros', 55.6]]);
+  D(TDM, 1, BAV, 0, 200, [], { kmA: 48.0, kmB: 58.0, lav: true, via: [[7140, 656], [7300, 780]] });
+  D(BAV, 0, VAV, 0, 250, [], { kmA: 58.0, kmB: 128.0, lav: true });
+  // Guimarães
+  sline(LSD, LSD.ports.E[1], STS, STS.ports.W[0], { v: 90, halts: H([['Caniços', 34.6]]), via: [[5490, 460], [5490, 648]] });
+  SL(STS, VZL, 90, [['Vila das Aves', 41.0], ['Lordelo', 44.2]]);
+  SL(VZL, GMR, 90, [['Pereirinhas', 50.4], ['Covas', 53.4]]);
+  // Minho Norte
+  D(NIN, 0, MDS, 0, 120, [['Carreira', 45.7]]);
+  D(MDS, 0, BCL, 0, 120);
+  D(BCL, 0, TML, 0, 120, [['Silva', 55.0]]);
+  D(TML, 0, BRR, 0, 120, [['Durrães', 60.5]]);
+  D(BRR, 0, ALV, 0, 120);
+  D(ALV, 0, DRQ, 0, 120);
+  D(DRQ, 0, VCT, 0, 120);
+  SL(VCT, ANC, 100, [['Areosa', 83.4], ['Carreço', 86.6], ['Afife', 89.6]]);
+  SL(ANC, CMN, 100, [['Moledo', 101.0]]);
+  SL(CMN, VNC, 100, [['Seixas', 106.3], ['Lanhelas', 109.7]]);
+  SL(VNC, VLC, 100, [['Gondarém', 117.6], ['São Pedro da Torre', 122.3]]);
+  // Douro
+  D(ERM, 1, VAL, 0, 120, [['Suzão', 13.6]], { via: [[3620, 716], [3760, 1000]] });
+  D(VAL, 0, SMC, 0, 120);
+  D(SMC, 0, PRD, 0, 120, [['Terronhas', 19.9], ['Trancoso', 21.4], ['Recarei-Sobreira', 23.6], ['Parada', 25.3], ['Cête', 27.0]]);
+  D(PRD, 0, CAI, 0, 120, [['Penafiel', 37.4], ['Bustelo', 39.9], ['Meinedo', 42.1]]);
+  SL(CAI, LVR, 90, [['Vila Caiz', 48.6]]);
+  SL(LVR, MCN, 90);
+  SL(MCN, MST, 80, [['Juncal', 61.9], ['Pala', 66.2]]);
+  SL(MST, ARG, 80);
+  SL(ARG, ERD, 70, [['Barqueiros', 83.4]]);
+  SL(ERD, GOD, 70, [['Rede', 94.0]]);
+  SL(GOD, RGA, 70);
+  // ── the three new curves (concordâncias): no reversal at Ermesinde, Lousado or Nine ──
+  sline(VAL, VAL.ports.W[1], CIM, CIM.ports.W[1], { v: 80, kmA: 0, kmB: 5.5, via: [[3830, 992], [3830, 444]] });   // Douro → Minho
+  sline(STS, STS.ports.W[1], FML, FML.ports.W[1], { v: 80, kmA: 0, kmB: 11.0, via: [[5520, 632], [5520, 444]] });  // Guimarães → Minho Norte
+  sline(TDM, TDM.ports.W[1], MDS, MDS.ports.W[1], { v: 80, kmA: 0, kmB: 11.0, via: [[6680, 616], [6680, 444]] });  // Braga → Minho Norte
+  // ── boundaries ──
+  boundary('NORTE', '← Linha do Norte · Espinho · Ovar · Aveiro · Lisboa', DVS.ports.W[0], 'D', 'W', [], [portX(DVS.ports.W[0]) - 300, 700], DVS);
+  boundary('LAVS', '← LAV Lisboa · Coimbra · Aveiro', SOV.ports.W[0], 'D', 'W', [], [portX(SOV.ports.W[0]) - 300, 960], SOV);
+  boundary('TUI', 'Tui · Vigo (convencional) →', VLC.ports.E[0], 'S', 'E', [], [portX(VLC.ports.E[0]) + 280, 420], VLC);
+  boundary('POC', 'Pinhão · Pocinho →', RGA.ports.E[0], 'S', 'E', [], [portX(RGA.ports.E[0]) + 260, 1000], RGA);
+  boundary('VIGO', 'LAV Vigo · Galiza · Madrid · Paris →', VAV.ports.E[0], 'D', 'E', [], [portX(VAV.ports.E[0]) + 300, 780], VAV);
 
+  // high-speed lines (all bitola ibérica) are drawn in their own tint
+  for (const e of NET.edges) { e.gauge = 'ib'; if (e.st && NET.st[e.st].lav) e.lav = true; }
+  // the river, bridges and curves, for orientation only
+  NET.decor = {
+    river: [[1180, 578], [1560, 588], [1850, 600], [1880, 680], [1875, 900], [1860, 1150], [1850, 1330]],
+    labels: [['RIO DOURO', 1420, 566], ['Ponte de São João', 1900, 672, 'l'], ['Nova ponte LAV', 1900, 852, 'l'], ['Passagem inferior', 2520, 812, 'c'],
+      ['Concordância de Ermesinde', 3840, 720, 'l'], ['Concordância de Lousado', 5530, 540, 'l'], ['Concordância de Nine', 6690, 530, 'l'],
+      ['LAV Porto – Aeroporto – Braga – Vigo (2030)', 4400, 112, 'c']],
+  };
+  finalizePoints();
+  NET.xings = flatCrossings();
+}
 </script>
 <script>
 'use strict';
@@ -660,8 +824,15 @@ let ROUTES = [], LOCE = {};
 
 const SIM = {
   t: 5.5 * 3600, tEnd: 10 * 3600, speed: 4, paused: true, trains: [], active: new Set(), svc: [], svcById: {},
-  log: [], logSeq: 0, desks: { 1: { name: 'Porto', auto: true }, 2: { name: 'Minho Sul · Braga · Guimarães', auto: true }, 3: { name: 'Minho Norte', auto: true }, 4: { name: 'Douro', auto: true } },
-  faults: true, nextFault: 6.2 * 3600, stats: { spad: 0, wrong: 0, missed: 0, runthrough: 0, done: 0, punctual: 0, delaySum: 0, incidents: 0 },
+  log: [], logSeq: 0, desks: {
+    1: { name: 'Porto · São Bento · Campanhã · Contumil · Ermesinde', short: 'Porto', reg: 'Porto', auto: true },
+    2: { name: 'Gaia · Devesas · General Torres · Santo Ovídio AV · pontes do Douro', short: 'Gaia', reg: 'Porto', auto: true },
+    3: { name: 'Leixões · São Gemil · Leça do Balio · Aeroporto', short: 'Leixões · Aeroporto', reg: 'Porto', auto: true },
+    4: { name: 'Minho Sul · Trofa · Lousado · Famalicão · Guimarães', short: 'Minho Sul', reg: 'Minho', auto: true },
+    5: { name: 'Nine · Braga · Tadim · Braga AV · Valença AV', short: 'Nine · Braga · AV', reg: 'Minho', auto: true },
+    6: { name: 'Minho Norte · Barcelos · Viana do Castelo · Valença', short: 'Minho Norte', reg: 'Minho', auto: true },
+    7: { name: 'Douro · Valongo · Penafiel · Marco · Régua', short: 'Douro', reg: 'Douro', auto: true } },
+  faults: true, nextFault: 6.2 * 3600, stats: { spad: 0, wrong: 0, missed: 0, runthrough: 0, done: 0, punctual: 0, delaySum: 0, incidents: 0, vias: 0 },
   over: false, tid: 1,
 };
 
@@ -745,22 +916,52 @@ function initEngine() {
   }
 }
 
-// reachability without reversal (ignores point positions) — used to detect wrong routing
-const reachCache = new Map();
-function reach(eid, d, loc) {
-  const key = eid * 2 + (d > 0 ? 1 : 0) + ':' + loc;
-  if (reachCache.has(key)) return reachCache.get(key);
-  const set = LOCE[loc]; let found = false;
-  if (set) {
-    const seen = new Set(), q = [[eid, d]];
-    while (q.length && !found) {
-      const [ce, cd] = q.shift(); const k = ce * 2 + (cd > 0 ? 1 : 0);
-      if (seen.has(k) || seen.size > 4000) continue; seen.add(k);
-      if (set.has(ce)) { found = true; break; }
-      for (const nx of succAll(ce, cd)) q.push([nx.e, nx.d]);
+// distance (m) to the nearest circuit of a place running forward, without reversing (ignores point positions).
+// One backward Dijkstra per place, computed when first needed.
+function hpush(h, x) { h.push(x); let i = h.length - 1; while (i > 0) { const j = (i - 1) >> 1; if (h[j][0] <= h[i][0]) break; [h[i], h[j]] = [h[j], h[i]]; i = j; } }
+function hpop(h) { const top = h[0], last = h.pop(); if (h.length) { h[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < h.length && h[l][0] < h[m][0]) m = l; if (r < h.length && h[r][0] < h[m][0]) m = r; if (m === i) break; [h[i], h[m]] = [h[m], h[i]]; i = m; } } return top; }
+let PRED = null; const DIST = new Map();
+// a route may be this much longer than the shortest way before it counts as going round a loop of lines
+const LOOPSLACK = 2500;
+function distTo(eid, d, loc) {
+  let D = DIST.get(loc);
+  if (!D) {
+    if (!PRED) {
+      PRED = Array.from({ length: NET.edges.length * 2 }, () => []);
+      for (const e of NET.edges) for (const d0 of [1, -1]) for (const nx of succAll(e.id, d0)) PRED[nx.e * 2 + (nx.d > 0 ? 1 : 0)].push(e.id * 2 + (d0 > 0 ? 1 : 0));
     }
+    D = new Float32Array(NET.edges.length * 2).fill(Infinity);
+    const h = [];
+    for (const id of LOCE[loc] || []) for (const k of [id * 2, id * 2 + 1]) { D[k] = 0; hpush(h, [0, k]); }
+    while (h.length) { const [c, k] = hpop(h); if (c > D[k]) continue; for (const p of PRED[k]) { const nc = c + E(p >> 1).len; if (nc < D[p]) { D[p] = nc; hpush(h, [nc, p]); } } }
+    DIST.set(loc, D);
   }
-  reachCache.set(key, found); return found;
+  return D[eid * 2 + (d > 0 ? 1 : 0)];
+}
+function reach(eid, d, loc) { return distTo(eid, d, loc) < Infinity; }
+// how far a train taking route r still has to go to reach loc; and whether that is about the shortest way from r's signal
+function routeDist(r, loc) {
+  if (r.L === undefined) r.L = r.edges.reduce((a, x) => a + E(x.e).len, 0);
+  return r.edges.some(x => LOCE[loc].has(x.e)) ? 0 : r.L + distTo(r.last.e, r.last.d, loc);
+}
+const BESTR = new Map(), BESTA = new Map();
+function headsFor(r, loc) {
+  const key = r.entry + '>' + loc;
+  let best = BESTR.get(key);
+  if (best === undefined) { best = Math.min(...S(r.entry).routes.map(id => routeDist(ROUTES[id], loc))); BESTR.set(key, best); }
+  return best === Infinity || routeDist(r, loc) <= best + LOOPSLACK;
+}
+// the plan index a route from signal sig serves: halts the train passes before reaching sig are behind it
+function planIdxAt(t, sig) {
+  let i = t.state === 'dwell' ? t.pi + 1 : t.pi;
+  if (t.state !== 'run' || sig < 0) return i;
+  if (!t._ph || t._ph.t !== SIM.t || t._ph.sig !== sig) {
+    const set = new Set(); let cur = t.path[t.path.length - 1];
+    for (let k = 0; k < 80; k++) { set.add(cur.e); if (sigAtEnd(E(cur.e), cur.d) === sig) break; const nx = nextState(cur.e, cur.d); if (!nx) break; cur = nx; }
+    t._ph = { t: SIM.t, sig, set };
+  }
+  while (t.plan[i + 1] && NET.loc[t.plan[i].loc].type === 'halt' && [...LOCE[t.plan[i].loc]].some(e => t._ph.set.has(e))) i++;
+  return i;
 }
 function targetLoc(t) {
   if (!t.plan) return null;
@@ -769,17 +970,28 @@ function targetLoc(t) {
 }
 function routeOK(t, r) {
   if (!t.plan) return true;
-  const i = t.state === 'dwell' ? t.pi + 1 : t.pi, loc = t.plan[i] && t.plan[i].loc; if (!loc) return true;
-  if (!r.edges.some(x => LOCE[loc].has(x.e))) return reach(r.last.e, r.last.d, loc);
-  // the route takes the train into its next location: it must also be able to continue from there
+  const i = planIdxAt(t, r.entry);
+  const loc = t.plan[i] && t.plan[i].loc; if (!loc) return true;
+  if (!headsFor(r, loc)) return false; // the long way round a loop of lines
   const after = t.plan[i + 1];
+  // the route stops short of the next place: it must lead there, and on toward the place after it the short way
+  if (!r.edges.some(x => LOCE[loc].has(x.e))) return reach(r.last.e, r.last.d, loc) && (!after || !!t.plan[i].rev || headsFor(r, after.loc));
+  // the route takes the train into its next location: it must also be able to continue from there
   // the route already runs through this place and out of it: it must head for the next one
-  if (after && E(r.last.e).st !== loc) return r.edges.some(x => LOCE[after.loc].has(x.e)) || reach(r.last.e, r.last.d, after.loc);
+  if (after && E(r.last.e).st !== loc) return r.edges.some(x => LOCE[after.loc].has(x.e)) || (reach(r.last.e, r.last.d, after.loc) && headsFor(r, after.loc));
   if (after && E(r.last.e).st === loc) {
     // look a few places ahead (up to a reversal): a road can lead to the next station but nowhere beyond it
     let k = i + 1; while (k < Math.min(t.plan.length - 1, i + 3) && !t.plan[k].rev) k++;
-    const d = t.plan[i].rev ? -r.last.d : r.last.d;
-    return reach(r.last.e, d, after.loc) && reach(r.last.e, d, t.plan[k].loc);
+    const rv = !!t.plan[i].rev, d = rv ? -r.last.d : r.last.d;
+    // the road must lead on the short way to each of the next places, not only round a loop of lines
+    for (let j = i + 1; j <= k; j++) {
+      const L = t.plan[j].loc, key = r.entry + '>' + L + (rv ? 'R' : '');
+      let best = BESTA.get(key);
+      if (best === undefined) { best = Math.min(...S(r.entry).routes.map(id => ROUTES[id]).filter(q => E(q.last.e).st === loc).map(q => distTo(q.last.e, rv ? -q.last.d : q.last.d, L))); BESTA.set(key, best); }
+      const dd = distTo(r.last.e, d, L);
+      if (dd === Infinity || dd > best + LOOPSLACK) return false;
+    }
+    return true;
   }
   return true;
 }
@@ -789,16 +1001,19 @@ function throughChain(t, homeSig, depth) {
   depth = depth || 1;
   const rv = t.plan.find((p, i) => i >= t.pi && p.rev), dest = (rv || t.plan[t.plan.length - 1]).loc;
   const pref = r => r.div + (r.edges.some(x => E(x.e).under) ? (t.svc.under ? -10 : 10) : 0);
-  const r2s = S(homeSig).routes.map(id => ROUTES[id]).filter(r => !canSet(r) && r.exit >= 0 && reach(r.last.e, r.last.d, dest)).sort((a, b) => pref(a) - pref(b));
+  const r2s = S(homeSig).routes.map(id => ROUTES[id]).filter(r => !canSet(r) && r.exit >= 0 && reach(r.last.e, r.last.d, dest) && headsFor(r, dest)).sort((a, b) => pref(a) - pref(b));
   for (const r2 of r2s) for (const r3 of S(r2.exit).routes.map(id => ROUTES[id]).sort((a, b) => pref(a) - pref(b))) {
-    if (canSet(r3) || !(r3.edges.some(x => LOCE[dest].has(x.e)) || reach(r3.last.e, r3.last.d, dest))) continue;
+    if (canSet(r3) || !(r3.edges.some(x => LOCE[dest].has(x.e)) || reach(r3.last.e, r3.last.d, dest)) || !headsFor(r3, dest)) continue;
     const Z = r3.exit >= 0 ? S(r3.exit).homeOf : null;
-    if (!Z || freeFor(t, S(r3.exit), Z) - inboundTo(Z) >= 1) return [r2, r3];
+    if (!Z || freeFor(t, S(r3.exit), Z) - inboundTo(Z) >= 1 || termFree(t, Z)) return [r2, r3];
     const stopsAtZ = t.plan.some((p, i) => i >= t.pi && p.loc === Z && p.stop);
     if (depth < 4 && !stopsAtZ && freeFrom(S(r3.exit), 0) - inboundTo(Z) > 0) { const rest = throughChain(t, r3.exit, depth + 1); if (rest) return [r2, r3, ...rest]; }
   }
   return null;
 }
+
+// a goods train ending its run at Y can always go into a free terminal road there
+const termFree = (t, Y) => t.cat === 'MERC' && t.plan[t.plan.length - 1].loc === Y && NET.st[Y] && NET.st[Y].tracks.some(x => x.e.term && !x.e.occ.size && !x.e.lock && x.len >= t.len);
 
 // ── interlocking ────────────────────────────────────────────────────────────
 function pointOcc(n) { return E(n.c).occ.size || E(n.nrm).occ.size || E(n.rev).occ.size; }
@@ -810,6 +1025,7 @@ function canSet(r) {
     if (e.lock) return 'Via já reservada por outro itinerário';
     // a failed (falsely occupied) circuit does not stop the route being locked, but the signal stays closed
     if (e.occ.size) return 'Circuito de via ocupado';
+    if (e.xing) for (const id of e.xing) { const o = E(id); if (o.lock || o.occ.size) return 'Atravessamento ocupado ou reservado'; }
   }
   for (const p of r.pts) {
     const n = N(p.n);
@@ -897,19 +1113,26 @@ function updateInterlocking(dt) {
 
 // ── trains ──────────────────────────────────────────────────────────────────
 const CAT = {
-  URB: { label: 'Urbano', vmax: 140, acc: 0.9, dec: 0.8, len: 140, dwell: 30, cls: 'urb' },
-  REG: { label: 'Regional', vmax: 120, acc: 0.6, dec: 0.7, len: 100, dwell: 40, cls: 'reg' },
-  IR: { label: 'InterRegional', vmax: 100, acc: 0.35, dec: 0.6, len: 110, dwell: 60, cls: 'reg' },
-  IC: { label: 'Intercidades', vmax: 160, acc: 0.45, dec: 0.7, len: 230, dwell: 60, cls: 'ld' },
-  AP: { label: 'Alfa Pendular', vmax: 220, acc: 0.6, dec: 0.8, len: 160, dwell: 60, cls: 'ld' },
-  INT: { label: 'Celta (Internacional)', vmax: 120, acc: 0.5, dec: 0.7, len: 80, dwell: 60, cls: 'int' },
-  MERC: { label: 'Mercadorias', vmax: 80, acc: 0.15, dec: 0.45, len: 500, dwell: 0, cls: 'merc' },
+  URB: { label: 'Urbano', op: 'CP', vmax: 140, acc: 0.9, dec: 0.8, len: 140, dwell: 30, cls: 'urb' },
+  REG: { label: 'Regional', op: 'CP', vmax: 120, acc: 0.6, dec: 0.7, len: 100, dwell: 40, cls: 'reg' },
+  IR: { label: 'InterRegional', op: 'CP', vmax: 140, acc: 0.5, dec: 0.7, len: 110, dwell: 60, cls: 'ir' },
+  IC: { label: 'Intercidades', op: 'CP', vmax: 160, acc: 0.45, dec: 0.7, len: 230, dwell: 60, cls: 'ld' },
+  AP: { label: 'Alfa Pendular', op: 'CP', vmax: 220, acc: 0.6, dec: 0.8, len: 160, dwell: 60, cls: 'ld' },
+  INT: { label: 'Celta (Internacional)', op: 'CP · Renfe', vmax: 120, acc: 0.5, dec: 0.7, len: 80, dwell: 60, cls: 'int' },
+  AVE: { label: 'AVE', op: 'Renfe', vmax: 300, acc: 0.5, dec: 0.7, len: 200, dwell: 60, cls: 'ave' },
+  AVLO: { label: 'Avlo', op: 'Renfe', vmax: 300, acc: 0.5, dec: 0.7, len: 200, dwell: 60, cls: 'avlo' },
+  IRY: { label: 'Iryo', op: 'Iryo', vmax: 300, acc: 0.55, dec: 0.75, len: 200, dwell: 60, cls: 'iry' },
+  AVCP: { label: 'Alta Velocidade CP', op: 'CP', vmax: 300, acc: 0.55, dec: 0.75, len: 200, dwell: 60, cls: 'avcp' },
+  NOT: { label: 'Comboio noturno (Trenhotel)', op: 'Renfe', vmax: 200, acc: 0.3, dec: 0.55, len: 300, dwell: 120, cls: 'not' },
+  MERC: { label: 'Mercadorias', op: 'Medway', vmax: 100, acc: 0.15, dec: 0.45, len: 500, dwell: 0, cls: 'merc', man: 600 },
   // loco-hauled specials: at a reversal the locomotive runs round its train (man = seconds)
-  ESP: { label: 'Comboio especial', vmax: 100, acc: 0.3, dec: 0.55, len: 190, dwell: 90, cls: 'esp', man: 600 },
-  SOC: { label: 'Socorro · unidade diesel de Contumil', vmax: 100, acc: 0.6, dec: 0.8, len: 22, dwell: 0, cls: 'soc' },
+  ESP: { label: 'Comboio especial', op: 'CP', vmax: 100, acc: 0.3, dec: 0.55, len: 190, dwell: 90, cls: 'esp', man: 600 },
+  VAC: { label: 'Marcha em vazio', op: 'CP', vmax: 100, acc: 0.6, dec: 0.7, len: 200, dwell: 0, cls: 'vac' },
+  SOC: { label: 'Socorro · unidade diesel', op: 'IP', vmax: 100, acc: 0.6, dec: 0.8, len: 22, dwell: 0, cls: 'soc' },
 };
+const AVCATS = new Set(['AVE', 'AVLO', 'IRY', 'AVCP', 'NOT']);
 // trains that may be received on any road (no platform needed)
-const goods = t => t.cat === 'MERC' || t.cat === 'SOC' || !!t.rescued;
+const goods = t => t.cat === 'MERC' || t.cat === 'SOC' || t.cat === 'VAC' || !!t.rescued;
 
 function trainCovered(t) { let c = t.headOff; for (let i = 0; i < t.path.length - 1; i++) c += E(t.path[i].e).len; return c; }
 function trimTail(t) {
@@ -927,7 +1150,7 @@ function makeTrain(svc, path, headOff) {
 function removeTrain(t) {
   for (const p of t.path) E(p.e).occ.delete(t.id);
   SIM.trains.splice(SIM.trains.indexOf(t), 1);
-  if (t.rescued && t.rescuedBy === 'SOC') socorroReturns(t.plan[t.plan.length - 1].loc);
+  if (t.rescued && t.rescuedBy === 'SOC' && t.socUnit) socorroReturns(t.socUnit, t.plan[t.plan.length - 1].loc);
   if (typeof onTrainGone === 'function') onTrainGone(t);
 }
 function reverseTrain(t) {
@@ -969,6 +1192,14 @@ function lookahead(t) {
   vp = Math.min(vcur / 3.6, t.vmax);
   t.nextSig = -1; t.nextSigDist = 1e9; t.stopDist = null; t.blockedBy = null;
   const h = t.path[t.path.length - 1];
+  // another unit standing further along the same road (after a division, or a set waiting to be joined)
+  for (const id of E(h.e).occ) {
+    if (id === t.id) continue;
+    const o = SIM.trains.find(x => x.id === id); if (!o) continue;
+    const iv = occInterval(o, h.e), pos = h.d > 0 ? t.headOff : E(h.e).len - t.headOff;
+    if (h.d > 0 && iv[0] >= pos - 1) { lim(iv[0] - pos - 10, 0); t.blockedBy = 'train'; }
+    else if (h.d < 0 && iv[1] <= pos + 1) { lim(pos - iv[1] - 10, 0); t.blockedBy = 'train'; }
+  }
   let cur = { e: h.e, d: h.d }, ds = -t.headOff;
   const maxD = Math.max(1800, t.v * t.v / (2 * b) + 800);
   const st0 = stopTargetOn(t, cur.e, cur.d, ds);
@@ -1021,6 +1252,10 @@ function onEnterEdge(t, e, prev) {
     log('alarm', `${t.num}: paragem não efetuada em ${NET.st[prev.st].name} (linha ${prev.tname}${prev.plat ? '' : ' sem cais'})`, t);
   }
   if (!tg) return;
+  if (e.stTrack && e.st === tg.loc && tg.via && !tg.viaSeen) {
+    tg.viaSeen = true;
+    if (e.tname !== tg.via) { tg.viaReal = e.tname; SIM.stats.vias++; log('warn', `Mudança de linha: o ${t.num} entra em ${NET.st[e.st].name} pela linha ${e.tname} (prevista a ${tg.via})`, t); }
+  }
   if (e.stTrack && e.st === tg.loc && !tg.stop) { tg.apass = SIM.t; t.delay = SIM.t - tg.t; t.pi++; }
   if (e.stTrack && e.st === tg.loc && tg.stop && !e.plat && !goods(t))
     log('warn', `${t.num} encaminhado para a linha ${e.tname} de ${NET.st[e.st].name}, sem cais de passageiros`, t);
@@ -1082,12 +1317,14 @@ function trainStep(t, dt) {
   }
   if (t.state === 'term') {
     t.v = 0; t.nextSig = -1;
-    if (t.rescued) { if (SIM.t >= t.termT + 600) { log('info', `${t.num}: ${t.cat === 'MERC' ? 'vagões resguardados' : 'passageiros transbordados'}; composição ${t.rescuedBy === 'SOC' ? 'rebocada pelo Socorro' : 'em marcha'} para Contumil`, t); removeTrain(t); } return; }
+    if (t.rescued) { if (SIM.t >= t.termT + 600) { log('info', `${t.num}: ${t.cat === 'MERC' ? 'vagões resguardados' : 'passageiros transbordados'}; composição ${t.rescuedBy === 'SOC' ? 'rebocada pelo Socorro' : 'em marcha'} para a oficina`, t); removeTrain(t); } return; }
     const nx = t.svc.next && SIM.svcById[t.svc.next];
-    const turn = t.cat === 'URB' ? 240 : t.cat === 'MERC' ? 1800 : 600;
+    // a double set due to be divided here: the rear unit leaves as empty stock
+    if (t.svc.split && !t.splitDone && SIM.t >= t.termT + 120) splitTrain(t);
+    const turn = t.cat === 'URB' || t.cat === 'VAC' ? 240 : t.cat === 'MERC' ? 1800 : 600;
     if (nx && SIM.t >= t.termT + turn) {
       const h = t.path[t.path.length - 1], n1 = nx.plan[1] && nx.plan[1].loc;
-      if (!n1 || !reach(h.e, h.d, n1)) reverseTrain(t);
+      if (!n1 || distTo(h.e, -h.d, n1) < distTo(h.e, h.d, n1)) reverseTrain(t);
       t.svc = nx; t.num = nx.num; t.plan = nx.plan; t.pi = 0; nx.train = t; nx.spawned = true;
       t.plan[0].aarr = SIM.t; t.state = 'dwell'; t.dwellUntil = Math.max(SIM.t + 60, t.plan[0].dep); t.msgSig = -1;
       if (typeof onTrainRenumber === 'function') onTrainRenumber(t);
@@ -1123,7 +1360,7 @@ function trainStep(t, dt) {
 function linkOnArrival(t) {
   if (t.svc.next || t.rescued) return;
   const here = t.plan[t.plan.length - 1].loc;
-  const dep = SIM.svc.filter(s => !s.spawned && !s.linkedFrom && s.origin === 'st' && s.cat === t.cat && s.plan[0].loc === here && s.plan[0].dep >= SIM.t - 900)
+  const dep = SIM.svc.filter(s => !s.spawned && !s.linkedFrom && s.origin === 'st' && s.cat === t.cat && s.plan[0].loc === here && s.plan[0].dep >= SIM.t - 900 && s.plan[0].dep <= SIM.t + 5400)
     .sort((a, b) => a.plan[0].dep - b.plan[0].dep)[0];
   if (!dep) return;
   t.svc.next = dep.id; dep.linkedFrom = t.svc.id;
@@ -1163,13 +1400,22 @@ function trySpawn(svc) {
     return true;
   }
   const st = NET.st[svc.plan[0].loc], nextLoc = svc.plan[1].loc;
-  if (freeTracksAt(st.id, 0) - inboundTo(st.id) < 1) return false; // the last free roads are promised to trains on their way in
-  const cands = st.tracks.filter(tr => !tr.e.depot && (tr.e.plat && !tr.e.occ.size && !tr.e.lock && tr.len >= len - 5 || (svc.cat === 'MERC' && !tr.e.occ.size && !tr.e.lock && tr.len >= len)));
+  // the last free roads are promised to trains on their way in (goods may also start from a terminal road)
+  const free = svc.cat === 'MERC' ? st.tracks.filter(tr => !tr.e.occ.size && !tr.e.lock && !tr.e.fail && !tr.e.depot && tr.len >= len).length : freeTracksAt(st.id, 0);
+  if (free - inboundTo(st.id) < 1) return false;
+  const cands = st.tracks.filter(tr => !tr.e.depot && (tr.e.plat && !tr.e.occ.size && !tr.e.lock && tr.len >= len - 5 || ((svc.cat === 'MERC' || svc.cat === 'VAC') && !tr.e.occ.size && !tr.e.lock && tr.len >= len)));
   if (svc.cat === 'MERC') cands.sort((a, b) => b.e.term - a.e.term);
+  // only roads that lead the short way to the next place and the one after it (not round a loop of lines)
+  const farLoc = svc.plan[2] ? svc.plan[2].loc : nextLoc;
+  const dd = tr => Math.min(...[1, -1].map(d => reach(tr.e.id, d, nextLoc) ? distTo(tr.e.id, d, farLoc) : Infinity));
+  const best = Math.min(...st.tracks.filter(tr => !tr.e.depot).map(dd));
   for (const tr of cands) {
-    for (const d of [1, -1]) {
-      if (!reach(tr.e.id, d, nextLoc)) continue;
-      const t = makeTrain(svc, [{ e: tr.e.id, d }], tr.len - 20);
+    if (dd(tr) === Infinity || dd(tr) > best + LOOPSLACK) continue;
+    for (const d of [1, -1].sort((a, b) => distTo(tr.e.id, a, farLoc) - distTo(tr.e.id, b, farLoc))) {
+      if (!reach(tr.e.id, d, nextLoc) || !reach(tr.e.id, d, farLoc)) continue;
+      // a set that another unit will join on the platform forms at the buffer end, leaving room behind it
+      const joiner = SIM.svc.some(e => e.attach === svc.id);
+      const t = makeTrain(svc, [{ e: tr.e.id, d }], joiner ? Math.min(tr.len - 20, len + 25) : tr.len - 20);
       t.state = 'dwell'; t.dwellUntil = svc.plan[0].dep; svc.plan[0].aarr = SIM.t;
       log('info', `${svc.num} (${c.label}) formado em ${st.name}, linha ${tr.n}`, t);
       return true;
@@ -1200,22 +1446,24 @@ function injectFault() {
     const cands = SIM.trains.filter(t => t.state === 'run' && t.v > 5 && !t.fault && t.cat !== 'SOC' && !t.rescued && !t.shunt);
     const t = cands[Math.floor(Math.random() * cands.length)]; if (!t) return;
     // the first train failure of the shift, and some later ones, leave the train without traction
-    const rescueOn = SIM.trains.some(x => x.severe) || (SOC.train && SOC.train.state !== 'base') || !SOC.train;
-    if (!rescueOn && (SIM.severeN || 0) < 2 && (!SIM.severeN || Math.random() < 0.15)) {
+    const rescueOn = SIM.trains.some(x => x.severe) || !SOC.units.some(u => u.train && u.train.state === 'base');
+    if (!rescueOn && (SIM.severeN || 0) < 3 && (!SIM.severeN || Math.random() < 0.2)) {
       SIM.severeN = (SIM.severeN || 0) + 1;
       const why = ['avaria grave de tração', 'rodado bloqueado', 'colhida de um veículo numa passagem de nível', 'embate numa árvore caída na via'][Math.floor(Math.random() * 4)];
       t.fault = Infinity; t.severe = true; t.failT = SIM.t; t.v = Math.min(t.v, 8); sectionOf(t);
-      log('alarm', `${t.num}: ${why} ao km ${trainKm(t).toFixed(1)}. Comboio sem marcha — pede o Socorro de Contumil.`, t);
+      log('alarm', `${t.num}: ${why} ao km ${trainKm(t).toFixed(1)}${whereIs(E(t.path[t.path.length - 1].e))}. Comboio sem marcha — pede o Socorro.`, t);
     } else {
       t.fault = rnd(300, 700); t.faultMsg = true;
-      log('radio', `Maquinista ${t.num}: avaria no material, imobilizado ao km ${trainKm(t).toFixed(1)}. Previsão ${Math.round(t.fault / 60)} min.`, t);
+      log('radio', `Maquinista ${t.num}: avaria no material, imobilizado ao km ${trainKm(t).toFixed(1)}${whereIs(E(t.path[t.path.length - 1].e))}. Previsão ${Math.round(t.fault / 60)} min.`, t);
     }
   }
   SIM.stats.incidents++;
 }
+// where on the network an edge is, in words
+function whereIs(e) { return e.st ? ` (${NET.st[e.st].name})` : e.ab ? ` (${NET.loc[e.ab[0]].name} – ${NET.loc[e.ab[1]].name})` : ''; }
 function locOfEdge(e) {
   const a = N(e.a), b = N(e.b);
-  return `ao km ${((a.km + b.km) / 2).toFixed(1)}`;
+  return `ao km ${((a.km + b.km) / 2).toFixed(1)}${whereIs(e)}`;
 }
 function trainKm(t) {
   const h = t.path[t.path.length - 1], e = E(h.e), a = N(e.a), b = N(e.b);
@@ -1242,7 +1490,7 @@ function freeFor(t, s, Y) {
   const seen = new Set();
   for (const id of s.routes) {
     const r = ROUTES[id], e = E(r.last.e);
-    if (!e.stTrack || e.term || e.depot || e.occ.size || e.lock || e.fail || e.len < t.len || (plat && !e.plat)) continue;
+    if (!e.stTrack || e.term || e.depot || e.occ.size || e.lock || e.fail || e.len < t.len + 20 || (plat && !e.plat)) continue;
     if (nxt && !reach(e.id, r.last.d, nxt)) continue;
     seen.add(e.id);
   }
@@ -1251,14 +1499,27 @@ function freeFor(t, s, Y) {
 // a passenger train that stops at Y can only be received on a platform road
 const needsPlat = (t, Y) => !goods(t) && t.plan.some((p, i) => i >= t.pi && p.loc === Y && p.stop);
 // trains already given a route toward station st (each will need a track there)
-function inboundTo(st) { let n = 0; for (const a of SIM.active) if (a.r.exit >= 0 && S(a.r.exit).homeOf === st) n++; return n; }
+// (plus trains already standing at one of its home signals, whose routes have been used up)
+let WAITIN = {};
+function inboundTo(st) { let n = WAITIN[st] || 0; for (const a of SIM.active) if (a.r.exit >= 0 && S(a.r.exit).homeOf === st) n++; return n; }
+const waitingAt = x => { if (x.nextSig < 0 || x.state !== 'run') return null; const s = S(x.nextSig); return s.homeOf && !s.route && !E(x.path[x.path.length - 1].e).stTrack ? s : null; };
+// how long a train has been kept waiting for a route
+const waitT = x => x.state === 'dwell' ? (x.revAt ? 0 : Math.max(0, SIM.t - x.dwellUntil)) : x.state === 'run' ? (x.heldT || 0) : 0;
+const TURNB = new Map();
+function turnBest(st, loc) {
+  const k = st + '>' + loc; if (TURNB.has(k)) return TURNB.get(k);
+  const b = Math.min(...NET.st[st].tracks.filter(x => !x.e.depot).map(x => Math.min(distTo(x.e.id, 1, loc), distTo(x.e.id, -1, loc))));
+  TURNB.set(k, b); return b;
+}
 function canLeave(t, exitSig, loc) {
   if (exitSig < 0) return false;
   return S(exitSig).routes.some(id => { const r = ROUTES[id]; return !canSet(r) && (r.edges.some(x => LOCE[loc].has(x.e)) || reach(r.last.e, r.last.d, loc)); });
 }
 function arsTick() {
   socorroTick();
-  for (const t of SIM.trains) {
+  WAITIN = {}; for (const x of SIM.trains) { const s = waitingAt(x); if (s) WAITIN[s.homeOf] = (WAITIN[s.homeOf] || 0) + 1; }
+  // the train that has waited longest is served first
+  for (const t of [...SIM.trains].sort((a, b) => waitT(b) - waitT(a))) {
     if (t.nextSig < 0 || t.fault > 0 || t.revAt || t.shunt) continue;
     const s = S(t.nextSig);
     // automatic desks also deal with failed track circuits: authorise on-sight running after 2 min
@@ -1269,11 +1530,14 @@ function arsTick() {
     if (s.kind !== 'main' || s.route || !SIM.desks[s.desk] || !SIM.desks[s.desk].auto) continue;
     const ready = t.state === 'dwell' ? SIM.t >= t.dwellUntil - 45 : t.state === 'run' && t.nextSigDist < 3500;
     if (!ready) continue;
-    const loc = targetLoc(t); if (!loc) continue;
-    const tgt = t.plan[t.state === 'dwell' ? t.pi + 1 : t.pi];
+    const tgt = t.plan[planIdxAt(t, s.id)]; if (!tgt) continue;
+    if (t.svc.attach && t.state === 'run' && s.homeOf === t.plan[t.plan.length - 1].loc && tgt === t.plan[t.plan.length - 1]) {
+      if (t.nextSigDist < 60 && t.v < 0.5) tryAttach(t);
+      continue;
+    }
     // a train still running in to stop at this platform gets its departure route only once it is dwelling
     if (t.state === 'run' && tgt.stop && E(s.e).st === tgt.loc) continue;
-    const cands = [];
+    const cands = [], committed = !!s.homeOf && !E(s.e).oneway && !E(t.path[t.path.length - 1].e).stTrack;
     for (const id of s.routes) {
       const r = ROUTES[id]; if (!routeOK(t, r)) continue;
       const le = E(r.last.e); let score = r.div * 4;
@@ -1283,15 +1547,22 @@ function arsTick() {
         // a goods terminal road only receives the freight that ends its run there
         if (le.term) { if (!(fin && t.cat === 'MERC')) continue; score -= 10; }
         else if (fin && t.cat === 'MERC' && NET.st[le.st].term) continue;
-        if (le.len < t.len) { if (tgt.stop && le.st === tgt.loc) continue; score += 300; }
+        // a train stops 15 m short of the end of the road: it must fit with its tail clear of the points behind it
+        if (le.len < t.len + 20) { if (tgt.stop && le.st === tgt.loc && !t.rescued) continue; score += 300; } // a towed set goes in anyway
         if (tgt.stop && le.st === tgt.loc && !le.plat && !goods(t)) continue;
         if (goods(t) && le.plat) score += 20;
         if (fin && le.main) score += 8;
-        if (le.st === 'CMP' || le.st === 'CTM') {
-          const u = ['5', '6', 'L1', 'L2'].includes(le.tname) && !(le.st === 'CTM' && le.tname === '5');
-          // the underpass roads carry the Devesas/Ovar ⇄ Leixões traffic; at Campanhã they are also where trains from Devesas turn back
-          if (t.svc.under) score += u ? -20 : 20; else if (fin && le.st === 'CMP') score += u ? -10 : 10; else if (u) score += 30;
+        // a set that turns here for another service must be able to set off on it from this road without going round a loop
+        if (fin && t.svc.next && SIM.svcById[t.svc.next]) {
+          const nx = SIM.svcById[t.svc.next].plan, n1 = nx[2] || nx[1]; if (n1) {
+            const dd = Math.min(distTo(le.id, 1, n1.loc), distTo(le.id, -1, n1.loc)), best = turnBest(le.st, n1.loc);
+            if (dd > best + LOOPSLACK) continue;
+          }
         }
+        // the platform the timetable booked
+        if (tgt.via && le.st === tgt.loc && le.tname === tgt.via) score -= 12;
+        // high-speed platforms for high-speed trains, the others for conventional ones
+        if (le.plat && le.st === tgt.loc && !!le.av !== AVCATS.has(t.cat)) score += 8;
         // plain double-track station: each main road belongs to one direction (top = away from Porto)
         const stL = NET.st[le.st];
         if (stL.dirMain && le.main && (r.last.d > 0) !== (N(le.a).y < stL.y)) continue;
@@ -1301,9 +1572,9 @@ function arsTick() {
         if (!tgt.stop && E(r.last.e).v < 80) score += 6;
         if (t.cat === 'SOC' && fin && !socReachFrom(t, le.id, r.last.d)) continue;
       }
-      if (r.edges.some(x => E(x.e).under)) score += t.svc.under ? -20 : 30; // the underpass is for Devesas/Ovar ⇄ Leixões traffic
       if (t.cat !== 'SOC' && (leadsToStranded(r) || heldForRescue(t, r))) continue;
-      if (singleRoadBlocked(t, r) || reservedForInbound(t, r)) continue;
+      // a train already standing at a home signal on single track holds the line: let it in to any suitable road
+      if (!committed && (singleRoadBlocked(t, r) || reservedForInbound(t, r))) continue;
       cands.push({ r, score });
     }
     cands.sort((a, b) => a.score - b.score);
@@ -1311,25 +1582,27 @@ function arsTick() {
       if (canSet(c.r)) continue;
       if (c.r.exit >= 0) {
         const ex = S(c.r.exit), Y = ex.homeOf;
+        // goods for a terminal road: only send it on once a terminal road there is free
+        if (Y && t.cat === 'MERC' && t.plan[t.plan.length - 1].loc === Y && NET.st[Y] && NET.st[Y].tracks.some(x => x.e.term) && !termFree(t, Y)) continue;
         // via única: only send a train toward a crossing station that can still receive it,
         // counting trains already dispatched toward it from either side
         if (Y && Y !== E(s.e).st && !E(c.r.last.e).oneway) {
           const inb = inboundTo(Y);
           const endsAtY = t.plan[t.plan.length - 1].loc === Y;
-          const termFree = t.cat === 'MERC' && endsAtY && NET.st[Y] && NET.st[Y].tracks.some(x => x.e.term && !x.e.occ.size && !x.e.lock && x.len >= t.len);
+          const tFree = termFree(t, Y);
           // a one-road station on single track is no crossing: run through it to the next station that can hold the train
           if (NET.st[Y] && NET.st[Y].oneRoad && !endsAtY) {
             const chain = throughChain(t, c.r.exit);
             if (!chain || chainLocks(t, chain)) continue;
-            setRoute(c.r, true); for (const r of chain) if (!setRoute(r, true)) break;
+            setRoute(c.r, true); if (globalThis.ARSLOG) ARSLOG(t, c.r, chain); for (const r of chain) if (!setRoute(r, true)) break;
             break;
           }
-          if (!termFree && freeFrom(ex, 0) - inb <= 1 && wouldLock(t, Y)) continue;
-          if (!termFree && freeFor(t, ex, Y) - inb < 1) {
+          if (!tFree && freeFrom(ex, 0) - inb <= 1 && wouldLock(t, Y)) continue;
+          if (!tFree && freeFor(t, ex, Y) - inb < 1) {
             const stopsAtY = t.plan.some((p, i) => i >= t.pi && p.loc === Y && p.stop);
             const chain = !stopsAtY && freeFrom(ex, 0) - inb > 0 ? throughChain(t, c.r.exit) : null;
             if (!chain || chainLocks(t, chain)) continue;
-            setRoute(c.r, true); for (const r of chain) if (!setRoute(r, true)) break;
+            setRoute(c.r, true); if (globalThis.ARSLOG) ARSLOG(t, c.r, chain); for (const r of chain) if (!setRoute(r, true)) break;
             break;
           }
         }
@@ -1339,45 +1612,48 @@ function arsTick() {
         const Y = s.homeOf, idx = t.plan.findIndex((p, i) => i >= t.pi && p.loc === Y), nxt = idx >= 0 ? t.plan[idx + 1] : null;
         if (nxt && freeFrom(s) < 2 && !canLeave(t, c.r.exit, nxt.loc)) continue;
       }
-      setRoute(c.r, true); break;
+      setRoute(c.r, true); if (globalThis.ARSLOG) ARSLOG(t, c.r); break;
     }
   }
 }
 
-// ── Socorro: the diesel rescue unit stabled on road S at Contumil ──────────
-const SOC = { train: null, back: 0, n: 0 };
-function socorroHome() {
-  const tr = NET.st.CTM.tracks.find(x => x.e.depot);
+// ── Socorro: diesel rescue units stabled on road S at six bases ────────────
+const SOC = { units: [], n: 0 };
+const SOCBASES = [['CTM', 'Contumil'], ['DVS', 'Devesas'], ['NIN', 'Nine']];
+function socorroInit() { SOC.units = SOCBASES.map(([base, name]) => ({ base, name, train: null, back: 0 })); for (const u of SOC.units) socorroHome(u); }
+function socorroHome(u) {
+  const tr = NET.st[u.base].tracks.find(x => x.e.depot);
   if (tr.e.occ.size || tr.e.lock) return false;
-  const svc = { id: 'SOC0', num: 'SOCORRO', cat: 'SOC', plan: [{ loc: 'CTM', t: SIM.t, dep: SIM.t, stop: true }], from: 'Contumil', to: 'Contumil', noStats: true, spawned: true };
+  const svc = { id: 'SOC-' + u.base, num: 'SOC-' + NET.st[u.base].short, cat: 'SOC', plan: [{ loc: u.base, t: SIM.t, dep: SIM.t, stop: true }], from: u.name, to: u.name, noStats: true, spawned: true };
   const t = makeTrain(svc, [{ e: tr.e.id, d: 1 }], tr.len / 2 + 11);
-  t.state = 'base'; SOC.train = t;
+  t.state = 'base'; t.unit = u; u.train = t;
   return true;
 }
-// the set is towed home; the Socorro is back on road S after the run back to Contumil
-function socorroReturns(fromLoc, alone) {
-  const r = locRoute(fromLoc, 'CTM');
-  SOC.back = SIM.t + 600 + Math.round((r ? r.dist : 20000) / ((alone ? 80 : 50) / 3.6));
-  log('info', `${alone ? 'Socorro' : 'Socorro e composição'} em marcha para Contumil — Socorro disponível ~${hhmm(SOC.back)}`);
+const socAtBase = () => SOC.units.filter(u => u.train && u.train.state === 'base');
+// the set is towed to the depot; the Socorro is back on its road S after the run home
+function socorroReturns(u, fromLoc, alone) {
+  const r = locRoute(fromLoc, u.base);
+  u.back = SIM.t + 600 + Math.round((r ? r.dist : 20000) / ((alone ? 80 : 50) / 3.6));
+  log('info', `${alone ? 'Socorro' : 'Socorro e composição'} em marcha para ${u.name} — Socorro disponível ~${hhmm(u.back)}`);
 }
-// shortest chain of locations between two places (Dijkstra over the timetable pieces)
+// shortest chain of locations between two places (Dijkstra over the lines between stations)
 let ADJ = null;
+const RTCACHE = new Map();
 function locRoute(a, b) {
   if (!ADJ) {
     ADJ = {};
-    for (const k in PIECES) {
-      const ids = PIECES[k][0].map(resolveLoc);
-      for (let i = 1; i < ids.length; i++) for (const [x, y] of [[ids[i - 1], ids[i]], [ids[i], ids[i - 1]]]) (ADJ[x] = ADJ[x] || []).push(y);
-    }
+    for (const l of NET.lines) { const d = Math.abs(l.kmB - l.kmA) * 1000; (ADJ[l.a] = ADJ[l.a] || []).push([l.b, d]); (ADJ[l.b] = ADJ[l.b] || []).push([l.a, d]); }
   }
+  const key = a + '>' + b; if (RTCACHE.has(key)) return RTCACHE.get(key);
   const dist = { [a]: 0 }, prev = {}, done = new Set();
+  let res = null;
   for (;;) {
     let u = null; for (const k in dist) if (!done.has(k) && (u === null || dist[k] < dist[u])) u = k;
-    if (u === null) return null; if (u === b) break; done.add(u);
-    for (const v of ADJ[u] || []) { const d = dist[u] + locDist(u, v); if (dist[v] === undefined || d < dist[v]) { dist[v] = d; prev[v] = u; } }
+    if (u === null) break; if (u === b) { const path = [b]; while (path[0] !== a) path.unshift(prev[path[0]]); res = { path, dist: dist[b] }; break; }
+    done.add(u);
+    for (const [v, dd] of ADJ[u] || []) { const d = dist[u] + dd; if (dist[v] === undefined || d < dist[v]) { dist[v] = d; prev[v] = u; } }
   }
-  const path = [b]; while (path[0] !== a) path.unshift(prev[path[0]]);
-  return { path, dist: dist[b] };
+  RTCACHE.set(key, res); return res;
 }
 function deskOf(t) { return t.nextSig >= 0 ? S(t.nextSig).desk : 1; }
 const deskAuto = d => SIM.desks[d] && SIM.desks[d].auto;
@@ -1393,7 +1669,7 @@ function shuntPathFrom(e0, d0, self, ft, loose, lockOwn) {
     else if (n.edges.length === 2) outs.push([n.edges[0] === cur.e ? n.edges[1] : n.edges[0], null]);
     for (const [ne, pos] of outs) {
       const e2 = E(ne), d = e2.a === nid ? 1 : -1, k = key(ne, d), L = cur.L + e2.len;
-      if (prev.has(k) || L > 30000) continue;
+      if (prev.has(k) || L > 60000) continue;
       if ([...e2.occ].some(id => id !== self && id !== ft.id)) continue;
       if (!loose) {
         const own = l => l && ft.ownLocks && ft.ownLocks.has(l); // the stranded train's own route is fine
@@ -1453,24 +1729,27 @@ function socReachFrom(s, eid, d) {
   return !!(shuntPathFrom(eid, d, s.id, ft, true) || shuntPathFrom(eid, -d, s.id, ft, true));
 }
 // nearest station either side of the stranded train from which the Socorro can reach it
-function rescueStation(ft) {
+function rescueStation(ft, base) {
   if (ft.secB === undefined) sectionOf(ft);
   const back = ft.secB, ahead = ft.secA;
   const here = E(ft.path[ft.path.length - 1].e).st;
-  const cands = [...new Set([here, ahead, back].filter(Boolean))].map(id => ({ id, r: locRoute('CTM', id) })).filter(c => c.r).sort((a, b) => a.r.dist - b.r.dist);
+  const cands = [...new Set([here, ahead, back].filter(id => id && NET.st[id]))].map(id => ({ id, r: locRoute(base, id) })).filter(c => c.r).sort((a, b) => a.r.dist - b.r.dist);
   const viable = c => NET.st[c.id].tracks.some(tr => !tr.e.term && (shuntPathFrom(tr.e.id, 1, -1, ft, true) || shuntPathFrom(tr.e.id, -1, -1, ft, true)));
-  return (cands.find(viable) || cands[0] || { id: 'CTM' }).id;
+  // the stations to try, best first
+  return [...cands.filter(viable), ...cands.filter(c => !viable(c))].map(c => ({ id: c.id, dist: c.r.dist }));
 }
 // the Socorro's trip on the track graph: normal running rules, plus a cab change on any station road
 function socPlan(s, X, ft) {
   const key = (e, d) => e * 2 + (d > 0 ? 1 : 0), h = s.path[s.path.length - 1];
   const dist = new Map(), prev = new Map(), open = [];
-  const push = (e, d, c, p) => { const k = key(e, d); if (dist.has(k) && dist.get(k) <= c) return; dist.set(k, c); prev.set(k, p); open.push([c, e, d]); };
+  // binary heap on cost
+  const hpush = x => { open.push(x); let i = open.length - 1; while (i > 0) { const j = (i - 1) >> 1; if (open[j][0] <= open[i][0]) break; [open[i], open[j]] = [open[j], open[i]]; i = j; } };
+  const hpop = () => { const top = open[0], last = open.pop(); if (open.length) { open[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < open.length && open[l][0] < open[m][0]) m = l; if (r < open.length && open[r][0] < open[m][0]) m = r; if (m === i) break; [open[i], open[m]] = [open[m], open[i]]; i = m; } } return top; };
+  const push = (e, d, c, p) => { const k = key(e, d); if (c > 600000 || (dist.has(k) && dist.get(k) <= c)) return; dist.set(k, c); prev.set(k, p); hpush([c, e, d]); };
   push(h.e, h.d, 0, null); push(h.e, -h.d, 200, { from: null, rev: 'start' });
   let found = null;
   while (open.length && !found) {
-    let bi = 0; for (let i = 1; i < open.length; i++) if (open[i][0] < open[bi][0]) bi = i;
-    const [c, e, d] = open.splice(bi, 1)[0], k = key(e, d); if (c > dist.get(k)) continue;
+    const [c, e, d] = hpop(), k = key(e, d); if (c > dist.get(k)) continue;
     const ed = E(e);
     if (ed.stTrack && ed.st === X && !ed.term && shuntPathFrom(e, d, s.id, ft, true)) { found = k; break; }
     for (const nx of succAll(e, d)) push(nx.e, nx.d, c + E(nx.e).len, { from: k, e: nx.e });
@@ -1480,7 +1759,7 @@ function socPlan(s, X, ft) {
   const chain = []; let k = found;
   while (k !== null && k !== undefined) { const p = prev.get(k); chain.unshift({ k, p }); k = p ? p.from : null; }
   const startRev = chain[0].p && chain[0].p.rev === 'start';
-  const plan = [{ loc: 'CTM', stop: true }];
+  const plan = [{ loc: s.unit.base, stop: true }];
   for (const { k: kk, p } of chain) {
     const e = E(kk >> 1), last = plan[plan.length - 1];
     if (p && p.rev === true) { last.rev = true; last.stop = true; continue; }
@@ -1491,20 +1770,27 @@ function socPlan(s, X, ft) {
 }
 function requestRescue(ft) {
   if (!ft || !ft.severe || ft.rescueReq) return false;
-  const s = SOC.train;
-  if (!s || s.state !== 'base') { if (ft.socWarned) return false; ft.socWarned = true; log('warn', `Socorro indisponível${SOC.back ? ' — em regresso a Contumil, pronto ~' + hhmm(SOC.back) : ' — já em missão'}. ${ft.num} aguarda.`); return false; }
-  const X = rescueStation(ft), sp = socPlan(s, X, ft);
-  if (!sp) { log('warn', `Socorro: não há caminho de Contumil até ${NET.loc[X].name}.`); return false; }
+  const free = socAtBase();
+  if (!free.length) { if (ft.socWarned) return false; ft.socWarned = true; log('warn', `Nenhum Socorro disponível — todos em missão ou em regresso. ${ft.num} aguarda.`); return false; }
+  // the nearest base first; the first one with a path on the track wins
+  const cands = free.map(u => ({ u, Xs: rescueStation(ft, u.base).filter(x => x.dist < 400000) })).filter(c => c.Xs.length).sort((a, b) => Math.min(...a.Xs.map(x => x.dist)) - Math.min(...b.Xs.map(x => x.dist)));
+  let u = null, X = null, sp = null;
+  for (const c of cands.slice(0, 3)) {
+    for (const x of c.Xs) { sp = socPlan(c.u.train, x.id, ft); if (sp) { u = c.u; X = x.id; break; } }
+    if (sp) break;
+  }
+  if (!sp) { if (!ft.socWarned) log('warn', `Socorro: nenhuma base tem caminho até ao ${ft.num}.`); ft.socWarned = true; return false; }
+  const s = u.train;
   if (sp.startRev) reverseTrain(s);
   const plan = sp.plan;
-  let tt = SIM.t + 300, prevLoc = 'CTM';
+  let tt = SIM.t + 300, prevLoc = u.base;
   for (const [i, p] of plan.entries()) {
-    if (i) tt += locDist(prevLoc, p.loc) / (75 / 3.6) + (plan[i - 1].rev ? 240 : 0); prevLoc = p.loc;
+    if (i) { const r = locRoute(prevLoc, p.loc); tt += (r ? r.dist : 5000) / (75 / 3.6) + (plan[i - 1].rev ? 240 : 0); } prevLoc = p.loc;
     p.t = p.dep = Math.round(tt);
   }
   plan[0].t = SIM.t; plan[0].dep = SIM.t + 300;
   SOC.n++;
-  s.svc = { id: 'SOC' + SOC.n, num: 'SOCORRO', cat: 'SOC', plan, from: 'Contumil', to: NET.loc[X].name, noStats: true, spawned: true, title: `Socorro ao ${ft.num}` };
+  s.svc = { id: 'SOC' + SOC.n, num: s.num, cat: 'SOC', plan, from: u.name, to: NET.loc[X].name, noStats: true, spawned: true, title: `Socorro ao ${ft.num}` };
   s.plan = plan; s.pi = 0; s.rescue = ft.id; s.apWarn = false;
   ft.rescueReq = true;
   // a route already set in front of the stranded train is of no use now
@@ -1512,7 +1798,7 @@ function requestRescue(ft) {
   if (plan.length > 1) {
     s.state = 'dwell'; s.dwellUntil = plan[0].dep; plan[0].aarr = SIM.t;
   } else { s.state = 'swait'; s.swaitT = SIM.t + 300; }
-  log('radio', `CCO → Socorro de Contumil: avançar para ${NET.loc[X].name} em socorro do ${ft.num}. Saída ${hhmm(plan[0].dep)}.`, s);
+  log('radio', `CCO → Socorro de ${u.name}: avançar para ${NET.loc[X].name} em socorro do ${ft.num}. Saída ${hhmm(plan[0].dep)}.`, s);
   return true;
 }
 // authorise the last stretch: points set, roads reserved, on sight at 30 km/h up to the stranded train
@@ -1610,6 +1896,7 @@ function couple(s) {
   const back = s.shuntLock;
   releaseShunt(s); s.shunt = null;
   for (const p of s.path) E(p.e).occ.delete(s.id);
+  if (s.attaching) return joinUnit(s, ft, rear);
   if (rear) {
     const sTail = trainCovered(s) - s.len, path = s.path.slice();
     if (path[path.length - 1].e === ft.path[0].e) path.pop();
@@ -1637,7 +1924,7 @@ function couple(s) {
     SIM.active.add(a);
   }
   SIM.trains.splice(SIM.trains.indexOf(s), 1);
-  if (s.cat === 'SOC') SOC.train = null;
+  if (s.cat === 'SOC') { s.unit.train = null; ft.socUnit = s.unit; }
   else { s.svc.done = true; if (s.svc.next) { const nx = SIM.svcById[s.svc.next]; if (nx) nx.linkedFrom = null; } }
   ft.rescuedBy = s.cat === 'SOC' ? 'SOC' : s.num;
   if (typeof onTrainGone === 'function') onTrainGone(s);
@@ -1651,11 +1938,68 @@ function couple(s) {
   if (ft.svc.next) { const nx = SIM.svcById[ft.svc.next]; if (nx) nx.linkedFrom = null; ft.svc.next = null; }
   log('radio', `${s.cat === 'SOC' ? 'Socorro' : s.num} acoplado ${rear ? 'à cauda' : 'à frente'} do ${ft.num}. Rebocado a 50 km/h até ${NET.loc[last.loc].name}, onde termina o serviço.`, ft);
 }
+// ── station work: dividing and joining sets ─────────────────────────────────
+// the rear unit of a double set leaves as the empty-stock service named in svc.split
+function splitTrain(t) {
+  t.splitDone = true;
+  const ecs = SIM.svcById[t.svc.split]; if (!ecs || ecs.spawned) return;
+  const half = Math.round(t.len / 2);
+  ecs.len = t.len;
+  const r = makeTrain(ecs, t.path.map(p => ({ e: p.e, d: p.d })), t.headOff);
+  reverseTrain(r); r.len = half; ecs.len = half; trimTail(r);
+  t.len -= half; trimTail(t);
+  ecs.spawned = true; r.state = 'dwell'; r.pi = 0; ecs.plan[0].aarr = SIM.t; r.dwellUntil = Math.max(SIM.t + 120, ecs.plan[0].dep);
+  log('info', `${t.num}: desacoplamento em ${NET.loc[t.plan[t.plan.length - 1].loc].name}, linha ${E(t.path[t.path.length - 1].e).tname} — a unidade de cauda segue como ${ecs.num} para ${ecs.to}`, t);
+}
+// the set that a joining unit couples to: the train standing at X that runs (or will run) service id
+function joinHost(t) {
+  const X = t.plan[t.plan.length - 1].loc, id = t.svc.attach;
+  return SIM.trains.find(h => h !== t && (h.svc.id === id || h.svc.next === id) && E(h.path[h.path.length - 1].e).st === X && (h.state === 'term' || h.state === 'dwell'));
+}
+// a joining unit at the station's entry signal: authorise the shunt on to the occupied road
+function tryAttach(t, manual) {
+  t.attachT = t.attachT || SIM.t;
+  if (!manual && SIM.t > t.attachT + 600) {
+    log('warn', `${t.num}: acoplamento anulado — o ${t.svc.attach} parte em unidade simples; a unidade fica resguardada em ${NET.loc[t.plan[t.plan.length - 1].loc].name}`, t);
+    t.svc.attach = null; return false;
+  }
+  const h = joinHost(t);
+  if (!h) { if (manual) log('warn', `${t.num}: a composição a que deve acoplar ainda não está em ${NET.loc[t.plan[t.plan.length - 1].loc].name}`, t); return false; }
+  const hd = t.path[t.path.length - 1], p = shuntPathFrom(hd.e, hd.d, t.id, h, false);
+  if (!p) { if (manual) log('warn', `${t.num}: sem percurso livre até ao ${h.num} para acoplar`, t); return false; }
+  if (t.nextSig >= 0 && S(t.nextSig).route && S(t.nextSig).route.state === 'set') releaseRoute(S(t.nextSig).route);
+  startShunt(t, h, p); t.attaching = true;
+  log('info', `Manobra de acoplamento autorizada: ${t.num} entra à vista na linha ${E(h.path[h.path.length - 1].e).tname} para acoplar ao ${h.num}`, t);
+  return true;
+}
+function joinUnit(s, ft, rear) {
+  // the two units stand 6 m apart when they couple
+  if (rear) {
+    const path = s.path.slice();
+    if (path[path.length - 1].e === ft.path[0].e) path.pop();
+    ft.path = path.concat(ft.path);
+  } else {
+    reverseTrain(s);
+    const path = s.path.slice(); if (path.length && path[0].e === ft.path[ft.path.length - 1].e) path.shift();
+    if (path.length) ft.path = ft.path.concat(path);
+    ft.headOff = s.headOff;
+  }
+  ft.len = Math.round(ft.len + s.len + 6);
+  for (const p of ft.path) E(p.e).occ.add(ft.id);
+  trimTail(ft);
+  SIM.trains.splice(SIM.trains.indexOf(s), 1);
+  s.svc.done = true;
+  if (typeof onTrainGone === 'function') onTrainGone(s);
+  log('radio', `${s.num} acoplado ao ${ft.num} em ${NET.st[E(ft.path[ft.path.length - 1].e).st].name}: composição dupla de ${ft.len} m`, ft);
+}
+
 // roads at Y from which a train can leave toward N2
 const RCACHE = new Map();
 function roadsToward(Y, N2) {
   const k = Y + '>' + N2; if (RCACHE.has(k)) return RCACHE.get(k);
-  const r = NET.st[Y].tracks.filter(tr => !tr.e.term && !tr.e.depot && (reach(tr.e.id, 1, N2) || reach(tr.e.id, -1, N2))).map(tr => tr.e.id);
+  const dd = tr => Math.min(distTo(tr.e.id, 1, N2), distTo(tr.e.id, -1, N2));
+  const roads = NET.st[Y].tracks.filter(tr => !tr.e.term && !tr.e.depot), best = Math.min(...roads.map(dd));
+  const r = roads.filter(tr => dd(tr) < Infinity && dd(tr) <= best + LOOPSLACK).map(tr => tr.e.id);
   RCACHE.set(k, r); return r;
 }
 // a station whose only road onto a single-track line is taken by a train that cannot go on locks the line.
@@ -1690,6 +2034,11 @@ function nextStation(x) {
   for (let i = x.state === 'dwell' ? x.pi + 1 : x.pi; i < x.plan.length; i++) { const l = x.plan[i].loc; if (NET.loc[l].type === 'st' && l !== here && !NET.st[l].oneRoad) return l; }
   return null;
 }
+function stationAfter(x, W) {
+  const i = x.plan.findIndex((p, k) => k >= x.pi && p.loc === W); if (i < 0) return null;
+  for (let k = i + 1; k < x.plan.length; k++) { const l = x.plan[k].loc; if (NET.loc[l].type === 'st' && !NET.st[l].oneRoad) return l; }
+  return null;
+}
 // taking the last road at crossing station Y locks the line if every road at the station after Y
 // is held by trains waiting to come to Y
 function wouldLock(t, Y) {
@@ -1702,7 +2051,8 @@ function wouldLock(t, Y) {
     const e = E(id); let xs = [...e.occ].map(tid => SIM.trains.find(y => y.id === tid));
     // a road reserved but not yet reached counts for the train the route was set for
     if (!xs.length && e.lock && e.lock.r && e.lock.r.entry >= 0) xs = SIM.trains.filter(y => y.nextSig === e.lock.r.entry || y.path.some(p => e.lock.r.edges.some(q => q.e === p.e)));
-    return xs.length > 0 && xs.every(x => x && x !== t && nextStation(x) === Y);
+    // a train still running in to W counts if its next crossing after W is Y
+    return xs.length > 0 && xs.every(x => x && x !== t && (nextStation(x) === Y || (nextStation(x) === W && stationAfter(x, W) === Y)));
   });
 }
 // trains already signalled toward Y over a single line were promised a road there: don't take it from them
@@ -1711,22 +2061,29 @@ function reservedForInbound(t, r) {
   const Y = le.st, idx = t.plan.findIndex((p, i) => i >= t.pi && p.loc === Y), nxt = idx >= 0 && t.plan[idx + 1] ? t.plan[idx + 1].loc : null;
   if (!nxt) return false;
   const R = roadsToward(Y, nxt); if (!R.includes(le.id)) return false;
-  let inb = 0;
+  const inbT = new Set();
+  const toR = hs => hs.homeOf === Y && !E(hs.e).oneway && hs.routes.some(id => R.includes(ROUTES[id].last.e));
   for (const a of SIM.active) {
-    if (a.r.exit < 0) continue;
-    const hs = S(a.r.exit); if (hs.homeOf !== Y || E(hs.e).oneway || !hs.routes.some(id => R.includes(ROUTES[id].last.e))) continue;
+    if (a.r.exit < 0 || !toR(S(a.r.exit))) continue;
     const x = a.state === 'set' ? SIM.trains.find(y => y.nextSig === a.r.entry) : SIM.trains.find(y => a.r.edges.some(q => E(q.e).occ.has(y.id)));
     if (!x || x === t || E(x.path[x.path.length - 1].e).st === Y) continue;
-    inb++;
+    inbT.add(x);
   }
-  if (!inb) return false;
-  return R.filter(id => id !== le.id && !E(id).occ.size && !E(id).lock && !E(id).fail).length < inb;
+  // trains standing at Y's home signals on single track, their routes used up
+  for (const x of SIM.trains) { const hs = waitingAt(x); if (hs && x !== t && toR(hs)) inbT.add(x); }
+  if (!inbT.size) return false;
+  // can every train on its way in still get a road it can use (platform, length) once t has taken this one?
+  const free = R.filter(id => id !== le.id && !E(id).occ.size && !E(id).lock && !E(id).fail);
+  const usable = x => free.filter(id => E(id).len >= x.len + 20 && (!needsPlat(x, Y) || E(id).plat));
+  const xs = [...inbT].sort((a, b) => usable(a).length - usable(b).length), taken = new Set();
+  for (const x of xs) { const id = usable(x).find(id => !taken.has(id)); if (id === undefined) return true; taken.add(id); }
+  return false;
 }
 // can a train on (e0, d0) run to edge target without reversing?
 function reachEdge(e0, d0, target) {
   const seen = new Set(), q = [[e0, d0]];
   while (q.length) {
-    const [e, d] = q.shift(), k = e * 2 + (d > 0 ? 1 : 0); if (seen.has(k) || seen.size > 3000) continue; seen.add(k);
+    const [e, d] = q.shift(), k = e * 2 + (d > 0 ? 1 : 0); if (seen.has(k) || seen.size > 30000) continue; seen.add(k);
     if (e === target) return true;
     for (const nx of succAll(e, d)) q.push([nx.e, nx.d]);
   }
@@ -1753,21 +2110,24 @@ function leadsToStranded(r) {
   return false;
 }
 function socorroTick() {
-  if (SOC.train && SOC.train.state === 'base') for (const t of SIM.trains) if (t.severe && !t.rescueReq && SIM.t > t.failT + 150 && deskAuto(deskOf(t))) { requestRescue(t); break; }
+  if (socAtBase().length) for (const t of SIM.trains) if (t.severe && !t.rescueReq && SIM.t > t.failT + 150 && deskAuto(deskOf(t)) && SIM.t > (t.nextReq || 0)) { t.nextReq = SIM.t + 120; requestRescue(t); break; }
   for (const ft of SIM.trains) if (ft.severe) ft.useful = { [ft.secB]: usefulFree(ft.secB, ft), [ft.secA]: usefulFree(ft.secA, ft) };
-  const s = SOC.train;
   for (const ft of SIM.trains) {
     if (!ft.severe || SIM.t < ft.failT + 600 || SIM.t < (ft.nextAssist || 0) || !deskAuto(deskOf(ft)) || shuntingTo(ft)) continue;
-    const socOnIt = s && s.rescue === ft.id && s.state !== 'base';
-    if (socOnIt && !s.apWarn && (s.heldT || 0) < 600) continue; // the Socorro is making progress
+    const s = SOC.units.map(u => u.train).find(x => x && x.rescue === ft.id && x.state !== 'base');
+    if (s && !s.apWarn && (s.heldT || 0) < 600) continue; // the Socorro is making progress
     ft.nextAssist = SIM.t + 60;
     if (findAssistant(ft) && assist(ft)) log('info', `Mesa ${deskOf(ft)} (ARS): o Socorro não chega ao ${ft.num}; socorro pelo comboio seguinte`);
   }
+  for (const u of SOC.units) socorroUnitTick(u);
+}
+function socorroUnitTick(u) {
+  const s = u.train;
   // the stranded train was taken away by another train: the Socorro goes home from where it stands
   if (s && s.rescue && s.state !== 'base' && !s.shunt && (s.state === 'swait' || s.state === 'dwell') && !SIM.trains.some(x => x.id === s.rescue && x.severe)) {
-    const here = E(s.path[s.path.length - 1].e).st || 'CTM';
-    log('info', 'Socorro dispensado — regressa a Contumil', s);
-    removeTrain(s); SOC.train = null; socorroReturns(here, true);
+    const here = E(s.path[s.path.length - 1].e).st || u.base;
+    log('info', `Socorro dispensado — regressa a ${u.name}`, s);
+    removeTrain(s); u.train = null; socorroReturns(u, here, true);
     return;
   }
   // held on its way for 5 min: go straight there on sight if a clear path exists from here (wrong-line if need be)
@@ -1792,66 +2152,68 @@ function simStep(dt) {
   for (const t of [...SIM.trains]) trainStep(t, dt);
   arsAcc += dt; if (arsAcc >= 2) { arsAcc = 0; arsTick(); }
   if (SIM.faults && SIM.t >= SIM.nextFault) { injectFault(); SIM.nextFault = SIM.t + rnd(18, 35) * 60; }
-  if (!SOC.train && SOC.back && SIM.t >= SOC.back && socorroHome()) { SOC.back = 0; log('info', 'Socorro de regresso à base de Contumil — disponível.'); }
+  for (const u of SOC.units) if (!u.train && u.back && SIM.t >= u.back && socorroHome(u)) { u.back = 0; log('info', `Socorro de regresso à base de ${u.name} — disponível.`); }
   if (Math.floor(SIM.t) % 20 === 0) for (const t of SIM.trains) { const k = trainKm(t); const l = t.hist[t.hist.length - 1]; if (!l || SIM.t - l[0] >= 19) t.hist.push([SIM.t, k]); }
   if (SIM.t >= SIM.tEnd && !SIM.over) { SIM.over = true; SIM.paused = true; if (typeof onShiftEnd === 'function') onShiftEnd(); }
 }
 
 </script>
-<script>
-'use strict';
+<script>'use strict';
 // ─────────────────────────────────────────────────────────────────────────────
-// TIMETABLE — three shifts (weekday morning peak, quiet Saturday morning, busy
-// Friday evening). Running times are derived from line speed, train performance
-// and stopping pattern, plus a recovery margin.
-// Train numbers follow CP conventions loosely (odd = away from Porto).
+// HORÁRIO — three shifts, horizonte 2030. Running times come from line speed, train performance
+// and stopping pattern, plus a recovery margin. Trains that set off before the shift starts are
+// already on their way when it does.
 // ─────────────────────────────────────────────────────────────────────────────
-CAT.RD = { label: 'Regional (diesel)', vmax: 100, acc: 0.35, dec: 0.6, len: 75, dwell: 40, cls: 'reg' };
-
+// pieces: chains of places; the halts between two stations come from the line joining them
 const PIECES = {
-  SB_CMP: [['SB', 'CMP'], 60],
-  CMP_CTM: [['CMP', 'CTM'], 80],
-  CTM_ERM: [['CTM', 'Rio Tinto', 'Águas Santas/Palmilheira', 'ERM'], 120],
-  ERM_LSD: [['ERM', 'Travagem', 'CIM', 'LEA', 'São Frutuoso', 'SRM', 'Portela', 'TRF', 'LSD'], 140],
-  TRF_LSD: [['TRF', 'LSD'], 140],
-  LSD_NIN: [['LSD', 'Esmeriz', 'FML', 'NIN'], 140],
-  NIN_BRG: [['NIN', 'Arentim', 'TDM', 'Ruilhe', 'Mazagão', 'Aveleda', 'Ferreiros', 'BRG'], 140],
-  LSD_GMR: [['LSD', 'Caniços', 'STS', 'Vila das Aves', 'Lordelo', 'VZL', 'Pereirinhas', 'Covas', 'GMR'], 90],
-  NIN_TUI: [['NIN', 'Carreira', 'MDS', 'BCL', 'Silva', 'TML', 'Durrães', 'BRR', 'Alvarães', 'DRQ', 'VCT', 'Areosa', 'Carreço', 'Afife', 'ANC', 'Moledo', 'CMN', 'Seixas', 'Lanhelas', 'VNC', 'Gondarém', 'São Pedro da Torre', 'VLC', 'TUI'], 100],
-  ERM_CAI: [['ERM', 'Suzão', 'VAL', 'SMC', 'Terronhas', 'Trancoso', 'Recarei-Sobreira', 'Parada', 'Cête', 'PRD', 'Penafiel', 'Bustelo', 'Meinedo', 'CAI'], 120],
-  CAI_MCN: [['CAI', 'Vila Caiz', 'LVR', 'MCN'], 90],
-  MCN_POC: [['MCN', 'Juncal', 'Pala', 'MST', 'ARG', 'Barqueiros', 'ERD', 'Rede', 'GOD', 'RGA', 'POC'], 70],
-  NORTE_CMP: [['NORTE', 'CMP'], 100],
-  LXS_SGM: [['LXS', 'LCB', 'Arroteia', 'São Mamede de Infesta', 'Hospital São João', 'SGM'], 50],
-  SGM_CTM: [['SGM', 'CTM'], 50],
-  SGM_ERM: [['SGM', 'ERM'], 60],
+  N_CMP: [['NORTE', 'DVS', 'GTR', 'CMP']], LAV_CMP: [['LAVS', 'SOV', 'CMP']], SB_CMP: [['SB', 'CMP']], CMP_ERM: [['CMP', 'CTM', 'ERM']],
+  ERM_NIN: [['ERM', 'CIM', 'LEA', 'SRM', 'TRF', 'LSD', 'FML', 'NIN']], NIN_BRG: [['NIN', 'TDM', 'BRG']], LSD_GMR: [['LSD', 'STS', 'VZL', 'GMR']],
+  NIN_TUI: [['NIN', 'MDS', 'BCL', 'TML', 'BRR', 'ALV', 'DRQ', 'VCT', 'ANC', 'CMN', 'VNC', 'VLC', 'TUI']],
+  ERM_POC: [['ERM', 'VAL', 'SMC', 'PRD', 'CAI', 'LVR', 'MCN', 'MST', 'ARG', 'ERD', 'GOD', 'RGA', 'POC']],
+  CMP_LCB: [['CMP', 'CTM', 'SGM', 'LCB']], LCB_LXS: [['LCB', 'LXS']], SGM_ERM: [['SGM', 'ERM']],
+  LCB_NIN: [['LCB', 'AER', 'NIN']], TDM_VIGO: [['TDM', 'BAV', 'VAV', 'VIGO']],
+  // the curves (concordâncias)
+  C_ERM: [['VAL', 'CIM']], C_LSD: [['STS', 'FML']], C_NIN: [['TDM', 'MDS']],
 };
-const KMFIX = { 'SGM|CTM': 2.6, 'SGM|ERM': 4.4 };
 
 function resolveLoc(x) {
   if (NET.loc[x]) return x;
   for (const k in NET.loc) if (NET.loc[k].name === x) return k;
   throw new Error('loc ' + x);
 }
+let LINEBY = null;
+function lineOf(a, b) {
+  if (!LINEBY) { LINEBY = new Map(); for (const l of NET.lines) { const k = l.a + '|' + l.b; if (!LINEBY.has(k)) LINEBY.set(k, l); } }
+  const l = LINEBY.get(a + '|' + b); if (l) return { l, fwd: true };
+  const r = LINEBY.get(b + '|' + a); if (r) return { l: r, fwd: false };
+  throw new Error('no line ' + a + ' – ' + b);
+}
+// 'KEY' · '-KEY' (reversed) · 'KEY:A>B' (the stretch from A to B, either way along the piece)
+function pieceLocs(nm) {
+  const rev = nm[0] === '-', [k, ab] = (rev ? nm.slice(1) : nm).split(':');
+  let L = PIECES[k][0].slice();
+  if (ab) { const [a, b] = ab.split('>'), i = L.indexOf(a), j = L.indexOf(b); if (i < 0 || j < 0) throw new Error('piece ' + nm); L = i <= j ? L.slice(i, j + 1) : L.slice(j, i + 1).reverse(); }
+  else if (rev) L.reverse();
+  return L;
+}
+// the places a train passes, each with the chainage it is reached at (kmIn) and left from (kmOut)
 function corridor(names) {
   const out = [];
   for (const nm of names) {
-    const rev = nm[0] === '-', [locs, v] = PIECES[rev ? nm.slice(1) : nm];
-    const L = rev ? [...locs].reverse() : locs;
-    for (const l of L) {
-      const id = resolveLoc(l);
-      if (out.length && out[out.length - 1].loc === id) { out[out.length - 1].v = v; continue; }
-      out.push({ loc: id, v });
+    const L = pieceLocs(nm);
+    if (!out.length) out.push({ loc: L[0], kmIn: 0, kmOut: 0, v: 100 });
+    else if (out[out.length - 1].loc !== L[0]) throw new Error('corridor gap at ' + nm);
+    for (let i = 1; i < L.length; i++) {
+      const { l, fwd } = lineOf(L[i - 1], L[i]), k0 = fwd ? l.kmA : l.kmB, k1 = fwd ? l.kmB : l.kmA;
+      const last = out[out.length - 1]; last.kmOut = k0; last.v = l.v;
+      for (const h of l.halts.slice().sort((p, q) => Math.abs(p.km - k0) - Math.abs(q.km - k0))) out.push({ loc: h.id, kmIn: h.km, kmOut: h.km, v: l.v });
+      out.push({ loc: L[i], kmIn: k1, kmOut: k1, v: l.v });
     }
   }
   return out;
 }
-const revNames = names => names.slice().reverse().map(n => n[0] === '-' ? n.slice(1) : '-' + n);
-function locDist(a, b) {
-  const k1 = a + '|' + b, k2 = b + '|' + a;
-  if (KMFIX[k1] || KMFIX[k2]) return (KMFIX[k1] || KMFIX[k2]) * 1000;
-  return Math.abs(NET.loc[a].km - NET.loc[b].km) * 1000;
-}
+const revNames = names => names.slice().reverse().map(n => n.includes(':') ? n.replace(/:(\w+)>(\w+)/, ':$2>$1') : n[0] === '-' ? n.slice(1) : '-' + n);
+function corridorPos(cor) { let d = 0; return cor.map((x, i) => (i && (d += Math.abs(x.kmIn - cor[i - 1].kmOut)), { loc: x.loc, pos: d })); }
 
 const T = (h, m) => h * 3600 + m * 60;
 function mkSvc(num, cat, names, t0, stopFn, o) {
@@ -1862,15 +2224,14 @@ function mkSvc(num, cat, names, t0, stopFn, o) {
     const L = NET.loc[x.loc], isStart = i === 0, isEnd = i === cor.length - 1;
     const rev = (o.rev || []).includes(x.loc), st = NET.st[x.loc];
     let stop = L.type === 'bound' ? false : (isStart || isEnd || rev) ? true : !!stopFn(L, x.loc);
-    if (stop && !isStart && !isEnd && !rev && st && !st.pax) stop = false; // goods-only junctions
+    if (stop && !isStart && !isEnd && !rev && st && !st.pax) stop = false; // goods-only places
     if (!isStart) {
       const prev = cor[i - 1], v = Math.min(c.vmax, prev.v) / 3.6;
-      let rt = locDist(prev.loc, x.loc) / v;
+      let rt = Math.abs(x.kmIn - prev.kmOut) * 1000 / v;
       if (prevStop) rt += v / (2 * c.acc);
       if (stop) rt += v / (2 * c.dec);
       if (L.type === 'st') rt += 25;
-      // recovery allowance: fast trains share track with stopping urbanos, so they get more
-      t += rt * ({ AP: 1.25, IC: 1.25, REG: 1.15, INT: 1.15, IR: 1.12, RD: 1.1, ESP: 1.15, MERC: 1.12 }[cat] || 1.08);
+      t += rt * ({ URB: 1.08, REG: 1.12, IR: 1.12, IC: 1.22, AP: 1.22, INT: 1.15, MERC: 1.15, VAC: 1.1, ESP: 1.15 }[cat] || 1.15);
     }
     if (L.type === 'halt' && !stop) { prevStop = false; return; }
     if (stop) {
@@ -1882,155 +2243,259 @@ function mkSvc(num, cat, names, t0, stopFn, o) {
     } else plan.push({ loc: x.loc, t: Math.round(t / 30) * 30, dep: Math.round(t / 30) * 30, stop: false });
     prevStop = stop;
   });
-  const under = names.some(n => /NORTE_CMP/.test(n)) && names.some(n => /SGM_CTM/.test(n));
-  const svc = { id: String(num), num: String(num), cat, plan, len: o.len, names, title: o.title, under,
+  const svc = { id: String(num), num: String(num), cat, op: o.op || c.op, plan, len: o.len, names, title: o.title, line: o.line,
     origin: NET.loc[plan[0].loc].type === 'bound' ? 'bound' : 'st', next: null, linkedFrom: null };
   svc.spawnT = svc.origin === 'bound' ? plan[0].t : plan[0].dep - 480;
   svc.from = NET.loc[plan[0].loc].name; svc.to = NET.loc[plan[plan.length - 1].loc].name;
+  if (SIM.svcById[svc.id]) throw new Error('duplicate train number ' + svc.id);
   SIM.svc.push(svc); SIM.svcById[svc.id] = svc;
   return svc;
 }
 
 const SCN = {
   wk: { id: 'wk', day: 'Terça-feira', label: 'Ponta da manhã', t0: T(5, 30), t1: T(10, 0),
-    note: 'Urbanos a cada 30 min para Braga e Aveiro, Ovar ⇄ Leça do Balio, mercadorias para os terminais, um especial escolar com inversão em Trofa.' },
+    note: 'Urbanos de Braga a cada 30 min, Gaia ⇄ Barcelos e Ovar, Braga e Viana ⇄ Aeroporto, AV Lisboa – Porto – Vigo da Renfe, CP e Iryo, comboios noturnos a chegar de Madrid, Barcelona, Salamanca e Paris, mercadorias da Medway, Takargo e Captrain.' },
   sat: { id: 'sat', day: 'Sábado', label: 'Manhã calma', t0: T(7, 0), t1: T(11, 30),
-    note: 'Metade dos urbanos, pouca carga. O Comboio do Vinho sai de Valença para a Régua e inverte em Campanhã.' },
+    note: 'Metade dos urbanos, pouca carga. O Comboio do Vinho segue de Valença para a Régua pela concordância de Ermesinde, sem inverter.' },
   fri: { id: 'fri', day: 'Sexta-feira', label: 'Ponta da tarde', t0: T(16, 30), t1: T(21, 0),
-    note: 'Saída de Porto carregada: reforços para Braga e Guimarães, especial de adeptos e um especial Régua → Viana.' },
+    note: 'Saída de fim de semana: AV em composição dupla, reforços para Braga e Guimarães, especiais, e os noturnos de Campanhã para Madrid, Barcelona, Salamanca e Paris.' },
 };
 function buildTimetable(scn) {
   SIM.svc = []; SIM.svcById = {};
-  const k = scn.id, A = scn.t0 + 240, Z = scn.t1 - 360, inWin = t => t >= A && t <= Z;
+  const k = scn.id, A = scn.t0 + 240, Z = scn.t1 - 360, inWin = t => t >= A - 3 * 3600 && t <= Z;
   const pick = (wk, sat, fri) => ({ wk, sat, fri })[k];
   // clock-face departures: `off` minutes past the step boundary, every `step` minutes
-  const ser = (off, step, a = A, b = Z) => { const out = []; if (!step) return out; const st = step * 60; for (let t = Math.ceil((a - off * 60) / st) * st + off * 60; t <= b; t += st) out.push(t); return out; };
-  const P_ERM = ['SB_CMP', 'CMP_CTM', 'CTM_ERM'];
-  const BRAGA = [...P_ERM, 'ERM_LSD', 'LSD_NIN', 'NIN_BRG'];
-  const GUIM = [...P_ERM, 'ERM_LSD', 'LSD_GMR'];
-  const CAIDE = [...P_ERM, 'ERM_CAI'];
-  const MARCO = [...CAIDE, 'CAI_MCN'];
-  const MINHO = [...P_ERM, 'ERM_LSD', 'LSD_NIN', 'NIN_TUI'];
-  const DOURO = [...MARCO, 'MCN_POC'];
-  const all = () => true;
+  const ser = (off, step, a = A - 3600, b = Z) => { const out = []; if (!step) return out; const st = step * 60; for (let t = Math.ceil((a - off * 60) / st) * st + off * 60; t <= b; t += st) out.push(t); return out; };
+  const H = 3600, all = () => true, none = () => false;
   const only = (...ids) => (L, id) => ids.includes(id) || ids.includes(L.name);
-  const north = (L, id) => ['CMP', 'ERM', 'TRF', 'FML', 'NIN'].includes(id) || L.km > 42.5;
-
-  // Urbanos de Braga (Friday evening: semidirects on the half hours)
-  ser(15, pick(30, 60, 30)).forEach((t, i) => mkSvc(15501 + 2 * i, 'URB', BRAGA, t, all));
-  ser(10, pick(30, 60, 30)).forEach((t, i) => mkSvc(15500 + 2 * i, 'URB', revNames(BRAGA), t, all));
-  if (k === 'fri') ser(0, 30, T(17, 0), T(19, 30)).forEach((t, i) => mkSvc(15601 + 2 * i, 'URB', BRAGA, t, only('CMP', 'ERM', 'TRF', 'LSD', 'FML', 'NIN', 'TDM')));
-  // Urbanos de Guimarães
-  ser(10, 60).forEach((t, i) => mkSvc(15201 + 2 * i, 'URB', GUIM, t, all));
-  ser(35, 60).forEach((t, i) => mkSvc(15200 + 2 * i, 'URB', revNames(GUIM), t, all));
-  if (k === 'fri') ser(40, 60, T(17, 0), T(19, 0)).forEach((t, i) => mkSvc(15251 + 2 * i, 'URB', GUIM, t, all));
-  // Urbanos de Caíde / Marco de Canaveses
-  ser(5, 60).forEach((t, i) => mkSvc(15401 + 2 * i, 'URB', CAIDE, t, all));
-  ser(50, 60).forEach((t, i) => mkSvc(15400 + 2 * i, 'URB', revNames(CAIDE), t, all));
-  ser(35, pick(60, 120, 60)).forEach((t, i) => mkSvc(15451 + 2 * i, 'URB', MARCO, t, all));
-  ser(40, pick(60, 120, 60)).forEach((t, i) => mkSvc(15450 + 2 * i, 'URB', revNames(MARCO), t, all));
-  // Urbanos de Aveiro (Linha do Norte) — terminam e invertem em Campanhã
-  ser(18, pick(30, 60, 30)).forEach((t, i) => mkSvc(16001 + 2 * i, 'URB', ['NORTE_CMP'], t, all));
-  ser(5, pick(30, 60, 30)).forEach((t, i) => mkSvc(16000 + 2 * i, 'URB', ['-NORTE_CMP'], t, all));
-  // Urbanos Ovar ⇄ Leça do Balio (Linha de Leixões), through the Campanhã underpass
-  const LECA = ['NORTE_CMP', 'CMP_CTM', '-SGM_CTM', '-LXS_SGM'];
-  ser(25, pick(60, 120, 60)).forEach((t, i) => cut(mkSvc(16101 + 2 * i, 'URB', LECA, t, all), 'LCB'));
-  ser(40, pick(60, 120, 60)).forEach((t, i) => cutStart(mkSvc(16100 + 2 * i, 'URB', revNames(LECA), t, all), 'LCB', t));
-  // Regionais do Minho: Valença and Viana alternate (off > 60 = the odd hour)
-  const regTo = (num, t0, end) => cut(mkSvc(num, 'REG', MINHO, t0, north), end);
-  const regFrom = (num, t0, start) => cutStart(mkSvc(num, 'REG', revNames(MINHO), t0, north), start, t0);
-  const rs = pick(120, 240, 120);
-  ser(20, rs).forEach((t, i) => regTo(4401 + 2 * i, t, 'VLC'));
-  ser(rs === 240 ? 140 : 80, rs).forEach((t, i) => regTo(4451 + 2 * i, t, 'VCT'));
-  ser(105, rs).forEach((t, i) => regFrom(4400 + 2 * i, t, 'VLC'));
-  ser(30, rs).forEach((t, i) => regFrom(4450 + 2 * i, t, 'VCT'));
-  // Celta Porto ⇄ Vigo
-  const CELTA = ['CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_NIN', 'NIN_TUI'];
-  pick([T(8, 15)], [T(8, 15)], [T(19, 22)]).filter(inWin).forEach((t, i) => mkSvc(421 + 2 * i, 'INT', CELTA, t, only('NIN', 'BCL', 'VCT', 'VLC')));
-  pick([T(7, 25)], [T(7, 25)], [T(17, 40)]).filter(inWin).forEach((t, i) => mkSvc(420 + 2 * i, 'INT', revNames(CELTA), t, only('VLC', 'VCT', 'BCL', 'NIN')));
-  // Alfa Pendular / Intercidades (Lisboa)
-  const AP = ['NORTE_CMP', 'CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_NIN', 'NIN_BRG'], IC = ['NORTE_CMP', 'CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_GMR'];
-  pick([T(7, 52)], [T(8, 52)], [T(17, 52), T(19, 52)]).filter(inWin).forEach((t, i) => mkSvc(131 + 2 * i, 'AP', AP, t, only('CMP', 'FML')));
-  pick([T(6, 30), T(9, 30)], [T(7, 30), T(10, 30)], [T(17, 30), T(19, 30)]).filter(inWin).forEach((t, i) => mkSvc(130 + 2 * i, 'AP', revNames(AP), t, only('CMP', 'FML')));
-  pick([T(8, 48)], [T(9, 48)], [T(18, 48)]).filter(inWin).forEach((t, i) => mkSvc(621 + 2 * i, 'IC', IC, t, only('CMP', 'STS', 'VZL')));
-  pick([T(6, 52)], [T(7, 52)], [T(17, 52)]).filter(inWin).forEach((t, i) => mkSvc(620 + 2 * i, 'IC', revNames(IC), t, only('VZL', 'STS', 'CMP')));
-  // Douro
-  const irStops = only('CMP', 'ERM', 'PRD', 'Penafiel', 'CAI', 'LVR', 'MCN', 'MST', 'ARG', 'ERD', 'RGA');
-  pick([T(7, 20), T(9, 20)], [T(8, 20), T(10, 20)], [T(17, 20), T(19, 20)]).filter(inWin).forEach((t, i) => mkSvc(861 + 2 * i, 'IR', DOURO, t, irStops));
-  pick([T(6, 25)], [T(7, 25), T(9, 25)], [T(16, 45), T(18, 25)]).filter(inWin).forEach((t, i) => mkSvc(860 + 2 * i, 'IR', revNames(DOURO), t, irStops));
-  ser(50, 120).forEach((t, i) => cut(mkSvc(4601 + 2 * i, 'RD', ['MCN_POC'], t, all), 'RGA'));
-  ser(100, 120).forEach((t, i) => cutStart(mkSvc(4600 + 2 * i, 'RD', ['-MCN_POC'], t, all), 'RGA', t));
-
-  // Mercadorias — Leixões, Devesas (Linha do Norte), Vigo and the goods terminals
-  const F = {
-    LX_TUI: ['LXS_SGM', 'SGM_ERM', 'ERM_LSD', 'LSD_NIN', 'NIN_TUI'],
-    LX_NORTE: ['LXS_SGM', 'SGM_CTM', '-CMP_CTM', '-NORTE_CMP'],
-    DEV_TUI: ['NORTE_CMP', 'CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_NIN', 'NIN_TUI'],
-    DEV_MINHO: ['NORTE_CMP', 'CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_NIN', 'NIN_BRG'],
-    DEV_DOURO: ['NORTE_CMP', 'CMP_CTM', 'CTM_ERM', 'ERM_CAI', 'CAI_MCN', 'MCN_POC'],
-    LX_MINHO: ['LXS_SGM', 'SGM_ERM', 'ERM_LSD'],
+  const num = (base, i) => base + 2 * i;
+  const svcs = (line, list) => list.forEach(s => s.line = line);
+  // a pair of clock-face services: out (odd numbers, away from Porto) and back (even)
+  const both = (line, base, cat, names, offA, offB, step, stopFn, o) => {
+    const a = ser(offA, step).map((t, i) => mkSvc(num(base + 1, i), cat, names, t, stopFn || all, o));
+    const b = ser(offB, step).map((t, i) => mkSvc(num(base, i), cat, revNames(names), t, stopFn || all, o));
+    svcs(line, [...a, ...b]); return [a, b];
   };
-  const none = () => false;
-  // [number, corridor, reverse?, time, length, terminal to end at (outbound) or start from (return)]
+  const at = (line, base, cat, names, times, stopFn, o) => { const l = times.filter(inWin).map((t, i) => mkSvc(num(base, i), cat, names, t, stopFn, o)); svcs(line, l); return l; };
+
+  // ════ URBANOS DO PORTO (CP) ════
+  const BRAGA = ['SB_CMP', 'CMP_ERM', 'ERM_NIN', 'NIN_BRG'];
+  const GUIM = ['SB_CMP', 'CMP_ERM', 'ERM_NIN:ERM>LSD', 'LSD_GMR'];
+  const CAIDE = ['SB_CMP', 'CMP_ERM', 'ERM_POC:ERM>CAI'], MARCO = ['SB_CMP', 'CMP_ERM', 'ERM_POC:ERM>MCN'];
+  const OVAR_AER = ['N_CMP', 'CMP_LCB', 'LCB_NIN:LCB>AER'];
+  const GAIA_BCL = ['N_CMP:DVS>CMP', 'CMP_ERM', 'ERM_NIN', 'NIN_TUI:NIN>BCL'];
+  const BRG_VCT = ['NIN_BRG:BRG>TDM', 'C_NIN', 'NIN_TUI:MDS>VCT'];
+  const BRG_AER = ['NIN_BRG:BRG>NIN', 'LCB_NIN:NIN>AER'], VCT_AER = ['NIN_TUI:VCT>NIN', 'LCB_NIN:NIN>AER'];
+  both('Braga', 15500, 'URB', BRAGA, 15, 10, pick(30, 60, 30));
+  if (k === 'fri') svcs('Braga', ser(0, 30, T(17, 0), T(19, 30)).map((t, i) => mkSvc(num(15601, i), 'URB', BRAGA, t, only('CMP', 'ERM', 'TRF', 'LSD', 'FML', 'NIN', 'TDM'), { title: 'Urbano semidireto Porto → Braga' })));
+  both('Guimarães', 15200, 'URB', GUIM, 10, 35, 60);
+  if (k === 'fri') svcs('Guimarães', ser(40, 60, T(17, 0), T(19, 0)).map((t, i) => mkSvc(num(15251, i), 'URB', GUIM, t, all)));
+  both('Caíde', 15400, 'URB', CAIDE, 5, 50, 60);
+  both('Marco', 15450, 'URB', MARCO, 35, 40, pick(60, 120, 60));
+  // Aveiro urbanos (Linha do Norte) turn at Campanhã
+  both('Aveiro', 16000, 'URB', ['-N_CMP'], 5, 18, pick(30, 60, 30));
+  // Ovar ⇄ Aeroporto through the underpass, São Gemil and Leça do Balio
+  both('Ovar – Aeroporto', 16100, 'URB', OVAR_AER, 40, 25, pick(60, 120, 60));
+  // Gaia ⇄ Barcelos (all stops: it shares the Minho line with the Braga urbanos and cannot overtake them)
+  both('Gaia – Barcelos', 16300, 'URB', GAIA_BCL, 20, 50, pick(60, 120, 60));
+  // Braga ⇄ Viana do Castelo by the Nine curve; Braga and Viana ⇄ Aeroporto over the LAV
+  both('Braga – Viana', 16500, 'URB', BRG_VCT, 45, 5, 120);
+  both('Braga – Aeroporto', 16700, 'URB', BRG_AER, 25, 55, pick(60, 120, 60));
+  both('Viana – Aeroporto', 16900, 'URB', VCT_AER, 105, 75, 120);
+
+  // ════ REGIONAIS E INTERREGIONAIS (CP) ════
+  const MINHO = ['SB_CMP', 'CMP_ERM', 'ERM_NIN', 'NIN_TUI'];
+  const north = (L, id) => ['CMP', 'ERM', 'TRF', 'FML', 'NIN'].includes(id) || L.km > 42.5;
+  svcs('Minho', ser(80, 240).map((t, i) => cut(mkSvc(num(4451, i), 'REG', MINHO, t, north), 'VCT')));
+  svcs('Minho', ser(30, 240).map((t, i) => cutStart(mkSvc(num(4450, i), 'REG', revNames(MINHO), t, north), 'VCT', t)));
+  // IR Pocinho → Valença by the Ermesinde curve (no reversal), IR Guimarães ⇄ Viana by the Lousado curve,
+  // IR Braga ⇄ Vigo by the Nine curve and the Linha do Minho
+  const IRPV = ['ERM_POC:POC>VAL', 'C_ERM', 'ERM_NIN:CIM>NIN', 'NIN_TUI:NIN>VLC'];
+  const irpv = only('RGA', 'ERD', 'ARG', 'MST', 'MCN', 'LVR', 'CAI', 'Penafiel', 'PRD', 'TRF', 'FML', 'NIN', 'BCL', 'VCT', 'CMN', 'VLC');
+  at('IR Douro – Minho', 851, 'IR', IRPV, pick([T(4, 50), T(6, 50)], [T(6, 50), T(8, 50)], [T(14, 50), T(16, 50)]), irpv, { title: 'InterRegional Pocinho → Valença (concordância de Ermesinde)' });
+  at('IR Douro – Minho', 850, 'IR', revNames(IRPV), pick([T(6, 30), T(8, 30)], [T(8, 30)], [T(16, 30), T(18, 30)]), irpv, { title: 'InterRegional Valença → Pocinho (concordância de Ermesinde)' });
+  const IRGV = ['LSD_GMR:GMR>STS', 'C_LSD', 'ERM_NIN:FML>NIN', 'NIN_TUI:NIN>VCT'];
+  const irgv = only('GMR', 'VZL', 'STS', 'FML', 'NIN', 'BCL', 'BRR', 'VCT');
+  svcs('IR Guimarães – Viana', ser(20, 120).map((t, i) => mkSvc(num(871, i), 'IR', IRGV, t, irgv, { title: 'InterRegional Guimarães → Viana do Castelo (concordância de Lousado)' })));
+  svcs('IR Guimarães – Viana', ser(80, 120).map((t, i) => mkSvc(num(870, i), 'IR', revNames(IRGV), t, irgv, { title: 'InterRegional Viana do Castelo → Guimarães (concordância de Lousado)' })));
+  const IRBV = ['NIN_BRG:BRG>TDM', 'C_NIN', 'NIN_TUI:MDS>TUI'];
+  const irbv = only('BRG', 'BCL', 'VCT', 'CMN', 'VLC');
+  at('IR Braga – Vigo', 891, 'IR', IRBV, pick([T(6, 5), T(8, 5)], [T(8, 5)], [T(16, 5), T(18, 5)]), irbv, { title: 'InterRegional Braga → Vigo (concordância de Nine, Linha do Minho)', op: 'CP · Renfe' });
+  at('IR Braga – Vigo', 890, 'IR', revNames(IRBV), pick([T(5, 20), T(7, 20)], [T(7, 20), T(9, 20)], [T(16, 20), T(18, 20)]), irbv, { title: 'InterRegional Vigo → Braga (Linha do Minho, concordância de Nine)', op: 'CP · Renfe' });
+  // Douro
+  const DOURO = ['SB_CMP', 'CMP_ERM', 'ERM_POC'];
+  const irStops = only('CMP', 'ERM', 'PRD', 'Penafiel', 'CAI', 'LVR', 'MCN', 'MST', 'ARG', 'ERD', 'RGA');
+  at('Douro', 861, 'IR', DOURO, pick([T(7, 20), T(9, 20)], [T(8, 20), T(10, 20)], [T(17, 20), T(19, 20)]), irStops, { title: 'InterRegional Porto → Régua · Pocinho' });
+  at('Douro', 860, 'IR', revNames(DOURO), pick([T(6, 25)], [T(7, 25), T(9, 25)], [T(16, 45), T(18, 25)]), irStops, { title: 'InterRegional Pocinho · Régua → Porto' });
+  svcs('Douro', ser(50, 120).map((t, i) => cut(mkSvc(num(4601, i), 'REG', ['ERM_POC:MCN>POC'], t, all), 'RGA')));
+  svcs('Douro', ser(100, 120).map((t, i) => cutStart(mkSvc(num(4600, i), 'REG', ['ERM_POC:POC>MCN'], t, all), 'RGA', t)));
+
+  // ════ LONGO CURSO CONVENCIONAL (CP) ════
+  const AP = ['N_CMP', 'CMP_ERM', 'ERM_NIN', 'NIN_BRG'], IC = ['N_CMP', 'CMP_ERM', 'ERM_NIN:ERM>LSD', 'LSD_GMR'];
+  at('Alfa Pendular', 131, 'AP', AP, pick([T(7, 52)], [T(8, 52)], [T(17, 52), T(19, 52)]), only('CMP', 'FML'), { title: 'Alfa Pendular Lisboa → Braga (Linha do Norte)' });
+  at('Alfa Pendular', 130, 'AP', revNames(AP), pick([T(6, 30), T(9, 30)], [T(7, 30), T(10, 30)], [T(17, 30), T(19, 30)]), only('CMP', 'FML'), { title: 'Alfa Pendular Braga → Lisboa (Linha do Norte)' });
+  at('Intercidades', 621, 'IC', IC, pick([T(8, 48)], [T(9, 48)], [T(18, 48)]), only('CMP', 'STS', 'VZL'), { title: 'Intercidades Lisboa → Guimarães' });
+  at('Intercidades', 620, 'IC', revNames(IC), pick([T(6, 52)], [T(7, 52)], [T(17, 52)]), only('VZL', 'STS', 'CMP'), { title: 'Intercidades Guimarães → Lisboa' });
+
+  // ════ ALTA VELOCIDADE (2030) ════
+  const LIS_POR = ['LAV_CMP'], POR_VIGO = ['CMP_LCB', 'LCB_NIN', 'NIN_BRG:NIN>TDM', 'TDM_VIGO'], LIS_VIGO = ['LAV_CMP', ...POR_VIGO];
+  const LIS_BAV = ['LAV_CMP', 'CMP_LCB', 'LCB_NIN', 'NIN_BRG:NIN>TDM', 'TDM_VIGO:TDM>BAV'];
+  const avLP = only('SOV', 'CMP'), avV = only('CMP', 'AER', 'NIN', 'BAV'), avD = only('CMP');
+  const dbl = k === 'fri' ? { len: 400 } : {};
+  // Lisboa ⇄ Porto: CP every hour, Iryo and Renfe a few times
+  at('AV Lisboa – Porto', 701, 'AVCP', LIS_POR, ser(10, 60, A - 2 * H), avLP, Object.assign({ title: 'AV CP Lisboa → Porto Campanhã' }, dbl));
+  at('AV Lisboa – Porto', 700, 'AVCP', revNames(LIS_POR), ser(40, 60, A - 2 * H), avLP, Object.assign({ title: 'AV CP Porto Campanhã → Lisboa' }, dbl));
+  at('AV Lisboa – Porto', 6101, 'IRY', LIS_POR, pick([T(7, 35), T(9, 35)], [T(9, 35)], [T(17, 35), T(19, 35)]), avLP, { title: 'Iryo Lisboa → Porto' });
+  at('AV Lisboa – Porto', 6100, 'IRY', revNames(LIS_POR), pick([T(6, 5), T(8, 5)], [T(8, 5), T(10, 5)], [T(16, 5), T(18, 5), T(20, 5)]), avLP, { title: 'Iryo Porto → Lisboa' });
+  // Lisboa ⇄ Vigo (Renfe), every two hours
+  at('AV Lisboa – Vigo', 2001, 'AVE', LIS_VIGO, ser(25, 120, A - 2 * H), avV, { title: 'AVE Lisboa → Porto → Vigo' });
+  at('AV Lisboa – Vigo', 2000, 'AVE', revNames(LIS_VIGO), ser(35, 120, A - 2 * H), avV, { title: 'AVE Vigo → Porto → Lisboa' });
+  // Porto ⇄ Vigo (Renfe AVE and Avlo), in the other hour
+  at('AV Porto – Vigo', 2101, 'AVE', POR_VIGO, ser(95, 240, A - H), avV, { title: 'AVE Porto Campanhã → Vigo' });
+  at('AV Porto – Vigo', 8101, 'AVLO', POR_VIGO, ser(215, 240, A - H), avV, { title: 'Avlo Porto Campanhã → Vigo' });
+  at('AV Porto – Vigo', 2100, 'AVE', revNames(POR_VIGO), ser(5, 240, A - 2 * H), avV, { title: 'AVE Vigo → Porto Campanhã' });
+  at('AV Porto – Vigo', 8100, 'AVLO', revNames(POR_VIGO), ser(125, 240, A - 2 * H), avV, { title: 'Avlo Vigo → Porto Campanhã' });
+  // direct Lisboa – Porto – Vigo: Campanhã only
+  at('AV Lisboa – Vigo', 2201, 'AVE', LIS_VIGO, pick([T(6, 40)], [T(8, 40)], [T(17, 40)]), avD, { title: 'AVE direto Lisboa → Porto → Vigo (só Campanhã)' });
+  at('AV Lisboa – Vigo', 2200, 'AVE', revNames(LIS_VIGO), pick([T(7, 10)], [T(9, 10)], [T(18, 10)]), avD, { title: 'AVE direto Vigo → Porto → Lisboa (só Campanhã)' });
+  // CP to Braga AV and Iryo to Vigo
+  at('AV Lisboa – Braga', 751, 'AVCP', LIS_BAV, pick([T(5, 55), T(7, 55)], [T(7, 55)], [T(16, 55), T(18, 55)]), only('SOV', 'CMP', 'AER', 'BAV'), { title: 'AV CP Lisboa → Braga AV' });
+  at('AV Lisboa – Braga', 750, 'AVCP', revNames(LIS_BAV), pick([T(6, 50), T(8, 50)], [T(9, 50)], [T(16, 50), T(18, 50)]), only('SOV', 'CMP', 'AER', 'BAV'), { title: 'AV CP Braga AV → Lisboa' });
+  at('AV Lisboa – Vigo', 6201, 'IRY', LIS_VIGO, pick([T(7, 5)], [T(9, 5)], [T(17, 5)]), avV, { title: 'Iryo Lisboa → Porto → Vigo' });
+  at('AV Lisboa – Vigo', 6200, 'IRY', revNames(LIS_VIGO), pick([T(7, 50)], [T(9, 50)], [T(18, 50)]), avV, { title: 'Iryo Vigo → Porto → Lisboa' });
+
+  // ════ COMBOIOS NOTURNOS: Campanhã – Aeroporto – Braga AV – Vigo ════
+  const nt = only('CMP', 'AER', 'BAV');
+  const NIGHT = [['Madrid-Chamartín', 'Trenhotel', 941, T(19, 5), T(6, 25)], ['Barcelona-Sants', 'Trenhotel', 943, T(19, 35), T(7, 0)],
+    ['Salamanca · Medina del Campo', 'Trenhotel', 945, T(20, 5), T(5, 55)], ['Paris-Austerlitz', 'Sud Expresso', 311, T(20, 35), T(7, 35)]];
+  for (const [to, brand, n, dep, arrB] of NIGHT) {
+    const op = n === 311 ? 'Renfe · SNCF' : 'Renfe';
+    if (k === 'fri') at('Noturno', n, 'NOT', POR_VIGO, [dep], nt, { op, title: `${brand} Porto → ${to}` });
+    else at('Noturno', n - 1, 'NOT', revNames(POR_VIGO), [arrB + (k === 'sat' ? 3600 : 0)], nt, { op, title: `${brand} ${to} → Porto` });
+  }
+
+  // ════ MERCADORIAS ════
+  const F = {
+    LX_TUI: ['LCB_LXS:LXS>LCB', 'CMP_LCB:LCB>SGM', 'SGM_ERM', 'ERM_NIN', 'NIN_TUI'],
+    LX_DVS: ['LCB_LXS:LXS>LCB', 'CMP_LCB:LCB>CMP', 'N_CMP:CMP>DVS'],
+    NORTE_LX: ['N_CMP', 'CMP_LCB', 'LCB_LXS'],
+    DVS_TUI: ['N_CMP:DVS>CMP', 'CMP_ERM', 'ERM_NIN', 'NIN_TUI'],
+    DVS_MINHO: ['N_CMP:DVS>CMP', 'CMP_ERM', 'ERM_NIN', 'NIN_BRG'],
+    DVS_DOURO: ['N_CMP:DVS>CMP', 'CMP_ERM', 'ERM_POC'],
+    LX_MINHO: ['LCB_LXS:LXS>LCB', 'CMP_LCB:LCB>SGM', 'SGM_ERM', 'ERM_NIN:ERM>LSD'],
+  };
+  // [number, operator, corridor, reverse?, time, length, terminal to end at (outbound) or start from (return)]
   const goodsList = {
-    wk: [[62501, 'LX_TUI', 0, T(5, 50), 400], [62500, 'LX_TUI', 1, T(6, 30), 400], [54001, 'LX_NORTE', 1, T(6, 55), 500], [54003, 'LX_NORTE', 0, T(8, 40), 500],
-      [62503, 'DEV_TUI', 0, T(8, 0), 400],
-      [69101, 'DEV_MINHO', 0, T(5, 55), 450, 'CIM'], [69102, 'DEV_MINHO', 1, T(8, 50), 450, 'CIM'],
-      [69301, 'DEV_MINHO', 0, T(6, 40), 500, 'TDM'], [69302, 'DEV_MINHO', 1, T(9, 15), 500, 'TDM'],
-      [69201, 'LX_MINHO', 0, T(7, 5), 500, 'LEA'], [69202, 'LX_MINHO', 1, T(9, 25), 500, 'LEA'],
-      [69601, 'DEV_DOURO', 0, T(6, 10), 400, 'SMC'], [69602, 'DEV_DOURO', 1, T(8, 45), 400, 'SMC']],
-    sat: [[62501, 'LX_TUI', 0, T(7, 20), 400], [54001, 'LX_NORTE', 1, T(8, 15), 500],
-      [69401, 'LX_TUI', 0, T(7, 40), 400, 'DRQ'], [69402, 'LX_TUI', 1, T(10, 35), 400, 'DRQ'],
-      [69501, 'DEV_DOURO', 0, T(7, 30), 300, 'GOD']],
-    fri: [[62500, 'LX_TUI', 1, T(16, 50), 400], [54003, 'LX_NORTE', 0, T(17, 10), 500], [62503, 'DEV_TUI', 0, T(19, 40), 400],
-      [69401, 'LX_TUI', 0, T(16, 40), 400, 'DRQ'], [69402, 'LX_TUI', 1, T(19, 20), 400, 'DRQ'],
-      [69502, 'DEV_DOURO', 1, T(17, 5), 300, 'GOD'],
-      [69101, 'DEV_MINHO', 0, T(16, 45), 450, 'CIM'], [69102, 'DEV_MINHO', 1, T(19, 30), 450, 'CIM'],
-      [69302, 'DEV_MINHO', 1, T(17, 35), 500, 'TDM']],
+    wk: [[62501, 'Medway', 'LX_TUI', 0, T(5, 50), 400], [62500, 'Renfe Mercancías', 'LX_TUI', 1, T(6, 30), 400], [54001, 'Medway', 'LX_DVS', 1, T(6, 55), 500],
+      [54003, 'Medway', 'LX_DVS', 0, T(8, 40), 500], [62503, 'Renfe Mercancías', 'DVS_TUI', 0, T(8, 0), 400], [55001, 'Medway', 'NORTE_LX', 0, T(7, 20), 500],
+      [55002, 'Takargo', 'NORTE_LX', 1, T(9, 0), 500],
+      [69101, 'Medway', 'DVS_MINHO', 0, T(5, 55), 450, 'CIM'], [69102, 'Medway', 'DVS_MINHO', 1, T(8, 50), 450, 'CIM'],
+      [69301, 'Captrain', 'DVS_MINHO', 0, T(6, 40), 500, 'TDM'], [69302, 'Captrain', 'DVS_MINHO', 1, T(9, 15), 500, 'TDM'],
+      [69201, 'Takargo', 'LX_MINHO', 0, T(7, 5), 500, 'LEA'], [69202, 'Takargo', 'LX_MINHO', 1, T(9, 25), 500, 'LEA'],
+      [69601, 'Medway', 'DVS_DOURO', 0, T(6, 10), 400, 'SMC'], [69602, 'Medway', 'DVS_DOURO', 1, T(8, 45), 400, 'SMC']],
+    sat: [[62501, 'Medway', 'LX_TUI', 0, T(7, 20), 400], [54001, 'Medway', 'LX_DVS', 1, T(8, 15), 500], [55001, 'Medway', 'NORTE_LX', 0, T(9, 10), 500],
+      [69401, 'Takargo', 'LX_TUI', 0, T(7, 40), 400, 'DRQ'], [69402, 'Takargo', 'LX_TUI', 1, T(10, 35), 400, 'DRQ'],
+      [69501, 'Medway', 'DVS_DOURO', 0, T(7, 30), 300, 'GOD']],
+    fri: [[62500, 'Renfe Mercancías', 'LX_TUI', 1, T(16, 50), 400], [54003, 'Medway', 'LX_DVS', 0, T(17, 10), 500], [62503, 'Renfe Mercancías', 'DVS_TUI', 0, T(19, 40), 400],
+      [55002, 'Takargo', 'NORTE_LX', 1, T(18, 0), 500],
+      [69401, 'Takargo', 'LX_TUI', 0, T(16, 40), 400, 'DRQ'], [69402, 'Takargo', 'LX_TUI', 1, T(19, 20), 400, 'DRQ'],
+      [69502, 'Medway', 'DVS_DOURO', 1, T(17, 5), 300, 'GOD'],
+      [69101, 'Medway', 'DVS_MINHO', 0, T(16, 45), 450, 'CIM'], [69102, 'Medway', 'DVS_MINHO', 1, T(19, 30), 450, 'CIM'],
+      [69302, 'Captrain', 'DVS_MINHO', 1, T(17, 35), 500, 'TDM']],
   }[k];
-  for (const [num, cor, back, t, len, term] of goodsList) {
-    const names = back ? revNames(F[cor]) : F[cor];
-    const sv = mkSvc(num, 'MERC', names, t, none, { len });
-    if (term && back) cutStart(sv, term, t); else if (term) cut(sv, term);
+  for (const [n, op, cor, back, t, len, term] of goodsList) {
+    const s = mkSvc(n, 'MERC', back ? revNames(F[cor]) : F[cor], t, none, { len, op });
+    if (term && back) cutStart(s, term, t); else if (term) cut(s, term);
+    s.title = `${op}: ${s.from.replace(/ \(.*\)/, '')} → ${s.to.replace(/ \(.*\)/, '')}`; s.line = 'Mercadorias';
   }
 
-  // Comboios especiais (loco-hauled: reversals need the locomotive to run round)
-  const MINHO_UP = revNames(['CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_NIN', 'NIN_TUI']), DOURO_DN = ['CMP_CTM', 'CTM_ERM', 'ERM_CAI', 'CAI_MCN', 'MCN_POC'];
-  if (k === 'wk') mkSvc(29011, 'ESP', ['-NIN_BRG', '-LSD_NIN', '-TRF_LSD', 'TRF_LSD', 'LSD_GMR'], T(8, 35), only('BRG', 'GMR'),
-    { rev: ['TRF'], title: 'Especial escolar Braga → Guimarães' });
-  if (k === 'sat') cut(cutStart(mkSvc(29021, 'ESP', [...MINHO_UP, ...DOURO_DN], T(7, 20), only('VCT', 'BCL', 'RGA'),
-    { rev: ['CMP'], title: 'Comboio do Vinho · Valença → Régua', len: 220 }), 'VLC', T(7, 20)), 'RGA');
+  // ════ COMBOIOS ESPECIAIS (loco-hauled) ════
+  const VLC_RGA = ['NIN_TUI:VLC>NIN', 'ERM_NIN:NIN>CIM', 'C_ERM:CIM>VAL', 'ERM_POC:VAL>RGA'];
+  if (k === 'wk') svcs('Especial', [mkSvc(29011, 'ESP', ['NIN_BRG:BRG>NIN', 'ERM_NIN:NIN>FML', 'C_LSD:FML>STS', 'LSD_GMR:STS>GMR'], T(8, 35), only('BRG', 'GMR'),
+    { title: 'Especial escolar Braga → Guimarães (concordância de Lousado)' })]);
+  if (k === 'sat') svcs('Especial', [mkSvc(29021, 'ESP', VLC_RGA, T(7, 20), only('VCT', 'BCL', 'RGA'), { title: 'Comboio do Vinho · Valença → Régua (concordância de Ermesinde)', len: 220 })]);
   if (k === 'fri') {
-    cut(cutStart(mkSvc(29031, 'ESP', [...revNames(DOURO_DN), ...revNames(MINHO_UP)], T(16, 45), only('MCN', 'BCL', 'VCT'),
-      { rev: ['CMP'], title: 'Especial Régua → Viana do Castelo', len: 220 }), 'RGA', T(16, 45)), 'VCT');
-    mkSvc(29033, 'ESP', revNames(['CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_GMR']), T(18, 40), only('VZL', 'STS'),
-      { title: 'Especial adeptos Guimarães → Campanhã (Dragão)' });
+    svcs('Especial', [mkSvc(29031, 'ESP', revNames(VLC_RGA), T(16, 45), only('MCN', 'BCL', 'VCT'), { title: 'Especial Régua → Viana do Castelo (concordância de Ermesinde)', len: 220 })]);
+    const sp = mkSvc(29033, 'ESP', ['LSD_GMR:GMR>LSD', 'ERM_NIN:LSD>ERM', '-CMP_ERM'], T(18, 40), only('VZL', 'STS'), { title: 'Especial adeptos Guimarães → Campanhã (Dragão)' });
+    sp.line = 'Especial';
   }
+  // the Régua → Viana special starts at Régua and ends at Viana
+  for (const s of SIM.svc.filter(s => s.num === '29031')) { cutStart(s, 'RGA', T(16, 45)); cut(s, 'VCT'); }
+  for (const s of SIM.svc.filter(s => s.num === '29021')) { cut(s, 'RGA'); }
 
+  // trains that left before the shift: they are already on their way
+  SIM.svc = SIM.svc.filter(s => cutIn(s, scn.t0 + 90));
+  SIM.svcById = {}; for (const s of SIM.svc) SIM.svcById[s.id] = s;
   // turnarounds (rotações de material): link arrivals at termini to later departures
-  const arrivals = SIM.svc.filter(s => NET.loc[s.plan[s.plan.length - 1].loc].type === 'st').sort((a, b) => a.plan[a.plan.length - 1].t - b.plan[b.plan.length - 1].t);
+  const arrivals = SIM.svc.filter(s => !s.split && NET.loc[s.plan[s.plan.length - 1].loc].type === 'st').sort((a, b) => a.plan[a.plan.length - 1].t - b.plan[b.plan.length - 1].t);
   for (const a of arrivals) {
+    if (a.next || a.cat === 'VAC' || a.attach || a.cat === 'NOT') continue;
     const last = a.plan[a.plan.length - 1], turn = a.cat === 'URB' ? 420 : a.cat === 'MERC' ? 2400 : 900;
-    const dep = SIM.svc.filter(s => s !== a && !s.linkedFrom && s.origin === 'st' && s.cat === a.cat && s.plan[0].loc === last.loc && s.plan[0].dep >= last.t + turn && s.plan[0].dep <= last.t + 4 * 3600)
+    const dep = SIM.svc.filter(s => s !== a && !s.linkedFrom && s.origin === 'st' && s.cat === a.cat && (s.op === a.op) && s.plan[0].loc === last.loc && s.plan[0].dep >= last.t + turn && s.plan[0].dep <= last.t + (a.cat === 'URB' ? 2700 : 5400) && turnFeasible(a, s))
       .sort((x, y) => x.plan[0].dep - y.plan[0].dep)[0];
     if (dep) { a.next = dep.id; dep.linkedFrom = a.id; }
   }
+  bookPlatforms();
   SIM.svc.sort((a, b) => a.plan[0].t - b.plan[0].t);
+}
+// can a set arriving on service a turn round for service b without going round a loop of lines?
+function turnFeasible(a, b) {
+  const X = b.plan[0].loc, prev = a.plan[a.plan.length - 2], n1 = b.plan[2] || b.plan[1];
+  if (!prev || !n1 || !NET.st[X]) return true;
+  const roads = NET.st[X].tracks.filter(tr => !tr.e.depot && (tr.e.plat || a.cat === 'MERC'));
+  const near = (fn) => { const ds = roads.map(fn), best = Math.min(...ds); return roads.filter((_, i) => ds[i] <= best + LOOPSLACK && ds[i] < Infinity); };
+  const arr = near(tr => Math.min(distTo(tr.e.id, 1, prev.loc), distTo(tr.e.id, -1, prev.loc)));
+  const dep = new Set(near(tr => Math.min(distTo(tr.e.id, 1, n1.loc), distTo(tr.e.id, -1, n1.loc))));
+  return arr.some(tr => dep.has(tr));
+}
+// platform booking at the big stations: each stop gets a road (vía) it can reach from where it comes from and leave toward where it goes
+function bookPlatforms() {
+  const BIG = ['CMP', 'SB', 'AER', 'BAV', 'NIN', 'BRG', 'SOV'], busy = {};
+  const stops = [];
+  for (const s of SIM.svc) s.plan.forEach((p, i) => { if (p.stop && BIG.includes(p.loc) && s.cat !== 'VAC' && s.cat !== 'MERC') stops.push({ s, p, i }); });
+  stops.sort((a, b) => a.p.t - b.p.t);
+  for (const { s, p, i } of stops) {
+    const st = NET.st[p.loc], len = s.len || CAT[s.cat].len, prev = s.plan[i - 1], next = s.plan[i + 1], next2 = s.plan[i + 2];
+    const ok = tr => {
+      if (!tr.e.plat || tr.len < len + 20) return false;
+      for (const d of [1, -1]) {
+        const fromOK = !prev || distTo(tr.e.id, -d, prev.loc) < Infinity;
+        const toOK = !next || p.rev || distTo(tr.e.id, d, next.loc) < Infinity && (!next2 || distTo(tr.e.id, d, next2.loc) < Infinity);
+        if (fromOK && toOK) return true;
+      }
+      return false;
+    };
+    const cands = st.tracks.filter(ok).sort((x, y) => (!!x.e.av !== AVCATS.has(s.cat)) - (!!y.e.av !== AVCATS.has(s.cat))); if (!cands.length) continue;
+    const b = busy[p.loc] = busy[p.loc] || {};
+    const until = i === s.plan.length - 1 ? p.t + (s.next ? 1500 : 600) : p.dep + 60;
+    const tr = cands.find(tr => (b[tr.n] || 0) < p.t - 60) || cands.sort((x, y) => (b[x.n] || 0) - (b[y.n] || 0))[0];
+    p.via = tr.n; b[tr.n] = until;
+  }
 }
 // trim a service so it ends / starts at a given station (recomputes nothing — times stay valid)
 function cut(s, end) {
   const i = s.plan.findIndex(p => p.loc === end); s.plan = s.plan.slice(0, i + 1);
-  const l = s.plan[s.plan.length - 1]; l.stop = true; l.dep = l.t; s.to = NET.loc[end].name;
+  const l = s.plan[s.plan.length - 1]; l.stop = true; l.dep = l.t; l.rev = false; s.to = NET.loc[end].name;
+  return s;
 }
-// start a service at an intermediate station, departing there at time t0
 function cutStart(s, start, t0) {
   const i = s.plan.findIndex(p => p.loc === start), base = s.plan[i];
   const shift = t0 - base.dep;
   s.plan = s.plan.slice(i);
   for (const p of s.plan) { p.t += shift; p.dep += shift; }
-  s.plan[0].stop = true; s.plan[0].t = t0; s.plan[0].dep = t0;
+  s.plan[0].stop = true; s.plan[0].t = t0; s.plan[0].dep = t0; s.plan[0].rev = false;
   s.origin = 'st'; s.from = NET.loc[start].name; s.spawnT = t0 - 480;
   return s;
+}
+function cutIn(s, t0) {
+  if (s.plan[0].dep >= t0 || (s.origin === 'bound' && s.plan[0].t >= t0)) return true;
+  if (s.cat === 'VAC') return false;
+  const len = s.len || CAT[s.cat].len;
+  const fits = id => NET.st[id] && NET.st[id].tracks.some(tr => !tr.e.depot && !tr.e.term && tr.len >= len - 5 && (s.cat === 'MERC' || tr.e.plat));
+  const i = s.plan.findIndex((p, j) => j > 0 && j < s.plan.length - 1 && p.t >= t0 && fits(p.loc));
+  if (i < 0) return false;
+  cutStart(s, s.plan[i].loc, s.plan[i].dep);
+  return true;
 }
 
 </script>
@@ -2042,8 +2507,9 @@ function cutStart(s, start, t0) {
 const COL = {
   idle: '#4f6072', idleSt: '#6d7f92', route: '#2fdc6a', occ: '#ff4848', fail: '#ff9a1f', cancel: '#9ff0bd',
   red: '#ff3b3b', yel: '#ffd23a', grn: '#2fdc6a', sigOff: '#26313d', text: '#c9d4df', dim: '#6f8296', faint: '#45566a',
-  ip: '#3fb0c9', plat: '#9fb0c2', urb: '#3fd08a', reg: '#5aa9ff', ld: '#ff7ad1', int: '#ffd23a', merc: '#d7955a',
-  esp: '#c3a6ff', soc: '#f4f7fa', shunt: '#7fd8ec',
+  ip: '#3fb0c9', plat: '#9fb0c2', urb: '#3fd08a', reg: '#5aa9ff', ir: '#8fa8ff', ld: '#ff7ad1', int: '#ffd23a', ave: '#a678e8', avlo: '#d66bd8',
+  iry: '#ff6f7d', avcp: '#2cc7b8', not: '#7d8cff', esp: '#b8e07a', merc: '#d7955a', vac: '#9aa5b1', soc: '#f4f7fa', shunt: '#7fd8ec',
+  idleStd: '#4a6496', idleStdSt: '#6782b8', idleMet: '#7a6650', river: '#1d4f7a',
 };
 const VIEW = { x: 1200, y: 640, z: 0.5, W: 800, H: 600, dpr: 1 };
 const UI = { entry: null, hoverExit: null, selTrain: null, blink: false, mouse: null };
@@ -2098,8 +2564,9 @@ function headInfo(t) {
   return { x: p[0], y: p[1], dx: dx / l, dy: dy / l };
 }
 
-let cv, cx, mini, mx;
+let cv, cx, mini, mx, miniBase = null, STBYSIZE = [];
 function initRender() {
+  STBYSIZE = Object.values(NET.st).sort((a, b) => b.tracks.length - a.tracks.length || b.w - a.w);
   cv = document.getElementById('cv'); cx = cv.getContext('2d');
   mini = document.getElementById('mini'); mx = mini.getContext('2d');
   // world bounds
@@ -2113,10 +2580,11 @@ function resize() {
   VIEW.W = r.width; VIEW.H = r.height;
   cv.width = Math.round(r.width * VIEW.dpr); cv.height = Math.round(r.height * VIEW.dpr);
   const m = mini.getBoundingClientRect(); mini.width = m.width * VIEW.dpr; mini.height = m.height * VIEW.dpr;
+  miniBase = null;
 }
 function fitView(x0, y0, x1, y1) {
   VIEW.x = (x0 + x1) / 2; VIEW.y = (y0 + y1) / 2;
-  VIEW.z = Math.min(4, Math.max(0.12, Math.min(VIEW.W / (x1 - x0), VIEW.H / (y1 - y0))));
+  VIEW.z = Math.min(4, Math.max(0.02, Math.min(VIEW.W / (x1 - x0), VIEW.H / (y1 - y0))));
 }
 function deskBox(d) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
@@ -2128,6 +2596,8 @@ function edgeColor(e) {
   if (e.fail > 0) return UI.blink ? COL.fail : '#7a4a10';
   if (e.occ.size) return COL.occ;
   if (e.lock) { if (e.lock.state === 'cancel') return UI.blink ? COL.cancel : COL.idle; if (e.lock.state === 'shunt' || e.lock.state === 'man') return COL.shunt; return COL.route; }
+  if (e.gauge === 'std' || e.lav) return e.st ? COL.idleStdSt : COL.idleStd;
+  if (e.gauge === 'met') return COL.idleMet;
   return e.st ? COL.idleSt : COL.idle;
 }
 function connectedAt(e, nid) {
@@ -2146,19 +2616,40 @@ function draw() {
   const vis = (x, y) => x > vx0 && x < vx1 && y > vy0 && y < vy1;
   cx.lineCap = 'round'; cx.lineJoin = 'round';
 
-  // station plates
+  // station plates; names are left out where they would overlap a bigger station's (zoomed out)
   cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
-  for (const id in NET.st) {
-    const st = NET.st[id];
+  const labels = [];
+  for (const st of STBYSIZE) {
     if (!vis(st.x, st.y) && !vis(st.x1, st.y) && !vis(st.x2, st.y)) continue;
     cx.fillStyle = 'rgba(63,176,201,0.045)';
     cx.fillRect(st.x1 - 6, st.y1 - 10, st.x2 - st.x1 + 12, st.y2 - st.y1 + 20);
-    cx.font = `600 ${Math.max(11, 13) * px}px 'Barlow Condensed', sans-serif`;
+    cx.font = `600 ${13 * px}px 'Barlow Condensed', sans-serif`;
+    const nm = st.name.toUpperCase(), w = cx.measureText(nm).width, ly = st.y1 - 15 * px - 4;
+    const box = [st.x - w / 2 - 4 * px, ly - 13 * px, st.x + w / 2 + 4 * px, ly + 2 * px];
+    if (labels.some(b => b[0] < box[2] && box[0] < b[2] && b[1] < box[3] && box[1] < b[3])) continue;
+    labels.push(box);
     cx.fillStyle = COL.text;
-    cx.fillText(st.name.toUpperCase(), st.x, st.y1 - 15 * px - 4);
+    cx.fillText(nm, st.x, ly);
     if (z > 0.55) {
       cx.font = `500 ${9.5 * px}px 'IBM Plex Mono', monospace`; cx.fillStyle = COL.faint;
-      cx.fillText(`${st.short} · km ${st.km.toFixed(1)} · M${st.desk}${st.term ? ' · terminal' : ''}${st.id === 'CTM' ? ' · base do Socorro' : ''}`, st.x, st.y2 + 14 * px + 4);
+      cx.fillText(`${st.short} · km ${st.km.toFixed(1)} · M${st.desk}${st.term ? ' · terminal' : ''}${st.yard ? ' · base' : ''}${st.tracks.some(t => t.e.depot) ? ' · Socorro' : ''}`, st.x, st.y2 + 14 * px + 4);
+    }
+    // Metro and airport connections
+    if ((st.metro || st.airport) && z > 0.3) {
+      const txt = (st.airport ? '✈ ' : '') + (st.metro ? 'Metro ' + st.metro : '');
+      cx.font = `600 ${9.5 * px}px 'Barlow', sans-serif`; cx.fillStyle = '#f373b7'; cx.textAlign = 'center';
+      cx.fillText(txt, st.x, st.y2 + (z > 0.55 ? 28 : 16) * px + 4);
+    }
+  }
+  // the Douro and the orientation labels (bridges, curves): drawn under the track
+  if (NET.decor) {
+    const rv = NET.decor.river;
+    cx.strokeStyle = COL.river; cx.globalAlpha = 0.45; cx.lineWidth = 30; cx.lineJoin = 'round'; cx.lineCap = 'round';
+    cx.beginPath(); rv.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.stroke(); cx.globalAlpha = 1;
+    if (z > 0.18) for (const [txt, x, y, al] of NET.decor.labels) {
+      cx.font = `${txt === txt.toUpperCase() ? 600 : 500} ${(txt === txt.toUpperCase() ? 12 : 10) * px}px 'Barlow', sans-serif`;
+      cx.fillStyle = txt === txt.toUpperCase() ? '#4f87b5' : COL.faint; cx.textAlign = al === 'l' ? 'left' : al === 'r' ? 'right' : 'center';
+      cx.fillText(txt, x, y);
     }
   }
   // edges
@@ -2175,7 +2666,7 @@ function draw() {
     }
     cx.strokeStyle = edgeColor(e);
     cx.lineWidth = (e.stTrack ? 3.2 : 3) * px;
-    if (e.under) cx.setLineDash([7 * px, 4 * px]);
+    if (e.tunnel) cx.setLineDash([7 * px, 4 * px]);
     cx.beginPath(); cx.moveTo(p[0][0], p[0][1]); for (let i = 1; i < p.length; i++) cx.lineTo(p[i][0], p[i][1]); cx.stroke();
     cx.setLineDash([]);
     // CDV joints
@@ -2189,7 +2680,16 @@ function draw() {
       cx.fillText(e.tname, a.x - 3 * px, a.y + 3 * px);
     }
   }
-  if (z > 0.6) { cx.font = `500 ${9 * px}px 'Barlow', sans-serif`; cx.fillStyle = COL.dim; cx.textAlign = 'left'; cx.fillText('passagem inferior', 1010, 740 + 4 * px); }
+  // Metro (reference only, not controlled)
+  if (z > 0.08) for (const m of NET.metro || []) {
+    cx.strokeStyle = m.col; cx.globalAlpha = 0.55; cx.lineWidth = 2.2 * px; cx.setLineDash([2 * px, 3 * px]);
+    cx.beginPath(); m.pts.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.stroke(); cx.setLineDash([]); cx.globalAlpha = 1;
+    for (const [nm, x, y] of m.stops) {
+      cx.fillStyle = '#04070c'; cx.strokeStyle = m.col; cx.lineWidth = 1.5 * px; cx.beginPath(); cx.arc(x, y, 3.5 * px, 0, 7); cx.fill(); cx.stroke();
+      if (z > 0.35) { cx.font = `500 ${9 * px}px 'Barlow', sans-serif`; cx.fillStyle = m.col; cx.textAlign = 'left'; cx.fillText(nm, x + 6 * px, y + 3 * px); }
+    }
+    if (z > 0.2) { const q = m.pts[1]; cx.font = `600 ${10 * px}px 'Barlow Condensed', sans-serif`; cx.fillStyle = m.col; cx.textAlign = 'left'; cx.fillText(m.name.toUpperCase(), q[0] + 8 * px, q[1]); }
+  }
   // halts
   if (z > 0.3) for (const h of NET.halts) {
     if (!vis(h.x, h.y)) continue;
@@ -2199,8 +2699,8 @@ function draw() {
   }
   // boundaries
   for (const k in NET.bounds) {
-    const b = NET.bounds[k]; cx.font = `600 ${12 * px}px 'Barlow Condensed', sans-serif`; cx.fillStyle = COL.ip; cx.textAlign = k === 'NORTE' ? 'right' : 'left';
-    cx.fillText(b.label.toUpperCase(), b.x + (k === 'NORTE' ? -10 : 10) * px, b.y + 4 * px);
+    const b = NET.bounds[k]; cx.font = `600 ${12 * px}px 'Barlow Condensed', sans-serif`; cx.fillStyle = COL.ip; cx.textAlign = b.side === 'W' ? 'right' : 'left';
+    cx.fillText(b.label.toUpperCase(), b.x + (b.side === 'W' ? -10 : 10) * px, b.y + 4 * px);
   }
   // route preview (hovered exit)
   if (UI.hoverRoute) {
@@ -2210,7 +2710,7 @@ function draw() {
   }
   // points
   for (const n of NET.points) {
-    if (!vis(n.x, n.y)) continue;
+    if (!vis(n.x, n.y) || (z < 0.14 && !n.fail)) continue;
     if (n.fail > 0) { cx.strokeStyle = COL.fail; cx.lineWidth = 1.6 * px; cx.beginPath(); cx.arc(n.x, n.y, 6 * px, 0, 7); cx.stroke(); }
     else if (n.moving > 0 && UI.blink) { cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(n.x, n.y, 3 * px, 0, 7); cx.fill(); }
     if (z > 2.4) { cx.font = `500 ${8 * px}px 'IBM Plex Mono', monospace`; cx.fillStyle = COL.faint; cx.textAlign = 'center'; cx.fillText(n.pname.split(' ')[1] || '', n.x, n.y - 7 * px); }
@@ -2220,7 +2720,7 @@ function draw() {
   if (UI.entry !== null) for (const id of S(UI.entry).routes) { const r = ROUTES[id]; if (r.exit >= 0) exitSet.add(r.exit); else exitNodes.add(r.endNode); }
   for (const s of NET.signals) {
     const p = sigPos(s); if (!vis(p.x, p.y)) continue;
-    if (s.kind === 'auto' && z < 0.3) continue;
+    if ((s.kind === 'auto' && z < 0.3) || (z < 0.14 && UI.entry !== s.id)) { s._h = null; continue; }
     const off = s.kind === 'main' ? 9 : 7, r = (s.kind === 'main' ? 3.8 : 2.8) * px;
     const hx = p.x + p.lx * off * px, hy = p.y + p.ly * off * px;
     cx.strokeStyle = COL.dim; cx.lineWidth = 1 * px;
@@ -2243,6 +2743,13 @@ function draw() {
     cx.strokeStyle = col; cx.lineWidth = 5 * px;
     cx.beginPath(); cx.moveTo(line[0][0], line[0][1]); for (let i = 1; i < line.length; i++) cx.lineTo(line[i][0], line[i][1]); cx.stroke();
     const h = headInfo(t);
+    if (z < 0.2) {
+      // zoomed out: a dot per train, ringed if it needs attention
+      cx.fillStyle = col; cx.beginPath(); cx.arc(h.x, h.y, 3.6 * px, 0, 7); cx.fill();
+      if (t.fault > 0 || t.blockedBy === 'wrong' || t.manWait || t.state === 'swait' || liveDelay(t) >= 300) { cx.strokeStyle = UI.blink ? COL.fail : COL.red; cx.lineWidth = 1.5 * px; cx.beginPath(); cx.arc(h.x, h.y, 7 * px, 0, 7); cx.stroke(); }
+      t._box = [h.x - 6 * px, h.y - 6 * px, 12 * px, 12 * px];
+      continue;
+    }
     cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(h.x, h.y, 2.6 * px, 0, 7); cx.fill();
     // descriptor (berth)
     const up = h.dx >= 0 ? -1 : 1;
@@ -2267,12 +2774,16 @@ function drawMini() {
   const W = mini.width, H = mini.height, [x0, y0, x1, y1] = VIEW.bounds;
   const k = Math.min(W / (x1 - x0), H / (y1 - y0)), ox = (W - (x1 - x0) * k) / 2, oy = (H - (y1 - y0) * k) / 2;
   const m = (x, y) => [ox + (x - x0) * k, oy + (y - y0) * k];
-  mx.fillStyle = '#04070c'; mx.fillRect(0, 0, W, H);
-  mx.lineWidth = Math.max(1, VIEW.dpr);
-  for (const e of NET.edges) {
-    const p = edgePts(e); mx.strokeStyle = e.occ.size ? COL.occ : e.lock ? COL.route : '#2e3b4a';
-    mx.beginPath(); const a = m(p[0][0], p[0][1]); mx.moveTo(a[0], a[1]); for (let i = 1; i < p.length; i++) { const b = m(p[i][0], p[i][1]); mx.lineTo(b[0], b[1]); } mx.stroke();
+  const line = (ctx, e) => { const p = edgePts(e); ctx.beginPath(); const a = m(p[0][0], p[0][1]); ctx.moveTo(a[0], a[1]); for (let i = 1; i < p.length; i++) { const b = m(p[i][0], p[i][1]); ctx.lineTo(b[0], b[1]); } ctx.stroke(); };
+  // the idle network is drawn once; only occupied and reserved circuits are drawn each frame
+  if (!miniBase && W > 0 && H > 0) {
+    miniBase = document.createElement('canvas'); miniBase.width = W; miniBase.height = H;
+    const b = miniBase.getContext('2d'); b.fillStyle = '#04070c'; b.fillRect(0, 0, W, H); b.lineWidth = Math.max(1, VIEW.dpr); b.strokeStyle = '#2e3b4a';
+    for (const e of NET.edges) line(b, e);
   }
+  if (miniBase) mx.drawImage(miniBase, 0, 0);
+  mx.lineWidth = Math.max(1, VIEW.dpr);
+  for (const e of NET.edges) { if (!e.occ.size && !e.lock) continue; mx.strokeStyle = e.occ.size ? COL.occ : COL.route; line(mx, e); }
   const [a0, b0] = s2w(0, 0), [a1, b1] = s2w(VIEW.W, VIEW.H), p0 = m(a0, b0), p1 = m(a1, b1);
   mx.strokeStyle = COL.ip; mx.strokeRect(p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]);
   mini._map = { x0, y0, k, ox, oy };
@@ -2356,7 +2867,7 @@ function setSpeed(s) {
 }
 function renderDesks() {
   $('desks').innerHTML = '<button class="desk" data-v="all">Rede completa</button>' + Object.entries(SIM.desks).map(([k, d]) =>
-    `<button class="desk" data-v="${k}">M${k} ${esc(d.name)} <i class="${d.auto ? 'aut' : 'man'}" data-toggle="${k}" title="Alternar manual / ARS">${d.auto ? 'ARS' : 'MANUAL'}</i></button>`).join('');
+    `<button class="desk" data-v="${k}" title="${esc(d.name)}">M${k} ${esc(d.short)} <i class="${d.auto ? 'aut' : 'man'}" data-toggle="${k}" title="Alternar manual / ARS">${d.auto ? 'ARS' : 'MANUAL'}</i></button>`).join('');
 }
 $('desks').addEventListener('click', e => {
   const tg = e.target.closest('[data-toggle]');
@@ -2369,9 +2880,9 @@ function renderKpis() {
   const avg = st.done ? (st.delaySum / st.done / 60).toFixed(1) : '0.0';
   const k = (label, val, cls) => `<div class="kpi ${cls || ''}"><small>${label}</small><b>${val}</b></div>`;
   const moving = SIM.trains.filter(t => t.state !== 'term' && t.state !== 'base').length;
-  const soc = SOC.train && SOC.train.state === 'base' ? ['Na base', 'good'] : SOC.train ? ['Em missão', 'bad'] : SOC.back ? ['Regresso ' + hhmm(SOC.back), ''] : ['—', ''];
+  const nb = socAtBase().length, soc = [`${nb}/${SOC.units.length} na base`, nb === SOC.units.length ? 'good' : nb ? '' : 'bad'];
   $('kpis').innerHTML = k('Em circulação', moving) + k('Socorro', soc[0], soc[1]) + k('Pontualidade', pct + '%', pct >= 90 ? 'good' : pct < 75 ? 'bad' : '') +
-    k('Atraso médio', avg + ' min') + k('SPAD', st.spad, st.spad ? 'bad' : '') + k('Incidentes', st.incidents, st.incidents > 3 ? 'bad' : '');
+    k('Atraso médio', avg + ' min') + k('Mudanças de linha', st.vias) + k('SPAD', st.spad, st.spad ? 'bad' : '') + k('Incidentes', st.incidents, st.incidents > 3 ? 'bad' : '');
 }
 
 // ── side panel ──────────────────────────────────────────────────────────────
@@ -2391,7 +2902,7 @@ function refreshPanel(force) {
 }
 function nextInfo(t) {
   const tg = t.plan[t.state === 'dwell' ? t.pi + 1 : t.pi];
-  if (t.state === 'base') return 'Contumil, linha S';
+  if (t.state === 'base') return `${t.unit.name}, linha S`;
   if (t.shunt) { const ft = SIM.trains.find(x => x.id === t.shunt); return ft ? `ao ${ft.num}` : '—'; }
   if (t.state === 'swait') { const ft = SIM.trains.find(x => x.id === t.rescue); return ft ? `cantão do ${ft.num}` : '—'; }
   if (t.state === 'term') { const nx = t.svc.next && SIM.svcById[t.svc.next]; return nx ? `forma o ${nx.num} às ${hhmm(nx.plan[0].dep)}` : 'Terminou'; }
@@ -2419,7 +2930,7 @@ function renderTrainList() {
   for (const t of active) {
     const d = liveDelay(t);
     rows.push(`<tr class="row ${UI.selTrain === t ? 'sel' : ''}" data-t="${t.id}"><td class="num"><span class="tag ${CAT[t.cat].cls}">${t.cat}</span> ${t.num}</td>
-      <td><div class="ell">${t.svc.title ? esc(t.svc.title) : `${esc(shortName(t.svc.from))} → ${esc(shortName(t.svc.to))}`}</div><div class="ell sub">${stateText(t)} · ${Math.round(t.v * 3.6)} km/h · ${esc(nextInfo(t))}</div></td>
+      <td><div class="ell">${t.svc.title ? esc(t.svc.title) : `${esc(shortName(t.svc.from))} → ${esc(shortName(t.svc.to))}`}</div><div class="ell sub">${esc(t.svc.op || CAT[t.cat].op)} · ${stateText(t)} · ${Math.round(t.v * 3.6)} km/h · ${esc(nextInfo(t))}</div></td>
       <td class="t ${delayCls(d)}">${fmtDelay(d)}</td></tr>`);
   }
   const soon = SIM.svc.filter(s => !s.spawned && !s.linkedFrom && s.plan[0].t < SIM.t + 1800).slice(0, 14);
@@ -2443,23 +2954,26 @@ function renderTrainCard() {
     const L = NET.loc[p.loc], cur = i === (t.state === 'dwell' ? t.pi : t.pi);
     const real = p.aarr ?? p.apass ?? (i === 0 ? p.adep : null), dep = p.adep;
     const dd = p.adep != null ? p.adep - p.dep : real != null ? real - p.t : null;
-    const label = (p.stop ? esc(L.name) : `<i style="color:var(--ink-faint)">${esc(L.name)}</i>`) + (p.rev ? ' <span class="late">⇄ inversão</span>' : '');
+    const label = (p.stop ? esc(L.name) : `<i style="color:var(--ink-faint)">${esc(L.name)}</i>`) + (p.rev ? ' <span class="late">⇄ inversão de marcha</span>' : '') + (p.via ? ` <span class="sub">linha ${p.via}${p.viaReal ? ` → <span class="late">${p.viaReal}</span>` : ''}</span>` : '');
     return `<tr class="${i < t.pi ? '' : 'future'} ${cur ? 'sel' : ''}"><td>${label}${p.missed ? ' <span class="vlate">✕ paragem falhada</span>' : ''}</td>
       <td class="t">${i === 0 ? '' : hhmm(p.t)}</td><td class="t">${p.stop && i < t.plan.length - 1 ? hhmm(p.dep) : p.stop ? '' : '|'}</td>
       <td class="t">${real != null ? hhmm(real) : ''}${dep != null && p.stop ? '/' + hhmm(dep) : ''}</td><td class="t ${dd != null ? delayCls(dd) : ''}">${dd != null ? fmtDelay(dd) : ''}</td></tr>`;
   }).join('');
   $('p-train').innerHTML = `<div class="card"><h3><span class="tag ${c.cls}">${t.cat}</span>${t.num}</h3>
-    <div style="color:var(--ink-dim)">${esc(c.label)} · ${t.svc.title ? esc(t.svc.title) : `${esc(t.svc.from)} → ${esc(t.svc.to)}`}</div>
+    <div style="color:var(--ink-dim)">${esc(t.svc.op || c.op)} · ${esc(t.svc.line || c.label)} · ${t.svc.title ? esc(t.svc.title) : `${esc(t.svc.from)} → ${esc(t.svc.to)}`}</div>
     <div class="kv"><span>Estado</span><span>${stateText(t)}</span><span>Velocidade</span><span>${Math.round(t.v * 3.6)} km/h (máx ${Math.round(t.vmax * 3.6)})</span>
-    <span>Composição</span><span>${t.len} m</span><span>Posição</span><span>km ${trainKm(t).toFixed(2)}</span>
-    <span>Próximo sinal</span><span>${sig ? `${esc(sig.name)} · ${['fechado', 'aviso', 'via livre'][sig.aspect]} · ${Math.round(t.nextSigDist)} m` : '—'}</span>
+    <span>Composição</span><span>${t.len} m${t.len > CAT[t.cat].len * 1.5 ? ' · dupla' : ''}</span><span>Posição</span><span>km ${trainKm(t).toFixed(2)}</span>
+    <span>Próximo sinal</span><span>${sig ? `${esc(sig.name)} · ${['paragem', 'aviso', 'via livre'][sig.aspect]} · ${Math.round(t.nextSigDist)} m` : '—'}</span>
     <span>Atraso</span><span class="${delayCls(d)}">${fmtDelay(d)} min</span>
     ${t.svc.next ? `<span>Rotação</span><span>forma o ${esc(t.svc.next)}</span>` : ''}
-    ${t.revAt ? `<span>Manobra</span><span>${t.manWait ? 'aguarda linha adjacente livre' : 'inversão até ' + hhmm(t.revAt)}</span>` : ''}
+    ${t.svc.split ? `<span>Desacoplamento</span><span>${t.splitDone ? 'feito' : 'à chegada · cauda → ' + esc(SIM.svcById[t.svc.split] ? SIM.svcById[t.svc.split].to : '')}</span>` : ''}
+    ${t.svc.attach ? `<span>Acoplamento</span><span>ao ${esc(t.svc.attach)} em ${esc(t.svc.to)}</span>` : ''}
+    ${t.revAt ? `<span>Manobra</span><span>${t.manWait ? 'aguarda linha contígua livre' : 'inversão de marcha até às ' + hhmm(t.revAt)}</span>` : ''}
     ${t.rescued ? '<span>Socorro</span><span>acoplado · máx. 50 km/h</span>' : ''}</div>
     <div class="btns"><button class="btn" data-act="center">Centrar no quadro</button>
-    ${canAuth ? `<button class="btn warn" data-act="auth">Autorizar passagem do ${esc(sig.name)}</button>` : ''}
-    ${t.severe && !t.rescueReq ? '<button class="btn warn" data-act="rescue">Pedir Socorro de Contumil</button>' : ''}
+    ${canAuth ? `<button class="btn warn" data-act="auth">Autorizar a passagem do ${esc(sig.name)} fechado</button>` : ''}
+    ${t.svc.attach && t.state === 'run' && t.v < 0.5 && !t.shunt ? '<button class="btn warn" data-act="attach">Autorizar manobra de acoplamento</button>' : ''}
+    ${t.severe && !t.rescueReq ? '<button class="btn warn" data-act="rescue">Pedir o Socorro</button>' : ''}
     ${t.severe && !shuntingTo(t) && findAssistant(t) ? `<button class="btn warn" data-act="assist">Socorro pelo ${esc(findAssistant(t).x.num)}</button>` : ''}
     ${t.state === 'swait' ? '<button class="btn warn" data-act="approach">Autorizar marcha de socorro</button>' : ''}</div></div>
     <p class="sec">Horário</p><table><thead><tr><th>Local</th><th>Cheg.</th><th>Part.</th><th>Real</th><th>Δ</th></tr></thead><tbody>${rows}</tbody></table>`;
@@ -2471,6 +2985,7 @@ $('p-train').onclick = e => {
   if (b.dataset.act === 'rescue') { requestRescue(t); refreshPanel(true); }
   if (b.dataset.act === 'assist') { assist(t); refreshPanel(true); }
   if (b.dataset.act === 'approach') { tryApproach(t, true); refreshPanel(true); }
+  if (b.dataset.act === 'attach') { tryAttach(t, true); refreshPanel(true); }
 };
 function authorize(t, s) {
   t.authSig = s.id;
@@ -2500,11 +3015,18 @@ function onTrainRenumber() { }
 
 // ── time–distance graph (gráfico de circulação) ─────────────────────────────
 const GCOR = {
-  MINHO: ['SB_CMP', 'CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_NIN', 'NIN_TUI'],
-  BRAGA: ['SB_CMP', 'CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_NIN', 'NIN_BRG'],
-  GUIM: ['SB_CMP', 'CMP_CTM', 'CTM_ERM', 'ERM_LSD', 'LSD_GMR'],
-  DOURO: ['SB_CMP', 'CMP_CTM', 'CTM_ERM', 'ERM_CAI', 'CAI_MCN', 'MCN_POC'],
+  BRG: ['Urbanos de Braga · São Bento – Campanhã – Ermesinde – Nine – Braga', ['SB_CMP', 'CMP_ERM', 'ERM_NIN', 'NIN_BRG']],
+  LAVS: ['LAV · Lisboa – Santo Ovídio – Campanhã – Aeroporto – Nine', ['LAV_CMP', 'CMP_LCB', 'LCB_NIN']],
+  LAVN: ['LAV · Aeroporto – Nine – Tadim – Braga AV – Valença AV – Vigo', ['LCB_NIN:AER>NIN', 'NIN_BRG:NIN>TDM', 'TDM_VIGO']],
+  LXS: ['Leixões e Aeroporto · Devesas – Campanhã – São Gemil – Leça – Aeroporto', ['N_CMP:DVS>CMP', 'CMP_LCB', 'LCB_NIN:LCB>AER']],
+  NORTE: ['Linha do Norte · Devesas – General Torres – Campanhã', ['N_CMP']],
+  MINHO: ['Linha do Minho · Campanhã – Nine – Viana do Castelo – Valença', ['CMP_ERM', 'ERM_NIN', 'NIN_TUI']],
+  GMR: ['Linha de Guimarães · Lousado – Santo Tirso – Guimarães', ['ERM_NIN:ERM>LSD', 'LSD_GMR']],
+  BV: ['Braga – Viana · Braga – Tadim – concordância de Nine – Viana', ['NIN_BRG:BRG>TDM', 'C_NIN', 'NIN_TUI:MDS>VCT']],
+  DOURO: ['Linha do Douro · Ermesinde – Caíde – Marco – Régua', ['ERM_POC']],
+  IRPV: ['IR Pocinho – Valença · Régua – Valongo – concordância de Ermesinde – Nine', ['ERM_POC:RGA>VAL', 'C_ERM', 'ERM_NIN:CIM>NIN']],
 };
+$('gcor').innerHTML = Object.entries(GCOR).map(([k, [label]]) => `<option value="${k}">${esc(label)}</option>`).join('');
 $('gcor').onchange = () => drawGraph();
 function drawGraph() {
   const g = $('graph'), r = g.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
@@ -2513,15 +3035,18 @@ function drawGraph() {
   const c = g.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
   const W = r.width, H = r.height, L = 96, R = 8, Tp = 18, B = 22;
   c.fillStyle = '#04070c'; c.fillRect(0, 0, W, H);
-  const cor = corridor(GCOR[$('gcor').value]), inCor = new Set(cor.map(x => x.loc));
-  const kms = cor.map(x => NET.loc[x.loc].km), k0 = Math.min(...kms), k1 = Math.max(...kms);
+  const cor = corridorPos(corridor(GCOR[$('gcor').value][1])), POS = new Map();
+  for (const x of cor) if (!POS.has(x.loc)) POS.set(x.loc, x.pos);
+  const inCor = new Set(POS.keys()), k0 = 0, k1 = cor[cor.length - 1].pos || 1;
   const t0 = SIM.t - 4500, t1 = SIM.t + 2700;
   const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = k => Tp + (k - k0) / (k1 - k0) * (H - Tp - B);
   c.font = "500 10px 'Barlow', sans-serif"; c.textBaseline = 'middle';
+  let lastY = -99;
   for (const x of cor) {
     const Lc = NET.loc[x.loc]; if (Lc.type === 'halt') continue;
-    const y = Y(Lc.km); c.strokeStyle = '#17222e'; c.lineWidth = 1; c.beginPath(); c.moveTo(L, y); c.lineTo(W - R, y); c.stroke();
-    c.fillStyle = '#8394a6'; c.textAlign = 'right'; c.fillText(Lc.name.replace('Porto ', '').slice(0, 17), L - 5, y);
+    const y = Y(x.pos); c.strokeStyle = '#17222e'; c.lineWidth = 1; c.beginPath(); c.moveTo(L, y); c.lineTo(W - R, y); c.stroke();
+    if (y - lastY < 11) continue; lastY = y;
+    c.fillStyle = '#8394a6'; c.textAlign = 'right'; c.fillText(Lc.name.replace(/^(Porto|Lisboa) /, '').slice(0, 17), L - 5, y);
   }
   c.textAlign = 'center'; c.fillStyle = '#56677a'; c.font = "500 10px 'IBM Plex Mono', monospace";
   const step = W > 520 ? 900 : 1800;
@@ -2532,15 +3057,21 @@ function drawGraph() {
     if (pts[pts.length - 1].t < t0 || pts[0].t > t1) continue;
     const col = COL[CAT[s.cat].cls];
     c.strokeStyle = col; c.globalAlpha = 0.45; c.lineWidth = 1; c.setLineDash([4, 3]); c.beginPath();
-    pts.forEach((p, i) => { const y = Y(NET.loc[p.loc].km); if (i === 0) c.moveTo(X(p.dep), y); else { c.lineTo(X(p.t), y); if (p.dep !== p.t) c.lineTo(X(p.dep), y); } });
+    pts.forEach((p, i) => { const y = Y(POS.get(p.loc)); if (i === 0) c.moveTo(X(p.dep), y); else { c.lineTo(X(p.t), y); if (p.dep !== p.t) c.lineTo(X(p.dep), y); } });
     c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
     // actual
     const act = [];
-    for (const p of pts) { const y = Y(NET.loc[p.loc].km); const a = p.aarr ?? p.apass; if (a != null) act.push([X(a), y]); if (p.adep != null) act.push([X(p.adep), y]); }
+    for (const p of pts) { const y = Y(POS.get(p.loc)); const a = p.aarr ?? p.apass; if (a != null) act.push([X(a), y]); if (p.adep != null) act.push([X(p.adep), y]); }
     const t = s.train;
     if (t && SIM.trains.includes(t) && t.svc === s) {
       const tg = t.plan[t.pi];
-      if (act.length && (t.state !== 'run' || (tg && inCor.has(tg.loc)))) act.push([X(SIM.t), t.state === 'run' ? Y(trainKm(t)) : act[act.length - 1][1]]);
+      // running: interpolate between the last place passed and the next one by distance along the line
+      if (act.length && (t.state !== 'run' || (tg && inCor.has(tg.loc)))) {
+        let y = act[act.length - 1][1];
+        if (t.state === 'run' && tg && t.pi > 0) { const pv = t.plan[t.pi - 1], a = trainKm(t), ka = NET.loc[pv.loc].km, kb = NET.loc[tg.loc].km, f = Math.abs(kb - ka) > 0.01 ? Math.min(1, Math.max(0, (a - ka) / (kb - ka))) : 0;
+          if (inCor.has(pv.loc)) y = Y(POS.get(pv.loc) + (POS.get(tg.loc) - POS.get(pv.loc)) * f); }
+        act.push([X(SIM.t), y]);
+      }
     }
     if (act.length > 1) { c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath(); act.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); }
     const lp = act.length ? act[act.length - 1] : null;
@@ -2553,43 +3084,50 @@ function drawGraph() {
 // ── help ────────────────────────────────────────────────────────────────────
 $('p-help').innerHTML = `
 <p class="sec">Estabelecer itinerários</p>
-<p><b>Clique num sinal principal</b> (com haste) para o escolher como sinal de entrada. Os destinos possíveis ficam com um anel ciano. <b>Clique no sinal de destino</b> ou na linha de destino para estabelecer o itinerário. As agulhas movem-se, a via fica verde e o sinal abre.</p>
-<p>Os itinerários libertam-se por troços à medida que o comboio avança. <b>Clique direito</b> num sinal para anular o itinerário (com temporização se houver comboio em aproximação), torná-lo permanente, ou autorizar a passagem de um comboio retido.</p>
-<p class="sec">Via única</p>
-<p>Entre Nine e Valença, Caíde e Régua, Lousado e Guimarães e na linha de Leixões, só um comboio ocupa cada cantão entre estações. Planeie os <b>cruzamentos</b>: deixe um comboio no desvio da estação de cruzamento antes de dar partida ao outro. No Minho cruza-se em Midões, Barcelos, Tamel, Barroselas, Viana, Âncora, Caminha e Cerveira. Darque e Godim só têm uma linha de passagem: não servem para cruzar. Na via dupla, São Romão e Valongo têm uma terceira linha para resguardar um comboio e deixar passar outro. Atenção ao comprimento dos desvios: um mercadorias de 450 m não cabe em Barroselas (420 m) nem em Âncora (380 m).</p>
-<p class="sec">Terminais de mercadorias</p>
-<p>Cimpor, Leandro, Tadim (Minho e Ramal de Braga), S. Martinho do Campo (Douro), Darque e Godim têm uma linha de terminal (<b>T</b>) com acesso do lado do Porto. O mercadorias de Devesas ou de Leixões entra na T, descarrega e regressa invertendo a marcha. A T não serve para cruzamentos.</p>
-<p class="sec">Contumil e a passagem inferior</p>
-<p>Em Contumil, as linhas <b>L1</b> e <b>L2</b> servem só a Linha de Leixões. Para oeste juntam-se numa via única que passa por baixo das linhas principais e chega às linhas 5 e 6 de Campanhã, do lado de Devesas. É o caminho normal dos mercadorias Devesas ⇄ Leixões e dos urbanos Ovar ⇄ Leça do Balio. A L1 tem também agulhas para as linhas principais. A linha 1 de Contumil liga a Ermesinde e a Leixões.</p>
-<p class="sec">Comboios especiais e manobras</p>
-<p>Os especiais (<b>ESP</b>, lilás) são rebocados por locomotiva. Onde o horário marca <b>⇄ inversão</b> (por exemplo Campanhã, no Comboio do Vinho Valença → Régua), receba-os numa linha que tenha ao lado <b>outra linha livre</b>: a locomotiva contorna a composição por ela durante 10 min e essa linha fica reservada (azul claro). Sem linha adjacente livre, a manobra não começa.</p>
+<p><b>Clique num sinal principal</b> (com mastro) para o escolher como sinal de origem. Os destinos possíveis ficam marcados com um anel ciano. <b>Clique no sinal de destino</b> ou na linha de destino para estabelecer o itinerário: as agulhas movem-se, a via fica verde e o sinal abre.</p>
+<p>Os itinerários libertam-se por troços à medida que o comboio avança. Com o <b>botão direito</b> sobre um sinal pode anular o itinerário (com temporização se houver um comboio em aproximação), torná-lo permanente ou autorizar um comboio parado a ultrapassá-lo.</p>
+<p class="sec">O quadro</p>
+<p>Gaia, a sul do Douro, fica à esquerda; Campanhã e Contumil ao centro. A Linha do Minho corre para a direita pela faixa do meio, com o Ramal de Braga e a Linha de Guimarães por baixo e a Linha do Douro em baixo. A <b>linha de alta velocidade</b> (a azul, bitola ibérica) atravessa o Douro numa ponte nova, entra nas quatro linhas novas de Campanhã (7 a 10), segue pela passagem inferior e pela Linha de Leixões duplicada até Leça do Balio, sobe ao Aeroporto e corre pelo topo até Nine. Os troços em túnel vão a tracejado.</p>
+<p class="sec">Nine e o Ramal de Braga</p>
+<p>Em Nine as linhas 6 e 7 (AV) ficam por cima e o Ramal de Braga sai por baixo: um comboio de AV para Braga AV <b>atravessa as linhas do Minho</b> na garganta nascente. Os atravessamentos são de nível: enquanto um itinerário ocupa um deles, o outro não se pode estabelecer. De Tadim parte a linha nova para <b>Braga AV</b> (seis linhas, as duas do meio diretas) e <b>Valença AV</b> (duas de resguardo, duas diretas a Vigo).</p>
+<p class="sec">Concordâncias</p>
+<p>Três ligações novas evitam inversões: <b>Ermesinde</b> (Douro → Minho, de Valongo a Cimpor), <b>Lousado</b> (Guimarães → Minho Norte, de Santo Tirso a Famalicão) e <b>Nine</b> (Braga → Minho Norte, de Tadim a Midões). Por elas passam o IR Pocinho – Valença, o IR Guimarães – Viana, o IR Braga – Vigo e os urbanos Braga – Viana. Em Ermesinde há também agulhas novas: um comboio de Leixões pode atravessar as linhas do Minho para seguir para o Douro.</p>
+<p class="sec">Linhas de cais e mudanças de linha</p>
+<p>Em Campanhã, São Bento, Aeroporto, Nine, Braga, Braga AV e Santo Ovídio cada comboio tem uma <b>linha prevista</b> no horário. Se entrar por outra, regista-se uma <b>mudança de linha</b> (conta no relatório). Os comboios de AV usam as linhas de AV; os urbanos e regionais as convencionais (no Aeroporto, as linhas 5 e 6).</p>
+<p class="sec">Mercadorias</p>
+<p>A Medway, a Takargo, a Captrain e a Renfe Mercancías saem do parque de <b>Devesas</b> (linhas M1–M4) e do porto de <b>Leixões</b> para Vigo, para os terminais do Minho (Cimpor, Leandro, Tadim, Darque) e do Douro (São Martinho do Campo, Godim). Os de Devesas para Leixões passam pela passagem inferior e por São Gemil; os de Leixões para o Minho seguem por São Gemil – Ermesinde.</p>
 <p class="sec">Socorro</p>
-<p>Uma avaria grave ou um acidente deixa o comboio <b>sem marcha</b>. Abra o horário dele e use <b>Pedir Socorro de Contumil</b>: a unidade diesel sai da linha S de Contumil e vai para a estação mais próxima do comboio. Estabeleça-lhe os itinerários como a qualquer comboio. Quando lá chegar, use <b>Autorizar marcha de socorro</b>: as agulhas são postas e o Socorro avança à vista, mesmo em contravia, até acoplar. O comboio é rebocado a 50 km/h até à estação seguinte, onde termina. Nas mesas em ARS tudo isto é automático. Não mande outros comboios para o cantão do comboio imobilizado.</p>
+<p>Há três unidades de socorro: <b>Contumil, Devesas e Nine</b>. Uma avaria grave deixa o comboio <b>sem marcha</b>: abra o horário e clique em <b>Pedir o Socorro</b>. Sai a base mais próxima com caminho livre. Ao chegar, <b>Autorizar marcha de socorro</b>: avança à vista, mesmo em contravia, e acopla. Nas mesas em ARS tudo é automático.</p>
 <p class="sec">Rotações</p>
-<p>Um comboio que termina numa estação e faz depois outro serviço a partir dela fica <b>estacionado</b> na linha onde chegou até à partida seguinte. Escolha bem essa linha: ocupa-a durante toda a espera.</p>
+<p>Um comboio que termina e faz depois outro serviço a partir da mesma estação fica <b>estacionado</b> na linha de chegada até à partida. Escolha uma linha de onde possa sair para o próximo destino.</p>
 <p class="sec">Avarias</p>
-<p><b>Falsa ocupação de CDV</b>: o sinal em rear fica fechado. Abra o horário do comboio retido e use <b>Autorizar passagem</b>; segue em marcha à vista a 30 km/h. <b>Agulha sem controlo</b>: só pode usar itinerários na posição em que ficou presa.</p>
-<p class="sec">Comboios</p>
-<p>O maquinista recusa avançar se o itinerário não serve o seu destino e avisa por rádio. Comboios de passageiros têm de ser recebidos numa linha com cais (as linhas <b>L</b> são desvios sem cais).</p>
+<p><b>Falsa ocupação de CDV</b>: o sinal em retaguarda fica fechado. Abra o horário do comboio parado e clique em <b>Autorizar a passagem</b>; segue à vista a 30 km/h. <b>Agulha sem controlo</b>: só aceita itinerários na posição em que ficou.</p>
 <p class="sec">Atalhos</p>
-<p><kbd>Espaço</kbd> pausa · <kbd>1</kbd>–<kbd>6</kbd> velocidade · <kbd>Esc</kbd> cancela seleção · roda do rato: zoom · arrastar: deslocar</p>
+<p><kbd>Espaço</kbd> pausa · <kbd>1</kbd>–<kbd>6</kbd> velocidade · <kbd>Esc</kbd> cancela a seleção · roda do rato: zoom · arrastar: deslocar</p>
 <p class="sec">Legenda</p>
 <div class="legend">
-<i style="background:${COL.idle}"></i><span>Via livre, sem itinerário</span>
+<i style="background:${COL.idle}"></i><span>Via livre (rede convencional)</span>
+<i style="background:${COL.idleStd}"></i><span>Via livre (alta velocidade 2030, bitola ibérica)</span>
 <i style="background:${COL.route}"></i><span>Itinerário estabelecido e encravado</span>
 <i style="background:${COL.occ}"></i><span>Circuito de via ocupado</span>
-<i style="background:${COL.fail}"></i><span>Circuito de via avariado (falsa ocupação)</span>
+<i style="background:${COL.fail}"></i><span>Circuito avariado (falsa ocupação)</span>
 <i class="dot" style="background:${COL.grn}"></i><span>Sinal: via livre</span>
-<i class="dot" style="background:${COL.yel}"></i><span>Sinal: aviso (próximo sinal fechado)</span>
+<i class="dot" style="background:${COL.yel}"></i><span>Sinal: aviso</span>
 <i class="dot" style="background:${COL.red}"></i><span>Sinal: paragem</span>
-<i style="background:${COL.urb}"></i><span>Urbano · CP Porto</span>
-<i style="background:${COL.reg}"></i><span>Regional / InterRegional</span>
-<i style="background:${COL.ld}"></i><span>Alfa Pendular / Intercidades</span>
-<i style="background:${COL.int}"></i><span>Celta (internacional)</span>
-<i style="background:${COL.merc}"></i><span>Mercadorias</span>
-<i style="background:${COL.esp}"></i><span>Comboio especial</span>
-<i style="background:${COL.soc}"></i><span>Socorro (Contumil)</span>
+<i style="background:${COL.urb}"></i><span>Urbanos (CP)</span>
+<i style="background:${COL.reg}"></i><span>Regionais (CP)</span>
+<i style="background:${COL.ir}"></i><span>InterRegionais (CP)</span>
+<i style="background:${COL.ld}"></i><span>Alfa Pendular · Intercidades (CP)</span>
+<i style="background:${COL.ave}"></i><span>AVE (Renfe)</span>
+<i style="background:${COL.avlo}"></i><span>Avlo (Renfe)</span>
+<i style="background:${COL.avcp}"></i><span>Alta Velocidade CP</span>
+<i style="background:${COL.iry}"></i><span>Iryo</span>
+<i style="background:${COL.not}"></i><span>Comboios noturnos (Trenhotel, Sud Expresso)</span>
+<i style="background:${COL.esp}"></i><span>Comboios especiais</span>
+<i style="background:${COL.merc}"></i><span>Mercadorias (Medway, Takargo, Captrain, Renfe)</span>
+<i style="background:${COL.soc}"></i><span>Socorro (IP)</span>
 <i style="background:${COL.shunt}"></i><span>Via reservada para manobra ou marcha de socorro</span>
+<i style="background:${COL.river}"></i><span>Rio Douro (referência)</span>
 </div>`;
 
 // ── canvas input ────────────────────────────────────────────────────────────
@@ -2608,7 +3146,7 @@ cv.addEventListener('pointerdown', e => {
 cv.addEventListener('pointermove', e => {
   UI.mouse = [e.offsetX, e.offsetY];
   if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, [e.offsetX, e.offsetY]);
-  if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; VIEW.z = Math.min(4, Math.max(0.12, pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); return; }
+  if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()]; VIEW.z = Math.min(4, Math.max(0.02, pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d)); return; }
   if (drag) {
     const dx = e.offsetX - drag.x, dy = e.offsetY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 5) drag.moved = true;
@@ -2627,7 +3165,7 @@ cv.addEventListener('pointerup', e => {
 cv.addEventListener('wheel', e => {
   e.preventDefault();
   const [wx, wy] = s2w(e.offsetX, e.offsetY);
-  VIEW.z = Math.min(4, Math.max(0.12, VIEW.z * Math.exp(-e.deltaY * 0.0015)));
+  VIEW.z = Math.min(4, Math.max(0.02, VIEW.z * Math.exp(-e.deltaY * 0.0015)));
   VIEW.x = wx - (e.offsetX - VIEW.W / 2) / VIEW.z; VIEW.y = wy - (e.offsetY - VIEW.H / 2) / VIEW.z;
 }, { passive: false });
 cv.addEventListener('contextmenu', e => { e.preventDefault(); openCtx(e.offsetX, e.offsetY); });
@@ -2680,9 +3218,10 @@ function openCtx(sx, sy) {
     items.push(['Ver horário', () => selectTrain(t)]);
     const s = t.nextSig >= 0 ? S(t.nextSig) : null;
     items.push([s ? `Autorizar passagem do ${s.name}` : 'Autorizar passagem de sinal', () => authorize(t, s), !(s && s.aspect === 0 && t.nextSigDist < 350 && t.authSig !== s.id)]);
-    if (t.severe) items.push(['Pedir Socorro de Contumil', () => requestRescue(t), !!t.rescueReq]);
+    if (t.severe) items.push(['Pedir Socorro (base mais próxima)', () => requestRescue(t), !!t.rescueReq]);
     if (t.severe) items.push(['Socorro pelo comboio seguinte', () => assist(t), shuntingTo(t)]);
     if (t.cat === 'SOC') items.push(['Autorizar marcha de socorro', () => tryApproach(t, true), t.state !== 'swait']);
+    if (t.svc.attach) items.push(['Autorizar maniobra de acoplamiento', () => tryAttach(t, true), !!t.shunt]);
   } else if (p) {
     title = `Agulha ${p.pname} — ${p.pos === 'N' ? 'normal' : 'inversa'}${p.lock ? ' · encravada' : ''}${p.fail ? ' · AVARIADA' : ''}`;
     items.push([`Manobrar para ${p.pos === 'N' ? 'inversa' : 'normal'}`, () => movePoint(p), !!(p.lock || p.fail)]);
@@ -2696,27 +3235,32 @@ function openCtx(sx, sy) {
 
 // ── start / end ─────────────────────────────────────────────────────────────
 const DESKINFO = {
-  1: 'São Bento, Campanhã, Contumil (base do Socorro, passagem inferior), Ermesinde e a Linha de Leixões até Leça do Balio e Leixões.',
-  2: 'Travagem, Cimpor, Leandro, São Romão, Trofa → Nine, Ramal de Braga (terminal de Tadim) e Linha de Guimarães (via única).',
-  3: 'Nine → Valença, via única: Midões, Barcelos, Tamel, Barroselas. Terminal de Darque, Celta e mercadorias de/para Espanha.',
-  4: 'Valongo, S. Martinho do Campo (terminal), Paredes → Régua. Via dupla até Caíde, depois via única com o terminal de Godim.',
+  1: 'São Bento, Campanhã (10 linhas, quatro novas de AV), Contumil (Socorro), a passagem inferior duplicada e Ermesinde com as agulhas novas.',
+  2: 'Devesas (4 linhas de passageiros, parque M1–M4, Socorro), General Torres, Santo Ovídio (AV), a Ponte de São João e a nova ponte da LAV.',
+  3: 'Linha de Leixões duplicada (São Gemil, Leça do Balio), o porto de Leixões e o Aeroporto (4 linhas de AV e 2 convencionais).',
+  4: 'Cimpor, Leandro, Trofa, Lousado, Famalicão, a Linha de Guimarães e a concordância de Lousado.',
+  5: 'Nine (linhas 6 e 7 de AV, atravessamentos), Tadim, Braga, Braga AV, Valença AV e a concordância de Nine.',
+  6: 'Midões – Viana do Castelo (via dupla), Barcelos (linhas para os urbanos de Gaia), Viana – Valença (via única) e a fronteira de Tui.',
+  7: 'Valongo e a concordância de Ermesinde, Paredes, Penafiel, Caíde, Marco de Canaveses (via única) e a Régua.',
 };
+const DESKGRAPH = { 1: 'BRG', 2: 'LXS', 3: 'LXS', 4: 'GMR', 5: 'LAVN', 6: 'MINHO', 7: 'DOURO' };
 $('scnpick').innerHTML = Object.values(SCN).map(c =>
   `<label><input type="radio" name="scn" id="scn-${c.id}" value="${c.id}" ${c.id === SCNSEL ? 'checked' : ''}><em>${esc(c.day)}</em><b>${esc(c.label)}</b><time>${hhmm(c.t0)} – ${hhmm(c.t1)}</time><small>${esc(c.note)}</small></label>`).join('');
 function showScn() { const c = SCN[SCNSEL]; $('startEyebrow').textContent = `${c.day} · ${c.label} · ${hhmm(c.t0)} – ${hhmm(c.t1)}`; $('clock').textContent = hhmm(c.t0, true); SIM.t = c.t0; }
 $('scnpick').onchange = e => { if (e.target.name === 'scn') { SCNSEL = e.target.value; showScn(); } };
 showScn();
-$('deskpick').innerHTML = Object.entries(SIM.desks).map(([k, d]) =>
-  `<label><input type="checkbox" id="dk${k}" value="${k}" ${k === '3' ? 'checked' : ''}><b>Mesa ${k} · ${esc(d.name)}</b><small>${DESKINFO[k]}</small></label>`).join('');
+$('deskpick').innerHTML = ['Porto', 'Minho', 'Douro'].map(rg => `<h4>${rg}</h4>` + Object.entries(SIM.desks).filter(([, d]) => d.reg === rg).map(([k, d]) =>
+  `<label><input type="checkbox" id="dk${k}" value="${k}" ${k === '1' ? 'checked' : ''}><b>Mesa ${k} · ${esc(d.name)}</b><small>${DESKINFO[k]}</small></label>`).join('')).join('');
 $('go').onclick = () => {
   const c = SCN[SCNSEL];
   SIM.scn = c; SIM.t = c.t0; SIM.tEnd = c.t1; SIM.nextFault = c.t0 + rnd(30, 45) * 60;
-  buildTimetable(c); socorroHome();
+  buildTimetable(c); socorroInit();
   for (const k in SIM.desks) SIM.desks[k].auto = !$('dk' + k).checked;
   SIM.faults = $('optFaults').checked;
   $('start').hidden = true; renderDesks();
   const manual = Object.keys(SIM.desks).filter(k => !SIM.desks[k].auto);
-  if (manual.length === 1) fitView(...deskBox(+manual[0])); else fitView(...VIEW.bounds);
+  if (manual.length) { const bx = manual.map(k => deskBox(+k)); fitView(Math.min(...bx.map(b => b[0])), Math.min(...bx.map(b => b[1])), Math.max(...bx.map(b => b[2])), Math.max(...bx.map(b => b[3]))); } else fitView(...VIEW.bounds);
+  const gk = manual.length && DESKGRAPH[manual[0]]; if (gk) $('gcor').value = gk;
   log('info', `${c.day}, ${c.label.toLowerCase()}. Turno assumido. Mesas em comando manual: ${manual.length ? manual.map(k => 'M' + k).join(', ') : 'nenhuma (observação)'}.`);
   setSpeed(5);
 };
@@ -2724,10 +3268,10 @@ function onShiftEnd() {
   const st = SIM.stats, pct = st.done ? Math.round(100 * st.punctual / st.done) : 100;
   const avg = st.done ? (st.delaySum / st.done / 60).toFixed(1) : '0.0';
   const cells = [['Pontualidade', pct + '%'], ['Serviços concluídos', st.done], ['Atraso médio', avg + ' min'], ['SPAD', st.spad], ['Talonamentos', st.runthrough],
-    ['Paragens falhadas', st.missed], ['Itinerários errados', st.wrong], ['Incidentes', st.incidents], ['Em circulação', SIM.trains.filter(t => t.state !== 'term' && t.state !== 'base').length]];
+    ['Paragens falhadas', st.missed], ['Itinerários errados', st.wrong], ['Mudanças de linha', st.vias], ['Incidentes', st.incidents]];
   $('endEyebrow').textContent = `Fim de turno · ${SIM.scn.day} · ${hhmm(SIM.tEnd)}`;
   $('report').innerHTML = cells.map(([a, b]) => `<div><small>${a}</small><b>${b}</b></div>`).join('');
-  const score = pct - st.spad * 15 - st.runthrough * 10 - st.missed * 3 - st.wrong * 2;
+  const score = pct - st.spad * 15 - st.runthrough * 10 - st.missed * 3 - st.wrong * 2 - Math.round(st.vias / 4);
   $('endTitle').textContent = score >= 90 ? 'Turno exemplar' : score >= 75 ? 'Turno sólido' : score >= 55 ? 'Turno difícil' : 'Turno para esquecer';
   $('endNote').textContent = `Índice do turno: ${Math.max(0, score)} / 100. Pontualidade conta comboios até 3 min (urbanos) ou 5 min (restantes) no destino ou à saída da área.`;
   $('end').hidden = false;
