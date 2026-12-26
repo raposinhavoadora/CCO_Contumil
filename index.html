@@ -135,6 +135,8 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
 .sheet .eyebrow { font-family: var(--f-display); letter-spacing: .2em; text-transform: uppercase; color: var(--ip); font-size: 13px; }
 .sheet h1 { font-family: var(--f-display); font-size: 40px; line-height: 1; margin: 6px 0 10px; letter-spacing: .01em; text-wrap: balance; }
 .sheet p { color: var(--ink-dim); max-width: 64ch; margin: 8px 0; }
+.sheet p a, .help p a { color: var(--ip); text-underline-offset: 2px; } .sheet p a:hover, .help p a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--ip); outline-offset: 2px; }
 .deskpick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
 .deskpick label { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; cursor: pointer; }
 .deskpick label:has(input:checked) { border-color: var(--warn); }
@@ -222,6 +224,7 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
     <div class="eyebrow" id="startEyebrow">Escolha o turno</div>
     <h1>Centro de Comando Operacional de Contumil · 2030</h1>
     <p>O Porto e o Norte com a nova linha de alta velocidade: Gaia (Devesas, General Torres e Santo Ovídio), a nova ponte sobre o Douro, Campanhã com quatro linhas novas, a passagem inferior e a Linha de Leixões duplicada até Leça do Balio, o Aeroporto, Nine, Braga AV e Valença AV até Vigo. Mais as linhas do Minho, Douro e Guimarães, o Ramal de Braga e as novas concordâncias de Ermesinde, Lousado e Nine. AV da Renfe, CP e Iryo, InterRegionais, urbanos para o Aeroporto, comboios noturnos para Madrid, Barcelona, Salamanca e Paris, e mercadorias da Medway, Takargo, Captrain e Renfe Mercancías.</p>
+    <p>Prefere a rede real? Há uma versão com o Diretório da Rede 2028 e o horário da CP. <a href="2028/">Abrir a versão 2028</a></p>
     <p class="sec">Turno</p>
     <div class="scnpick" id="scnpick"></div>
     <p class="sec">Mesas em comando manual</p>
@@ -3102,6 +3105,8 @@ $('p-help').innerHTML = `
 <p>Um comboio que termina e faz depois outro serviço a partir da mesma estação fica <b>estacionado</b> na linha de chegada até à partida. Escolha uma linha de onde possa sair para o próximo destino.</p>
 <p class="sec">Avarias</p>
 <p><b>Falsa ocupação de CDV</b>: o sinal em retaguarda fica fechado. Abra o horário do comboio parado e clique em <b>Autorizar a passagem</b>; segue à vista a 30 km/h. <b>Agulha sem controlo</b>: só aceita itinerários na posição em que ficou.</p>
+<p class="sec">Outra versão</p>
+<p>A versão 2028 usa a rede real do Diretório da Rede e o horário da CP, com a Linha do Vouga e o Douro até Barca d’Alva. <a href="2028/" target="_blank" rel="noopener">Abrir noutro separador</a></p>
 <p class="sec">Atalhos</p>
 <p><kbd>Espaço</kbd> pausa · <kbd>1</kbd>–<kbd>6</kbd> velocidade · <kbd>Esc</kbd> cancela a seleção · roda do rato: zoom · arrastar: deslocar</p>
 <p class="sec">Legenda</p>

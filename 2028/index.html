@@ -136,6 +136,8 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
 .sheet .eyebrow { font-family: var(--f-display); letter-spacing: .2em; text-transform: uppercase; color: var(--ip); font-size: 13px; }
 .sheet h1 { font-family: var(--f-display); font-size: 40px; line-height: 1; margin: 6px 0 10px; letter-spacing: .01em; text-wrap: balance; }
 .sheet p { color: var(--ink-dim); max-width: 64ch; margin: 8px 0; }
+.sheet p a, .help p a { color: var(--ip); text-underline-offset: 2px; } .sheet p a:hover, .help p a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--ip); outline-offset: 2px; }
 .deskpick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
 .deskpick label { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-content: start; align-items: start; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; cursor: pointer; }
 .deskpick label:has(input:checked) { border-color: var(--warn); }
@@ -225,6 +227,7 @@ kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); b
     <div class="eyebrow" id="startEyebrow">Escolha o turno</div>
     <h1>Centro de Comando Operacional de Contumil · 2028</h1>
     <p>A rede a norte de Aveiro como está no Diretório da Rede 2028 da IP: todas as estações, com as suas linhas, comprimentos úteis e plataformas, e o horário real da CP. A que se juntam quatro vias entre Contumil e Ermesinde, via banalizada de Espinho a Nine e a Linha do Douro reaberta até Barca d’Alva.</p>
+    <p>Quer a alta velocidade? Há uma versão com a rede imaginada para 2030. <a href="../">Abrir a versão 2030</a></p>
     <p class="sec">Turno</p>
     <div class="scnpick" id="scnpick"></div>
     <p class="sec">Mesas em comando manual</p>
@@ -3476,6 +3479,8 @@ $('p-help').innerHTML = `
 <p class="sec">O que é real e o que é assumido</p>
 <p><b>Real:</b> estações, linhas, comprimentos úteis e plataformas, do Diretório da Rede 2028 da IP; comboios de passageiros do horário da CP.</p>
 <p><b>Assumido:</b> a posição das agulhas, deduzida dos comprimentos das linhas; as estações e os tempos depois do Pocinho; os horários entre Marco e Régua, que em 2026 é feito de autocarro; as mercadorias, os cruzeiros e os comboios históricos; e os serviços acrescentados (Gaia – Barcelos, Braga – Viana e os três InterRegionais novos). Isto é um jogo, sem ligação à IP nem à CP.</p>
+<p class="sec">Outra versão</p>
+<p>A versão 2030 imagina a rede com a linha de alta velocidade até Vigo, o Aeroporto e as novas concordâncias. <a href="../" target="_blank" rel="noopener">Abrir noutro separador</a></p>
 <p class="sec">Atalhos</p>
 <p><kbd>Espaço</kbd> pausa · <kbd>1</kbd>–<kbd>6</kbd> velocidade · <kbd>Esc</kbd> cancela a seleção · roda do rato: zoom · arrastar: deslocar</p>
 <p class="sec">Legenda</p>
