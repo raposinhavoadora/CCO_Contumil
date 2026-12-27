@@ -1,0 +1,17 @@
+# written by source/build.py and the test scripts
+source/*/dist.html
+source/north/net28.js
+source/north/tt28.js
+source/portugal/net.js
+source/portugal/eng.js
+source/portugal/ren.js
+source/portugal/ui.js
+source/portugal/shell.html
+source/portugal/tt_body.js
+source/portugal/south_stations.js
+source/portugal/south_lines.js
+source/portugal/stations.md
+source/portugal/built.json
+source/*/out_*.txt
+source/pdf/
+__pycache__/

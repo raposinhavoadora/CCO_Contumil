@@ -3,7 +3,7 @@
 ## Taken from the documents
 
 - **Stations, tracks, usable lengths, platform lengths, kilometre points and speeds:** IP Diretório da Rede 2028. Every track length was checked back against the PDF. The only ones not in it are listed under "Invented lengths".
-- **Passenger trains:** CP timetable PDFs (Porto urbanos, Minho, Douro, long distance, Vouga). Real numbers and departure times, by day of the week.
+- **Passenger trains:** CP timetable PDFs (Porto urbanos, Minho, Douro, long distance, Leixões), valid from 13 December 2026, and Vouga (14 December 2025, the newest). Real numbers and departure times, by day of the week.
 - **Quadruple track:** the public environmental study for Contumil – Ermesinde, which puts the Minho pair on the west side and the Douro pair on the east.
 
 ## Added to the real network
@@ -23,13 +23,12 @@
 6. **InterRegionais east of Régua.** CP's separate Régua – Pocinho trains (990 to 997) are joined to the Porto trains, so their times east of Marco are shifted.
 7. **Covelinhas, Vargelas, Pocinho.** The document gives them one platform each, so passenger trains cannot cross there.
 8. **Vouga.** The Oliveira de Azeméis – Sernada section has no trains: CP covers it by taxi.
-9. **Leixões urbanos.** From CP's February 2025 timetable. A newer one, valid from 13 December 2026, differs by a few minutes.
-10. **Freight.** Operators and terminals are real, but numbers, times and lengths are invented. Longest train: 460 m.
-11. **Cruises and historic trains.** The times are invented.
-12. **Intercidades to Valença and Guimarães.** Shortened to 130 and 140 m so that they fit the platforms.
-13. **Double urban sets (122 m).** Which peak trains get one is a guess.
-14. **Rescue units.** Contumil, Ovar, Nine, Viana, Régua and Sernada. The bases are invented.
-15. **Extra trains that did not fit.** Nine – Valença is single track and nearly full. An extra or freight train with no reasonable path that day does not run.
+9. **Freight.** Operators and terminals are real, but numbers, times and lengths are invented. Longest train: 460 m.
+10. **Cruises and historic trains.** The times are invented.
+11. **Intercidades to Valença and Guimarães.** Shortened to 130 and 140 m so that they fit the platforms.
+12. **Double urban sets (122 m).** Which peak trains get one is a guess.
+13. **Rescue units.** Contumil, Ovar, Nine, Viana, Régua and Sernada. The bases are invented.
+14. **Extra trains that did not fit.** Nine – Valença is single track and nearly full. The added InterRegionais and Braga – Viana trains always run, moved to the nearest good path. Another extra or freight train with no reasonable path that day does not run.
 
 ## Invented lengths
 

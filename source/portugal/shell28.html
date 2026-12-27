@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>CCO Contumil 2028</title>
+<meta name="claude:search" content="Rail traffic control simulator game in Portuguese for the lines of northern Portugal, from Aveiro to Valença, Braga, Guimarães, Leixões, the Douro and the Vouga. The player picks a shift and one or more control desks, sets routes by clicking signals on a dark track diagram, handles failures and rescue trains, and gets an end-of-shift score. Also known as a signalling, dispatcher or CTC panel simulator, similar to SimSig.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: one-screen operator console — header strip, mimic wall (canvas) left, operator panel right; stacks on phones.
+   Deliberately single-theme (control-room dark), every colour set explicitly. */
+:root {
+  color-scheme: dark;
+  --wall: #04070c;          /* mimic panel ground */
+  --panel: #0b1119;         /* console surfaces */
+  --panel-2: #111a25;
+  --line: #1e2a38;          /* hairlines */
+  --ink: #d8e1ea;           /* primary text */
+  --ink-dim: #8394a6;
+  --ink-faint: #56677a;
+  --ip: #3fb0c9;            /* IP cyan accent — selection & interaction */
+  --ok: #2fdc6a;            /* route set / clear */
+  --warn: #ffc93a;          /* caution */
+  --bad: #ff4848;           /* occupied / stop / alarm */
+  --fault: #ff9a1f;
+  --radio: #b48cff;
+  --c-urb: #3fd08a; --c-reg: #5aa9ff; --c-ir: #8fa8ff; --c-ld: #c79bff; --c-ap: #ff7ad1; --c-int: #ffd23a; --c-crz: #2cc7b8; --c-vg: #ff9f80; --c-esp: #b8e07a; --c-merc: #d7955a; --c-vac: #9aa5b1; --c-soc: #f4f7fa;
+  --f-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-body: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--wall); color: var(--ink); font: 14px/1.4 var(--f-body); overflow: hidden; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+button { font: inherit; color: inherit; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--ip); outline-offset: 1px; }
+.app { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+
+/* header */
+.top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; background: var(--panel); border-bottom: 1px solid var(--line);
+  padding-block: 6px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.brand { display: flex; align-items: baseline; gap: 8px; font-family: var(--f-display); letter-spacing: .04em; }
+.brand b { white-space: nowrap; font-size: 20px; font-weight: 700; color: var(--ink); }
+.brand span { font-size: 13px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: .12em; }
+.clock { font-family: var(--f-mono); font-size: 24px; font-weight: 600; color: var(--warn); letter-spacing: .02em; font-variant-numeric: tabular-nums; min-width: 7.2ch; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.seg button { background: transparent; border: 0; border-right: 1px solid var(--line); padding: 4px 9px; cursor: pointer; font-family: var(--f-mono); font-size: 12px; color: var(--ink-dim); }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--ip); color: #021016; font-weight: 600; }
+.seg button:hover:not(.on) { background: var(--panel-2); color: var(--ink); }
+.kpis { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.kpi { display: flex; flex-direction: column; padding: 2px 10px; border-left: 2px solid var(--line); }
+.kpi small { font-family: var(--f-display); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+.kpi b { font-family: var(--f-mono); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.kpi.bad { border-left-color: var(--bad); } .kpi.bad b { color: var(--bad); }
+.kpi.good b { color: var(--ok); }
+
+/* main */
+.main { display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
+.wall { position: relative; min-width: 0; min-height: 0; background: var(--wall); }
+#cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+.desks { position: absolute; top: 10px; left: max(10px, env(safe-area-inset-left, 0px)); right: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+.desk { flex: none; }
+.desk { background: rgba(11,17,25,.88); border: 1px solid var(--line); border-radius: 4px; padding: 4px 9px; cursor: pointer; font-family: var(--f-display); font-size: 13px; letter-spacing: .05em; color: var(--ink-dim); display: flex; gap: 7px; align-items: center; }
+.desk:hover { color: var(--ink); border-color: var(--ip); }
+.desk i { font-style: normal; font-family: var(--f-mono); font-size: 10px; padding: 1px 5px; border-radius: 3px; }
+.desk i.man { background: var(--warn); color: #1a1200; } .desk i.aut { background: var(--panel-2); color: var(--ink-faint); border: 1px solid var(--line); }
+.hint { position: absolute; left: max(10px, env(safe-area-inset-left, 0px)); bottom: 10px; max-width: min(560px, 60%); background: rgba(11,17,25,.9); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; font-size: 12.5px; color: var(--ink-dim); pointer-events: none; }
+.hint b { color: var(--ip); font-weight: 600; }
+#mini { position: absolute; right: 10px; bottom: 10px; width: 240px; height: 76px; background: rgba(4,7,12,.92); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+.toast { position: absolute; top: 82px; left: 50%; transform: translateX(-50%); background: #2a0b0e; border: 1px solid var(--bad); color: #ffd7d7; padding: 6px 14px; border-radius: 4px; font-size: 13px; max-width: 80%; display: none; }
+.toast.radio { background: #1a1230; border-color: var(--radio); color: #e4d8ff; }
+.ctx { position: absolute; background: var(--panel); border: 1px solid var(--ip); border-radius: 4px; min-width: 230px; box-shadow: 0 8px 24px rgba(0,0,0,.5); padding: 4px 0; display: none; z-index: 5; }
+.ctx header { padding: 5px 12px; font-family: var(--f-display); font-size: 14px; letter-spacing: .05em; color: var(--ip); border-bottom: 1px solid var(--line); }
+.ctx button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 6px 12px; cursor: pointer; font-size: 13px; }
+.ctx button:hover { background: var(--panel-2); }
+.ctx button:disabled { color: var(--ink-faint); cursor: default; background: none; }
+
+/* side panel */
+.side { background: var(--panel); border-left: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr; min-height: 0; min-width: 0; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1 0 auto; white-space: nowrap; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 4px 7px; cursor: pointer; font-family: var(--f-display); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-dim); }
+.tabs button.on { color: var(--ink); border-bottom-color: var(--ip); }
+.tabs button em { font-style: normal; font-family: var(--f-mono); font-size: 10px; background: var(--bad); color: #fff; border-radius: 8px; padding: 0 5px; margin-left: 3px; }
+.pane { overflow: auto; min-height: 0; padding: 10px 12px 16px; }
+.pane[hidden] { display: none !important; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; font-family: var(--f-display); font-weight: 600; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-faint); padding: 4px 4px; border-bottom: 1px solid var(--line); position: sticky; top: -10px; background: var(--panel); }
+td { padding: 4px 4px; border-bottom: 1px solid #141e2a; vertical-align: top; }
+td.num, td.t { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.fixed { table-layout: fixed; }
+.ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sub { font-size: 11.5px; color: var(--ink-faint); }
+tr.row { cursor: pointer; } tr.row:hover td { background: var(--panel-2); } tr.sel td { background: #0f2830; }
+tr.future td { color: var(--ink-faint); }
+.tag { display: inline-block; font-family: var(--f-mono); font-size: 10px; padding: 0 4px; border-radius: 3px; color: #04070c; font-weight: 600; }
+.urb { background: var(--c-urb); } .reg { background: var(--c-reg); } .ir { background: var(--c-ir); } .ld { background: var(--c-ld); } .int { background: var(--c-int); } .ap { background: var(--c-ap); }
+.crz { background: var(--c-crz); } .vg { background: var(--c-vg); } .esp { background: var(--c-esp); }
+.merc { background: var(--c-merc); } .vac { background: var(--c-vac); } .soc { background: var(--c-soc); }
+.late { color: var(--warn); } .vlate { color: var(--bad); } .ontime { color: var(--ok); }
+.sec { font-family: var(--f-display); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin: 12px 0 6px; }
+.card { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+.card h3 { margin: 0 0 2px; font-family: var(--f-display); font-size: 22px; letter-spacing: .03em; display: flex; gap: 8px; align-items: center; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: 12.5px; margin-top: 8px; }
+.kv span:nth-child(odd) { color: var(--ink-faint); } .kv span:nth-child(even) { font-family: var(--f-mono); }
+.btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.btn { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 5px 10px; cursor: pointer; font-size: 12.5px; }
+.btn:hover { border-color: var(--ip); } .btn.pri { background: var(--ip); color: #021016; border-color: var(--ip); font-weight: 600; }
+.btn.warn { border-color: var(--warn); color: var(--warn); }
+.log { list-style: none; margin: 0; padding: 0; font-size: 12.5px; }
+.log li { display: grid; grid-template-columns: 4.2ch 1fr; gap: 8px; padding: 5px 0 5px 8px; border-bottom: 1px solid #141e2a; border-left: 2px solid transparent; }
+.log li time { font-family: var(--f-mono); color: var(--ink-faint); font-size: 11.5px; }
+.log li.alarm { border-left-color: var(--bad); } .log li.alarm span { color: #ffc4c4; }
+.log li.warn { border-left-color: var(--warn); }
+.log li.radio { border-left-color: var(--radio); } .log li.radio span { color: #dccfff; }
+.log li.info span { color: var(--ink-dim); }
+.filters { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.chip { background: none; border: 1px solid var(--line); border-radius: 12px; padding: 2px 10px; font-size: 12px; cursor: pointer; color: var(--ink-dim); }
+.chip.on { border-color: var(--ip); color: var(--ink); }
+#graph { width: 100%; height: 560px; display: block; background: var(--wall); border: 1px solid var(--line); border-radius: 4px; }
+select { max-width: 100%; background: var(--panel-2); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 4px 6px; font: inherit; font-size: 13px; }
+.legend { display: grid; grid-template-columns: 22px 1fr; gap: 5px 8px; font-size: 12.5px; align-items: center; color: var(--ink-dim); }
+.legend i { display: block; height: 4px; border-radius: 2px; }
+.legend i.dot { width: 9px; height: 9px; border-radius: 50%; }
+.help p { margin: 6px 0; color: var(--ink-dim); font-size: 13px; } .help b { color: var(--ink); }
+kbd { font-family: var(--f-mono); font-size: 11px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+
+/* overlays */
+.ov { position: fixed; inset: 0; background: rgba(2,4,8,.82); display: grid; place-items: center; z-index: 20; overflow: auto;
+  padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.ov[hidden] { display: none !important; }
+.sheet { width: min(760px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 26px 28px; }
+.sheet .eyebrow { font-family: var(--f-display); letter-spacing: .2em; text-transform: uppercase; color: var(--ip); font-size: 13px; }
+.sheet h1 { font-family: var(--f-display); font-size: 40px; line-height: 1; margin: 6px 0 10px; letter-spacing: .01em; text-wrap: balance; }
+.sheet p { color: var(--ink-dim); max-width: 64ch; margin: 8px 0; }
+.deskpick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+.deskpick label { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-content: start; align-items: start; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; cursor: pointer; }
+.deskpick label:has(input:checked) { border-color: var(--warn); }
+.deskpick input { grid-row: span 2; margin-top: 4px; accent-color: var(--warn); }
+.deskpick b { font-family: var(--f-display); font-size: 17px; letter-spacing: .03em; }
+.deskpick small { color: var(--ink-faint); font-size: 12px; }
+.deskpick h4 { grid-column: 1 / -1; margin: 8px 0 0; font-family: var(--f-display); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--ip); font-weight: 600; }
+.scnpick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 4px; }
+.scnpick label { display: grid; gap: 3px; align-content: start; background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; cursor: pointer; }
+.scnpick label:has(input:checked) { border-color: var(--ip); background: #0f2830; }
+.scnpick input { position: absolute; opacity: 0; pointer-events: none; }
+.scnpick label:has(input:focus-visible) { outline: 2px solid var(--ip); outline-offset: 1px; }
+.scnpick em { font-style: normal; font-family: var(--f-display); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ip); }
+.scnpick b { font-family: var(--f-display); font-size: 19px; letter-spacing: .02em; }
+.scnpick time { font-family: var(--f-mono); font-size: 13px; color: var(--warn); }
+.scnpick small { color: var(--ink-faint); font-size: 12px; line-height: 1.35; }
+.sheet .sec { margin-top: 16px; }
+.opts { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; color: var(--ink-dim); margin-bottom: 18px; }
+.big { font-size: 15px; padding: 9px 22px; }
+.report { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+.report div { background: var(--panel-2); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+.report small { display: block; font-family: var(--f-display); letter-spacing: .12em; text-transform: uppercase; font-size: 11px; color: var(--ink-faint); }
+.report b { font-family: var(--f-mono); font-size: 22px; }
+
+@media (max-width: 900px) {
+  body { overflow: auto; }
+  .app { height: auto; min-height: 100%; }
+  .main { grid-template-columns: 1fr; }
+  .wall { height: 62vh; }
+  .side { border-left: 0; border-top: 1px solid var(--line); min-height: 60vh; }
+  .kpis { margin-left: 0; }
+  .hint { display: none; }
+  .desks { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+  .toast { top: 46px; }
+  #mini { width: 150px; height: 50px; }
+  .deskpick, .report, .scnpick { grid-template-columns: 1fr; }
+  .sheet { padding: 18px; } .sheet h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><b>CCO Contumil</b><span>Norte de Portugal · Diretório da Rede 2028</span></div>
+    <div class="clock" id="clock">05:30:00</div>
+    <div class="seg" id="speeds" role="group" aria-label="Velocidade da simulação"></div>
+    <div class="kpis" id="kpis"></div>
+  </header>
+  <div class="main">
+    <section class="wall" aria-label="Quadro sinóptico">
+      <canvas id="cv"></canvas>
+      <div class="desks" id="desks"></div>
+      <div class="toast" id="toast"></div>
+      <div class="ctx" id="ctx"></div>
+      <div class="hint" id="hint"></div>
+      <canvas id="mini" aria-label="Vista geral"></canvas>
+    </section>
+    <aside class="side">
+      <nav class="tabs" id="tabs">
+        <button data-tab="trains" class="on">Comboios</button>
+        <button data-tab="train">Horário</button>
+        <button data-tab="graph">Gráfico</button>
+        <button data-tab="log">Registo <em id="alarms" hidden>0</em></button>
+        <button data-tab="help">Ajuda</button>
+      </nav>
+      <div class="pane" id="p-trains"></div>
+      <div class="pane" id="p-train" hidden></div>
+      <div class="pane" id="p-graph" hidden>
+        <div class="filters">
+          <select id="gcor" aria-label="Linha"></select>
+        </div>
+        <canvas id="graph"></canvas>
+        <p class="sec">Traço fino = horário previsto · traço grosso = marcha real</p>
+      </div>
+      <div class="pane" id="p-log" hidden>
+        <div class="filters" id="logf"></div>
+        <ul class="log" id="log"></ul>
+      </div>
+      <div class="pane help" id="p-help" hidden></div>
+    </aside>
+  </div>
+</div>
+
+<div class="ov" id="start">
+  <div class="sheet">
+    <div class="eyebrow" id="startEyebrow">Escolha o turno</div>
+    <h1>Centro de Comando Operacional de Contumil · 2028</h1>
+    <p>A rede a norte de Aveiro como está no Diretório da Rede 2028 da IP: todas as estações, com as suas linhas, comprimentos úteis e plataformas, e o horário real da CP. A que se juntam quatro vias entre Contumil e Ermesinde, via banalizada de Espinho a Nine e a Linha do Douro reaberta até Barca d’Alva.</p>
+    <p class="sec">Turno</p>
+    <div class="scnpick" id="scnpick"></div>
+    <p class="sec">Mesas em comando manual</p>
+    <p>As restantes ficam em ARS, que estabelece os itinerários pela ordem do horário. Pode alternar qualquer mesa durante o turno com os botões no topo do quadro.</p>
+    <div class="deskpick" id="deskpick"></div>
+    <div class="opts">
+      <label><input type="checkbox" id="optFaults" checked> Avarias aleatórias (circuitos de via, agulhas e material circulante)</label>
+    </div>
+    <button class="btn pri big" id="go">Assumir o turno</button>
+  </div>
+</div>
+<div class="ov" id="end" hidden>
+  <div class="sheet">
+    <div class="eyebrow" id="endEyebrow">Fim de turno</div>
+    <h1 id="endTitle">Relatório de turno</h1>
+    <div class="report" id="report"></div>
+    <p id="endNote"></p>
+    <div class="btns"><button class="btn pri" id="again">Novo turno</button><button class="btn" id="keep">Continuar a observar</button></div>
+  </div>
+</div>
