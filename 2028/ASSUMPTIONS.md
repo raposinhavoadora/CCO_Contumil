@@ -17,7 +17,7 @@
 
 1. **Points.** The document gives track lengths, not where the points are. They were worked out from the lengths and names. The table below shows which tracks connect to which line at each end.
 2. **Crossovers.** There are crossovers at both ends of the double-track stations.
-3. **Platforms on the quadruple track.** Rio Tinto and Águas Santas have platforms for all four tracks.
+3. **Quadruple track.** Rio Tinto and Águas Santas have platforms for all four tracks. The document lists Rio Tinto as a halt: here it is an invented station, with 500 m tracks and crossovers at both ends, so that trains can change track between Contumil and Ermesinde.
 4. **Beyond Pocinho.** Stations at Côa, Almendra and Barca d'Alva, with 250 to 300 m tracks. 36 minutes from Pocinho to Barca d'Alva.
 5. **Marco – Régua.** Replacement buses run there until March 2027. The simulator runs trains through, with calculated running times. Regional numbers 4111 to 4120 are invented.
 6. **InterRegionais east of Régua.** CP's separate Régua – Pocinho trains (990 to 997) are joined to the Porto trains, so their times east of Marco are shifted.
@@ -32,6 +32,7 @@
 
 ## Invented lengths
 
+- Rio Tinto (500 m).
 - Terminal tracks: Cimpor and Siderurgia (Leandro), Colpor (Senhora das Dores), São Martinho do Campo, and track S at Sernada.
 - Tracks at Côa, Almendra and Barca d'Alva.
 
@@ -82,10 +83,11 @@ Left and right are as drawn on the panel. "Upper" and "lower" are the two tracks
 | Leça do Balio | 13.1 | I 357 (124) · II 351 (124) · III 151 | I, II, III | I, II, III |
 | Leixões | 21.0 | R4 263 · R3 317 · R2 321 · R1 321 · I 466 · G1 568 | end of line | I, R1, R2, R3, R4, G1 |
 
-### Desk 5: Ermesinde · São Romão · Lousado · Famalicão
+### Desk 5: Rio Tinto · Ermesinde · São Romão · Lousado · Famalicão
 
 | Station | km | Tracks: usable length (platform) in m | Points assumed, left end | Points assumed, right end |
 |---|---|---|---|---|
+| Rio Tinto | 4.8 | I 500 (150) · II 500 (161) · III 500 (161) · IV 500 (161) | upper track: I; lower track: II, III / upper track: III, II; lower track: IV | upper track: I; lower track: II, III / upper track: III, II; lower track: IV |
 | Ermesinde | 8.4 | XI 570 · X 579 · IX 603 · VIII 541 · VII 561 · VI 210 · I 311 (301) · II 283 (301) · III 302 (301) · IV 343 (301) · V 212 (301) | VII, VIII, IX, X, XI, VI, I / upper track: I, VI, VII, VIII; lower track: II, III / upper track: III, II; lower track: IV, V | upper track: I, VI, VIII, IX, X, XI; lower track: II, III / upper track: III, II, I, VII; lower track: IV, V |
 | Leandro | 11.5 | Cimpor 400 · SN 400 · I 235 (235) · II 234 (225) | upper track: I, SN, Cimpor; lower track: II | upper track: I; lower track: II |
 | São Frutuoso | 13.1 | I 271 (223) · II 316 (227) | upper track: I; lower track: II | upper track: I; lower track: II |

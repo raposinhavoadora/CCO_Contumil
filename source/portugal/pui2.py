@@ -59,14 +59,17 @@ info.update({'12':'Santa Apolónia (terminal), Braço de Prata, Oriente (8 linha
 '20':'Meleças, Sabugo, Malveira, Torres Vedras, Bombarral e Caldas da Rainha. Quase tudo via única.',
 '21':'São Martinho, Valado, Marinha Grande, Leiria, Louriçal, Amieira e Figueira da Foz. Via única.',
 '22':'Mortágua, Santa Comba Dão, Mangualde, Guarda e Vilar Formoso, com a concordância da Mealhada. Sud Express e mercadorias de Espanha.',
-'23':'Barquinha, Abrantes, Ródão, Castelo Branco, Fundão, Covilhã e a concordância das Beiras.',
-'24':'Ponte de Sor, Torre das Vargens, Portalegre, Elvas e a Ajuda, com a ligação da linha nova à fronteira.',
+'23':'Barquinha, Tramagal, Abrantes, Belver, Ródão e Castelo Branco, sempre junto ao Tejo. Via única.',
+'24':'Ponte de Sor, Torre das Vargens e Portalegre. Via única, com cruzamentos muito afastados.',
 '25':'Pragal, Corroios, Coina, Pinhal Novo, Barreiro, Palmela e Setúbal: Fertagus, Sado e longo curso.',
 '26':'Poceirão, Pegões, Bombel, Vendas Novas, Águas de Moura e Praias-Sado: o caminho de Sines, do Alentejo e do Algarve.',
-'27':'Casa Branca, Évora, Machede, Bencatel, Cuba, Beja e Ourique. Inversões em Casa Branca.',
-'28':'Pinheiro, Alcácer do Sal, Grândola, Ermidas-Sado, Sines, Funcheira e a serra até Messines.',
-'29':'Lagos, Portimão, Tunes, Loulé, Faro, Olhão, Tavira e Vila Real de Santo António. Via única.'})
-graph={1:'BRG',2:'AVR',3:'AVR',4:'LXS',5:'BRG',6:'GMR',7:'BRG',8:'MINHO',9:'DOURO',10:'ALTO',11:'VOUGA',12:'NORTE1',13:'CINT',14:'SINTRA',15:'CASC',16:'AZB',17:'NORTE1',18:'NORTE2',19:'NORTE2',20:'OESTE1',21:'OESTE2',22:'BALTA',23:'BBAIXA',24:'LESTE',25:'FERT',26:'EVORA',27:'EVORA',28:'SUL1',29:'ALGA'}
+'27':'Casa Branca, Évora, Cuba, Beja e Ourique. Inversões em Casa Branca.',
+'28':'Pinheiro, Alcácer do Sal, Grândola, Ermidas-Sado, Torre Vã e Sines, com muitas mercadorias.',
+'29':'Lagos, Portimão, Tunes, Loulé, Faro, Olhão, Tavira e Vila Real de Santo António. Via única.',
+'30':'Funcheira, Amoreiras-Odemira, Luzianes, Santa Clara-Sabóia, São Marcos e Messines-Alte, a serra até Tunes. Via única.',
+'31':'Alcains, Vale de Prazeres, Fundão, Covilhã, Belmonte e a concordância das Beiras. Via única.',
+'32':'Machede, Bencatel e Ajuda, na linha nova a 250 km/h, e Elvas, com a ligação à fronteira.'})
+graph={1:'BRG',2:'AVR',3:'AVR',4:'LXS',5:'BRG',6:'GMR',7:'BRG',8:'MINHO',9:'DOURO',10:'ALTO',11:'VOUGA',12:'NORTE1',13:'CINT',14:'SINTRA',15:'CASC',16:'AZB',17:'NORTE1',18:'NORTE2',19:'NORTE2',20:'OESTE1',21:'OESTE2',22:'BALTA',23:'BBAIXA',24:'LESTE',25:'FERT',26:'EVORA',27:'EVORA',28:'SUL1',29:'ALGA',30:'SUL2',31:'BBAIXA',32:'EVORA'}
 s=s[:i]+"const DESKINFO = {\n"+"\n".join("  %s: '%s',"%(k,info[k]) for k in sorted(info,key=int))+"\n};\nconst DESKGRAPH = { "+', '.join("%d: '%s'"%q for q in graph.items())+" };\n"+s[j:]
 r("$('deskpick').innerHTML = ['Porto', 'Norte', 'Minho', 'Douro'].map(rg => `<h4>${rg}</h4>` + Object.entries(SIM.desks)","$('deskpick').innerHTML = REGS.map((rg, i) => `<details ${i ? '' : 'open'}><summary>${rg} <small>${Object.values(SIM.desks).filter(d => d.reg === rg).length} mesas</small> <em></em></summary><div class=\"dg\">` + Object.entries(SIM.desks)")
 r("<small>${DESKINFO[k]}</small></label>`).join('')).join('');","<small>${DESKINFO[k]}</small></label>`).join('') + '</div></details>').join('');\nconst countDesks = () => { for (const d of $('deskpick').children) { const n = d.querySelectorAll('input:checked').length; d.querySelector('em').textContent = n ? `${n} em manual` : ''; } };\n$('deskpick').onchange = countDesks; countDesks();")
@@ -85,7 +88,7 @@ def q(a,b,n=1):
     global h
     assert h.count(a)==n,(h.count(a),a[:90]); h=h.replace(a,b)
 q("<title>CCO Contumil 2028</title>","<title>CCO Portugal 2028</title>")
-q("Rail traffic control simulator game in Portuguese for the lines of northern Portugal, from Aveiro to Valença, Braga, Guimarães, Leixões, the Douro and the Vouga. The player picks a shift and one or more control desks,","Rail traffic control simulator game in Portuguese for the whole Portuguese railway network in 2028: Lisbon, Porto, Coimbra, the Algarve, the Alentejo, the Beiras, the Oeste, Sines and the new Évora – Elvas line, with CP and Fertagus trains, night trains and freight. The player picks one of four shifts and one or more of 29 control desks,")
+q("Rail traffic control simulator game in Portuguese for the lines of northern Portugal, from Aveiro to Valença, Braga, Guimarães, Leixões, the Douro and the Vouga. The player picks a shift and one or more control desks,","Rail traffic control simulator game in Portuguese for the whole Portuguese railway network in 2028: Lisbon, Porto, Coimbra, the Algarve, the Alentejo, the Beiras, the Oeste, Sines and the new Évora – Elvas line, with CP and Fertagus trains, night trains and freight. The player picks one of four shifts and one or more of 32 control desks,")
 q("--c-soc: #f4f7fa;","--c-soc: #f4f7fa; --c-ftg: #a6e3ff; --c-not: #f0dcae;")
 q(".late { color: var(--warn); }",".ftg { background: var(--c-ftg); } .not { background: var(--c-not); }\n.late { color: var(--warn); }")
 q(".desk i.man {",".desk.cco { color: var(--ink); } .desk.cco.on { border-color: var(--ip); background: #0f2830; } .desks .brk { flex-basis: 100%; height: 0; }\n.desk i.man {")

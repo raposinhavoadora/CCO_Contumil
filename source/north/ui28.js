@@ -256,7 +256,7 @@ $('p-help').innerHTML = `
 <p>De Espinho a Nine, incluindo o ramal de São Bento, <b>cada via tem sinais nos dois sentidos</b>. As setas mostram para que lado está orientado o cantonamento: azul no sentido habitual, <b>laranja em contravia</b>. Os sinais do sentido oposto ficam apagados (cinzentos).</p>
 <p>Para <b>ultrapassar</b>: escolha o sinal de saída e, como destino, a outra via. A orientação só muda com a via toda livre até à estação seguinte. Nas mesas em ARS o sistema usa a via contrária sozinho, quando um comboio mais rápido ganha tempo e ninguém vem em sentido oposto.</p>
 <p class="sec">Contumil – Ermesinde, quatro vias</p>
-<p>O <b>par do Minho</b> fica em cima e o <b>par do Douro</b> em baixo. As quatro vias são banalizadas. As agulhas de Contumil e de Ermesinde permitem passar de um par ao outro.</p>
+<p>O <b>par do Minho</b> fica em cima e o <b>par do Douro</b> em baixo. As quatro vias são banalizadas. As agulhas de Contumil, <b>Rio Tinto</b> e Ermesinde permitem passar de um par ao outro. Contumil é da mesa 1; Rio Tinto e Ermesinde são da mesa 5.</p>
 <p class="sec">Via única</p>
 <p>Nine – Valença, Lousado – Guimarães, Caíde – Barca d’Alva e o Vouga são de via única: os comboios cruzam nas estações. <b>Não encha uma estação de cruzamento</b> de duas linhas com dois comboios no mesmo sentido, porque o terceiro, em sentido contrário, já não passa. Covelinhas, Vargelas e Pocinho só têm um cais: dois comboios de passageiros não cruzam lá. O gráfico mostra os cruzamentos previstos.</p>
 <p class="sec">Inversões de marcha</p>
@@ -355,7 +355,7 @@ function matchRoutes(sx, sy) {
   let m = [];
   const sig = hitSignal(sx, sy); if (sig) m = routes.filter(r => r.exit === sig.id);
   if (!m.length) { const nid = hitExitNode(sx, sy); if (nid !== null) m = routes.filter(r => r.exit < 0 && r.endNode === nid); }
-  if (!m.length) { const ed = hitEdge(sx, sy); if (ed) m = routes.filter(r => r.last.e === ed.id); }
+  if (!m.length) { const ed = hitEdge(sx, sy); if (ed) { m = routes.filter(r => r.last.e === ed.id); if (!m.length && ed.ab) m = routes.filter(r => r.edges.some(x => x.e === ed.id)); } } // the line itself will do when the next signal is far away
   return m.sort((a, b) => (canSet(a) ? 1 : 0) - (canSet(b) ? 1 : 0) || a.div - b.div);
 }
 function onClick(sx, sy) {
@@ -410,7 +410,7 @@ const DESKINFO = {
   2: 'Gaia-Devesas, General Torres, Francelos, Granja e Esmoriz: via banalizada, urbanos de Aveiro, Alfas e mercadorias.',
   3: 'Ovar, Válega, Estarreja, Cacia e Aveiro, com a Plataforma de Cacia e o Ramal do Porto de Aveiro.',
   4: 'São Gemil, São Mamede de Infesta, Leça do Balio e o porto de Leixões. Via única.',
-  5: 'Ermesinde, onde o Minho e o Douro se separam, Leandro, São Romão, Lousado e Famalicão.',
+  5: 'Rio Tinto, a meio das quatro vias, Ermesinde, onde o Minho e o Douro se separam, Leandro, São Romão, Lousado e Famalicão.',
   6: 'Via única de Lousado a Guimarães, com cruzamentos em Santo Tirso, Caniços, Vila das Aves, Lordelo e Vizela.',
   7: 'Nine (inversões para Viana e Vigo), Arentim, o terminal de Tadim e Braga.',
   8: 'Via única de Nine a Valença e Tui: Barcelos, Barroselas, Darque, Viana, Caminha. O troço mais apertado.',

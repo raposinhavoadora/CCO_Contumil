@@ -1,12 +1,12 @@
 # Portugal 2028: what is real and what is assumed
 
-301 stations, 14 junctions and 262 halts. The part north of Aveiro is the same as in the CCO Contumil 2028 page, so corrections apply to both.
+302 stations, 14 junctions and 261 halts. The part north of Aveiro is the same as in the CCO Contumil 2028 page, so corrections apply to both.
 
 ## Taken from the documents
 
 - **Stations, tracks, usable lengths and platform lengths:** IP Diretório da Rede 2028 (Anexo 2.3.3). Every length was compared with the document by a script. The exceptions are listed under "Invented lengths".
 - **Single, double and multiple track, and top speeds:** the maps in Anexos 2.3.1 and 2.3.7. The Évora – Elvas speeds and the Elvas junctions come from section 2.3.7.
-- **Control centres:** the annex that assigns each station to CCO Porto, Lisboa or Setúbal. The split into 29 desks is invented.
+- **Control centres:** the annex that assigns each station to CCO Porto, Lisboa or Setúbal. The split into 32 desks is invented.
 - **Kilometre points:** the line diagrams on Portuguese Wikipedia, checked against CP's running times.
 - **Passenger trains:** CP's timetable valid from 13 December 2026, with real numbers and times. Exceptions: Cascais (8 November 2026), Algarve (19 July 2026), Vouga (December 2025) and Sado (December 2024) are the newest CP publishes.
 
@@ -25,6 +25,17 @@
 
 The times of these trains are invented, fitted around CP's trains.
 
+## Extra trains on the quieter lines
+
+Between 41 and 53 trains per shift are invented to give the quieter lines more to do. They are fitted in last. One that would wait more than 12 minutes at crossings (freight: 25), or fill a station that others need, does not run.
+
+- **InterRegional:** Setúbal – Faro.
+- **Regional:** Funcheira – Faro, Faro – Vila Real de Santo António, Lagos – Tunes, Pinhal Novo – Évora, Casa Branca – Beja, Vendas Novas – Setil, Entroncamento – Elvas, Entroncamento – Castelo Branco, Castelo Branco – Guarda, Guarda – Vilar Formoso, Coimbra-B – Mangualde, Mira Sintra-Meleças – Caldas da Rainha, Caldas da Rainha – Figueira da Foz.
+- **Vouga:** one round trip Sernada – Oliveira de Azeméis, which CP serves by taxi.
+- **Freight:** fuel Sines – Loulé, containers Entroncamento – Badajoz by the Linha do Leste, and more containers, cement and wood.
+
+They are numbered 9200 to 9501, and 54011 to 79008 for freight. The Linha do Norte, Minho, Cintura, Sintra and Cascais lines get no extra passenger trains, because they are full.
+
 ## Assumptions (corrections welcome)
 
 1. **Points.** The document gives track lengths, not where the points are. The tables below show which tracks connect to which line at each end.
@@ -39,16 +50,18 @@ The times of these trains are invented, fitted around CP's trains.
 10. **Sines.** The document has no passenger platforms, so a two-track station is added.
 11. **Praias do Sado-A.** A single-platform track where the Sado trains turn, beside the freight line.
 12. **Junction capacity.** Three connections are drawn as their own single track for part of the way, although in reality they share a track with the main line: Xabregas – Santa Apolónia, the Beiras curve – Cerdeira, and Torre Vã – Ourique.
-13. **Overtaking.** Outside Espinho – Nine there is no two-way running. Slow trains wait in a loop while a faster one passes.
-14. **Night train length.** 180 m for Valença – Vila Real de Santo António, because Olhão and Tavira have short tracks.
-15. **Freight.** The flows are real ones (Sines, Leixões, Vilar Formoso, Neves Corvo, cement, steel, paper, cars), but numbers, times and lengths are invented. Longest train: 600 m.
-16. **Rescue units.** 17 invented bases.
-17. **Extra trains that did not fit.** The added services in the table above always run, as do the InterRegionais and Braga – Viana trains. A few extra urban, cruise and freight trains with no reasonable path do not run in some shifts.
+13. **Rio Tinto.** The document lists it as a halt with two tracks. With four tracks it is an invented station, with 500 m tracks and crossovers at both ends, so that trains can change track between Contumil and Ermesinde.
+14. **Overtaking.** Outside Espinho – Nine there is no two-way running. Slow trains wait in a loop while a faster one passes.
+15. **Night train length.** 180 m for Valença – Vila Real de Santo António, because Olhão and Tavira have short tracks.
+16. **Freight.** The flows are real ones (Sines, Leixões, Vilar Formoso, Neves Corvo, cement, steel, paper, cars), but numbers, times and lengths are invented. Longest train: 600 m.
+17. **Rescue units.** 17 invented bases.
+18. **Extra trains that did not fit.** The added services in the table above always run, as do the InterRegionais and Braga – Viana trains. A few extra urban, cruise and freight trains with no reasonable path do not run in some shifts.
 
 The assumptions for the north (Minho, Douro, Vouga, Leixões) are in [the list for the northern version](../2028/ASSUMPTIONS.md).
 
 ## Invented lengths
 
+- Rio Tinto (500 m).
 - Campolide-A (300 m), Taveiro (300 m), Pedra Furada and Jerumelo (250 m): the document gives platforms but no usable track length.
 - Cascais tracks L3 to L5: the document gives a length only for one track.
 - Sines, Praias do Sado-A, Chelas terminal (lengths taken from Roma-Areeiro's service tracks), Torre Vã and the 14 junctions.
@@ -109,10 +122,11 @@ Left is south and right is north, as drawn on the panel. "Upper" and "lower" are
 | Leça do Balio | 13.1 | I 357 (124) · II 351 (124) · III 151 | I, II, III | I, II, III |
 | Leixões | 21.0 | R4 263 · R3 317 · R2 321 · R1 321 · I 466 · G1 568 | end of line | I, R1, R2, R3, R4, G1 |
 
-#### Desk 5: Ermesinde · São Romão · Lousado · Famalicão
+#### Desk 5: Rio Tinto · Ermesinde · São Romão · Lousado · Famalicão
 
 | Station | km | Tracks: usable length (platform) in m | Points assumed, left end | Points assumed, right end |
 |---|---|---|---|---|
+| Rio Tinto | 4.8 | I 500 (150) · II 500 (161) · III 500 (161) · IV 500 (161) | upper track: I; lower track: II, III / upper track: III, II; lower track: IV | upper track: I; lower track: II, III / upper track: III, II; lower track: IV |
 | Ermesinde | 8.4 | XI 570 · X 579 · IX 603 · VIII 541 · VII 561 · VI 210 · I 311 (301) · II 283 (301) · III 302 (301) · IV 343 (301) · V 212 (301) | VII, VIII, IX, X, XI, VI, I / upper track: I, VI, VII, VIII; lower track: II, III / upper track: III, II; lower track: IV, V | upper track: I, VI, VIII, IX, X, XI; lower track: II, III / upper track: III, II, I, VII; lower track: IV, V |
 | Leandro | 11.5 | Cimpor 400 · SN 400 · I 235 (235) · II 234 (225) | upper track: I, SN, Cimpor; lower track: II | upper track: I; lower track: II |
 | São Frutuoso | 13.1 | I 271 (223) · II 316 (227) | upper track: I; lower track: II | upper track: I; lower track: II |
@@ -387,7 +401,7 @@ Left is south and right is north, as drawn on the panel. "Upper" and "lower" are
 | Noémi | 232.7 | I 765 · II 765 | I, II | I, II |
 | Vilar Formoso | 251.9 | I 535 (200) · II 465 (200) · III 310 (200) · IV 268 | I, II, III, IV | I, II, III, IV |
 
-#### Desk 23: Linha da Beira Baixa · Abrantes · Castelo Branco · Covilhã
+#### Desk 23: Linha da Beira Baixa · Abrantes · Ródão · Castelo Branco
 
 | Station | km | Tracks: usable length (platform) in m | Points assumed, left end | Points assumed, right end |
 |---|---|---|---|---|
@@ -405,28 +419,14 @@ Left is south and right is north, as drawn on the panel. "Upper" and "lower" are
 | Ródão | 63.5 | I 607 (210) · II 576 (210) · III 302 · IV 302 | I, II, III, IV | I, II, III, IV |
 | Sarnadas | 79.7 | I 525 (150) · II 536 (160) · III 232 | I, II, III | I, II, III |
 | Castelo Branco | 93.8 | I 627 (220) · II 556 (220) · III 306 (220) · IV 346 · VI 197 | I, II, III, IV, VI | I, II, III, IV, VI |
-| Alcains | 106.9 | I 655 (150) · II 590 (150) · III 365 | I, II, III | I, II, III |
-| Lardosa | 114.6 | I 527 (150) · II 446 (150) | I, II | I, II |
-| Castelo Novo | 124.3 | I 605 (150) · II 189 (150) | I, II | I, II |
-| Vale de Prazeres | 132.6 | I 632 (150) · II 632 (150) | I, II | I, II |
-| Fundão | 147.3 | I 597 (210) · II 597 (210) | I, II | I, II |
-| Tortosendo | 160.3 | I 470 (160) · II 468 (160) | I, II | I, II |
-| Covilhã | 165.2 | I 488 (220) · II 288 (220) · III 322 (220) | I, II, III | I, II, III |
-| Belmonte-Manteigas | 183.2 | I 615 (100) · II 650 (100) | I, II | I, II |
-| Bifurcação das Beiras | 209.7 | I 100 | I | I / I |
 
-#### Desk 24: Linha do Leste · Ponte de Sor · Portalegre · Elvas · Ajuda
+#### Desk 24: Linha do Leste · Ponte de Sor · Torre das Vargens · Portalegre
 
 | Station | km | Tracks: usable length (platform) in m | Points assumed, left end | Points assumed, right end |
 |---|---|---|---|---|
-| Ajuda | 189.8 | I 976 · II 758 | I, II | I, II |
-| Bifurcação de Elvas (linha nova) | 202.5 | I 100 | I | I / I |
-| Bifurcação Évora-Leste | 268.3 | I 100 | I / I | I |
-| Elvas | 264.9 | II 750 · I 750 (220) · III 450 (200) · V 244 (200) · VII 190 | I, II, III, V, VII | I, II, III, V, VII |
 | Portalegre | 216.6 | I 585 (112) · II 585 (112) · III 398 (112) | I, II, III | I, II, III |
 | Torre das Vargens | 174.2 | I 355 (128) · II 750 (153) · III 750 (153) | I, II, III | I, II, III |
 | Ponte de Sor | 163.2 | I 460 (159) · II 460 (120) · IV 252 | I, II, IV | I, II, IV |
-| Bifurcação Leste-Fronteira | 269.4 | I 100 | I / I | I |
 
 #### Desk 25: Margem Sul · Pragal · Coina · Pinhal Novo · Barreiro · Setúbal
 
@@ -444,6 +444,32 @@ Left is south and right is north, as drawn on the panel. "Upper" and "lower" are
 | Lavradio | 2.4 | I 312 (115) · II 302 (115) · III 312 (114) | upper track: I; lower track: II, III | upper track: I; lower track: II, III |
 | Barreiro | 0.0 | I 213 (126) · II 173 (123) · III 149 (126) | upper track: I; lower track: II, III | end of line |
 | Siderurgia Nacional (Seixal) | 24.9 | L1 635 · L2 590 · L3 590 | L1, L2, L3 | end of line |
+
+#### Desk 31: Linha da Beira Baixa · Alcains · Fundão · Covilhã · Belmonte · até à Guarda
+
+| Station | km | Tracks: usable length (platform) in m | Points assumed, left end | Points assumed, right end |
+|---|---|---|---|---|
+| Alcains | 106.9 | I 655 (150) · II 590 (150) · III 365 | I, II, III | I, II, III |
+| Lardosa | 114.6 | I 527 (150) · II 446 (150) | I, II | I, II |
+| Castelo Novo | 124.3 | I 605 (150) · II 189 (150) | I, II | I, II |
+| Vale de Prazeres | 132.6 | I 632 (150) · II 632 (150) | I, II | I, II |
+| Fundão | 147.3 | I 597 (210) · II 597 (210) | I, II | I, II |
+| Tortosendo | 160.3 | I 470 (160) · II 468 (160) | I, II | I, II |
+| Covilhã | 165.2 | I 488 (220) · II 288 (220) · III 322 (220) | I, II, III | I, II, III |
+| Belmonte-Manteigas | 183.2 | I 615 (100) · II 650 (100) | I, II | I, II |
+| Bifurcação das Beiras | 209.7 | I 100 | I | I / I |
+
+#### Desk 32: Elvas · Ajuda · linha nova de Évora · São Miguel de Machede · Bencatel
+
+| Station | km | Tracks: usable length (platform) in m | Points assumed, left end | Points assumed, right end |
+|---|---|---|---|---|
+| São Miguel de Machede | 132.9 | I 679 · II 761 | I, II | I, II |
+| Bencatel | 161.7 | I 885 · II 757 · III 751 | I, II, III | I, II, III |
+| Ajuda | 189.8 | I 976 · II 758 | I, II | I, II |
+| Bifurcação de Elvas (linha nova) | 202.5 | I 100 | I | I / I |
+| Bifurcação Évora-Leste | 268.3 | I 100 | I / I | I |
+| Elvas | 264.9 | II 750 · I 750 (220) · III 450 (200) · V 244 (200) · VII 190 | I, II, III, V, VII | I, II, III, V, VII |
+| Bifurcação Leste-Fronteira | 269.4 | I 100 | I / I | I |
 
 ### CCO Setúbal
 
@@ -477,19 +503,11 @@ Left is south and right is north, as drawn on the panel. "Upper" and "lower" are
 | Torre da Gadanha | 75.2 | I 751 (136) · II 689 · III 466 | I, II, III | I, II, III |
 | Monte das Flores | 111.1 | I 733 (35) · II 733 | I, II | I, II |
 | Évora | 116.6 | I 867 (220) · II 752 (220) · III 354 (220) · V 370 | I, II, III, V | I, II, III, V |
-| São Miguel de Machede | 132.9 | I 679 · II 761 | I, II | I, II |
-| Bencatel | 161.7 | I 885 · II 757 · III 751 | I, II, III | I, II, III |
 
-#### Desk 28: Linha do Sul · Grândola · Ermidas-Sado · Sines · Funcheira
+#### Desk 28: Linha do Sul · Pinheiro · Grândola · Ermidas-Sado · Sines
 
 | Station | km | Tracks: usable length (platform) in m | Points assumed, left end | Points assumed, right end |
 |---|---|---|---|---|
-| Messines-Alte | 289.8 | I 552 (130) · II 552 (210) | I, II | I, II |
-| São Marcos | 275.9 | I 447 (80) · II 410 (80) | I, II | I, II |
-| Santa Clara-Sabóia | 257.8 | I 491 (93) · II 472 (80) | I, II | I, II |
-| Luzianes | 242.6 | I 288 (64) · II 288 (80) | I, II | I, II |
-| Amoreiras-Odemira | 226.5 | I 609 (80) · II 609 (80) · III 237 | I, II, III | I, II, III |
-| Funcheira | 217.6 | I 551 (196) · II 392 (212) · III 308 (212) · IV 407 | I, II, III, IV | I, II, III / III, II, I, IV |
 | Torre Vã | 149.8 | I 700 · II 700 | I, II / II, I | upper track: I; lower track: II |
 | Ermidas-Sado | 129.6 | I 668 (140) · II 750 · III 750 · IV 605 (210) · V 295 | I, II, III, IV / upper track: I, IV; lower track: II, III, V | I, II, III, IV, V |
 | Lousal | 125.0 | I 405 · II 405 (70) | I, II | I, II |
@@ -529,3 +547,14 @@ Left is south and right is north, as drawn on the panel. "Upper" and "lower" are
 | Estômbar-Lagoa | 325.2 | I 140 (80) · II 140 (80) | I, II | I, II |
 | Silves | 319.2 | I 203 (110) · II 203 (110) | I, II | I, II |
 | Alcantarilha | 310.4 | I 240 (80) · II 240 (80) | I, II | I, II |
+
+#### Desk 30: Linha do Sul · Funcheira · Amoreiras-Odemira · Santa Clara-Sabóia · São Marcos · Messines-Alte · até Tunes
+
+| Station | km | Tracks: usable length (platform) in m | Points assumed, left end | Points assumed, right end |
+|---|---|---|---|---|
+| Messines-Alte | 289.8 | I 552 (130) · II 552 (210) | I, II | I, II |
+| São Marcos | 275.9 | I 447 (80) · II 410 (80) | I, II | I, II |
+| Santa Clara-Sabóia | 257.8 | I 491 (93) · II 472 (80) | I, II | I, II |
+| Luzianes | 242.6 | I 288 (64) · II 288 (80) | I, II | I, II |
+| Amoreiras-Odemira | 226.5 | I 609 (80) · II 609 (80) · III 237 | I, II, III | I, II, III |
+| Funcheira | 217.6 | I 551 (196) · II 392 (212) · III 308 (212) · IV 407 | I, II, III, IV | I, II, III / III, II, I, IV |

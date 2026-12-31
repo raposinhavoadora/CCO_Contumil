@@ -28,6 +28,8 @@ r("  // Gaia ⇄ Barcelos, urbano, all stops, every hour",open('south_tt.js').re
 # freight
 i=s.index("  const goods = {"); j=s.index("  }[k];",i)+len("  }[k];")
 s=s[:i]+open('goods.js').read()+s[j:]
+# trains added where there is room, after everything else has its path
+r("\n  // trains that left before the shift are already on their way",open('more_tt.js').read()+"\n  // trains that left before the shift are already on their way")
 s=s.replace("one('Mercadorias', n, 'MERC', ways, [t], none, { len, op, title: `${op}: ${load}` }, -40, 60, 80);","one('Mercadorias', n, 'MERC', ways, [t], none, { len, op, title: `${op}: ${load}` }, -45, 75, 90);")
 
 r("if (!touches(s) || !pathIn(s, lo, hi, { max })) { drop(s); return false; }","if (!touches(s) || !pathIn(s, lo, hi, { max })) { if (touches(s)) (SIM.dropped = SIM.dropped || []).push(`${s.num} ${s.plan[0].loc}>${s.plan[s.plan.length - 1].loc} wait ${Math.round((s.pathWait || 0) / 60)} crowd ${Math.round(crowd(s.plan))}`); drop(s); return false; }") # DROPPED

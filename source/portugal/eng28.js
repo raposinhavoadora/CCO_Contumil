@@ -16,7 +16,7 @@ const SIM = {
     2: { name: 'Gaia-Devesas · General Torres · Francelos · Granja · Esmoriz', short: 'Gaia · Espinho', reg: 'Porto', auto: true },
     3: { name: 'Ovar · Válega · Estarreja · Cacia · Aveiro', short: 'Ovar · Aveiro', reg: 'Norte', auto: true },
     4: { name: 'Linha de Leixões · São Gemil · Leça do Balio · Leixões', short: 'Leixões', reg: 'Porto', auto: true },
-    5: { name: 'Ermesinde · São Romão · Lousado · Famalicão', short: 'Ermesinde · Lousado', reg: 'Minho', auto: true },
+    5: { name: 'Rio Tinto · Ermesinde · São Romão · Lousado · Famalicão', short: 'Rio Tinto · Ermesinde', reg: 'Minho', auto: true },
     6: { name: 'Linha de Guimarães', short: 'Guimarães', reg: 'Minho', auto: true },
     7: { name: 'Nine · Ramal de Braga · Tadim', short: 'Nine · Braga', reg: 'Minho', auto: true },
     8: { name: 'Minho Norte · Barcelos · Viana do Castelo · Valença', short: 'Minho Norte', reg: 'Minho', auto: true },
@@ -145,7 +145,7 @@ function headsFor(r, loc) {
 // the plan index a route from signal sig serves: halts the train passes before reaching sig are behind it
 function planIdxAt(t, sig) {
   let i = t.state === 'dwell' ? t.pi + 1 : t.pi;
-  if (t.state !== 'run' || sig < 0) return i;
+  if ((t.state !== 'run' && t.state !== 'dwell') || sig < 0) return i; // also from a halt: other halts may lie before the signal
   if (!t._ph || t._ph.t !== SIM.t || t._ph.sig !== sig) {
     const set = new Set(); let cur = t.path[t.path.length - 1];
     for (let k = 0; k < 80; k++) { set.add(cur.e); if (sigAtEnd(E(cur.e), cur.d) === sig) break; const nx = nextState(cur.e, cur.d); if (!nx) break; cur = nx; }
@@ -646,7 +646,8 @@ function trySpawn(svc) {
   if (svc.cat === 'MERC') cands.sort((a, b) => b.e.term - a.e.term);
   // only roads that lead the short way to the next place and the one after it (not round a loop of lines)
   const farLoc = aimOf(svc.plan);
-  if (innerSt(st.id) && SIM.t < svc.plan[0].dep + 900 && !safeState(svc, st.id, svc.plan.map(p => p.loc))) return false;
+  // on single track no train is formed on a road that the others need to get past each other, however late it is
+  if (innerSt(st.id) && !safeState(svc, st.id, svc.plan.map(p => p.loc)) && (SIM.t < svc.plan[0].dep + 900 || safeState(null, null))) return false;
   const dd = tr => Math.min(...[1, -1].map(d => reach(tr.e.id, d, nextLoc) ? distTo(tr.e.id, d, farLoc) : Infinity));
   const best = Math.min(...st.tracks.filter(tr => !tr.e.depot).map(dd));
   for (const tr of cands) {
@@ -782,7 +783,7 @@ function arsServe(t, s, ahead) {
       if (sect.some(id => E(id).fail) && !sect.some(id => E(id).occ.size)) { t.authSig = s.id; log('info', `Mesa ${s.desk} (ARS): ${t.num} autorizado a ultrapassar ${s.name} em marcha à vista`, t); continue; }
     }
     if (s.kind !== 'main' || s.route || !SIM.desks[s.desk] || !SIM.desks[s.desk].auto) continue;
-    const ready = ahead > 0 || (t.state === 'dwell' ? SIM.t >= t.dwellUntil - 45 : t.state === 'run' && t.nextSigDist < 3500);
+    const ready = ahead > 0 || (t.state === 'dwell' ? SIM.t >= t.dwellUntil - 45 && (t.nextSigDist < 3500 || !!E(t.path[t.path.length - 1].e).stTrack) : t.state === 'run' && t.nextSigDist < 3500);
     if (!ready) continue;
     const tgt = t.plan[planIdxAt(t, s.id)]; if (!tgt) continue;
     if (t.svc.attach && t.state === 'run' && s.homeOf === t.plan[t.plan.length - 1].loc && tgt === t.plan[t.plan.length - 1]) {
@@ -1071,6 +1072,9 @@ function heldForRescue(t, r) {
     if (!ft.severe || !ft.secB || !ft.secA) continue;
     const rest = t.plan.slice(t.state === 'dwell' ? t.pi + 1 : t.pi).map(p => p.loc);
     const iB = rest.indexOf(ft.secB), iA = rest.indexOf(ft.secA);
+    // single track: the Socorro must find a free road at every station on its way, so a train that could go no further is not let into the last one
+    const Z = r.exit >= 0 && !E(r.last.e).oneway ? S(r.exit).homeOf : null;
+    if (Z && t.cat !== 'SOC' && iA >= 0 && iB >= 0 && SIM.trains.some(s => s.cat === 'SOC' && s.state === 'run' && s.plan.length > 1 && s.plan[s.plan.length - 1].loc !== Z && [ft.secA, ft.secB].includes(s.plan[s.plan.length - 1].loc) && s.plan.slice(s.pi).some(p => p.loc === Z)) && freeTracksAt(Z, 0) - inboundTo(Z) <= 1) return true;
     let Y = null;
     if (iB >= 0 && iA > iB) Y = ft.secB; else if (ft.secSingle && iA >= 0 && iB > iA) Y = ft.secA;
     if (!Y || rest[0] !== Y) continue;
@@ -1389,8 +1393,11 @@ const innerSt = id => { // stations all of whose lines are single track; the oth
 const capOf = id => NET.st[id].tracks.filter(tr => !tr.e.term && !tr.e.depot && !tr.e.fail).length;
 // the single-track stations a train still has to go through (its next service included, if it turns round there)
 function wayOut(x) {
-  const here = E(x.path[x.path.length - 1].e).st, out = [];
+  // a train that already holds a route out of its station counts as being at the next one, whose road it is about to take
+  const at = E(x.path[x.path.length - 1].e).st, a = at && x.nextSig >= 0 && x.state !== 'term' && S(x.nextSig).route, gone = !!a && a.state === 'set' && a.r.exit >= 0 && !!S(a.r.exit).homeOf && S(a.r.exit).homeOf !== at;
+  const here = gone ? null : at, out = [];
   let plan = x.plan, i = x.state === 'dwell' ? x.pi + 1 : x.state === 'term' ? plan.length : x.pi, pos = here || null, svc = x.svc;
+  while (gone && plan[i] && plan[i].loc === at) i++;
   for (let g = 0; g < 4; g++) {
     for (; i < plan.length; i++) { const l = plan[i].loc; if (NET.loc[l].type === 'halt') continue; if (NET.loc[l].type === 'bound' || !innerSt(l)) return { pos, out }; if (l === here && !out.length && pos === here) continue; if (!pos) { pos = l; continue; } out.push(l); }
     const nx = svc && svc.next && SIM.svcById[svc.next]; if (!nx) break; svc = nx; plan = nx.plan; i = 1;
@@ -1412,7 +1419,7 @@ function safeState(t, Y, born) {
   const free = {}; const fr = l => free[l] === undefined ? free[l] = capOf(l) - (use[l] || 0) : free[l];
   for (let again = true; again && list.length;) {
     again = false;
-    for (let i = list.length - 1; i >= 0; i--) if (list[i].out.every(l => l === list[i].pos || fr(l) >= 1)) { free[list[i].pos] = fr(list[i].pos) + 1; list.splice(i, 1); again = true; }
+    for (let i = list.length - 1; i >= 0; i--) if (list[i].out.every(l => fr(l) >= (l === list[i].pos ? 0 : 1))) { free[list[i].pos] = fr(list[i].pos) + 1; list.splice(i, 1); again = true; }
   }
   return !list.length;
 }
@@ -1463,6 +1470,14 @@ function stationAfter(x, W) {
   for (let k = i + 1; k < x.plan.length; k++) { const l = x.plan[k].loc; if (NET.loc[l].type === 'st' && !NET.st[l].oneRoad) return l; }
   return null;
 }
+// the next two crossing stations a train goes to, those of its next service included if it turns round where it ends
+function onward(x) {
+  if (!x.plan) return [];
+  const here = E(x.path[x.path.length - 1].e).st, i = x.state === 'dwell' ? x.pi + 1 : x.state === 'term' ? x.plan.length : x.pi, nx = x.svc && x.svc.next && SIM.svcById[x.svc.next];
+  const L = [...x.plan.slice(i), ...(nx ? nx.plan : [])].map(p => p.loc).filter(l => NET.loc[l].type === 'st' && !NET.st[l].oneRoad), out = [];
+  for (const l of L) if ((out.length || l !== here) && l !== out[out.length - 1]) out.push(l);
+  return out.slice(0, 2);
+}
 // taking the last road at crossing station Y locks the line if every road at the station after Y
 // is held by trains waiting to come to Y
 function wouldLock(t, Y) {
@@ -1476,7 +1491,7 @@ function wouldLock(t, Y) {
     // a road reserved but not yet reached counts for the train the route was set for
     if (!xs.length && e.lock && e.lock.r && e.lock.r.entry >= 0) xs = SIM.trains.filter(y => y.nextSig === e.lock.r.entry || y.path.some(p => e.lock.r.edges.some(q => q.e === p.e)));
     // a train still running in to W counts if its next crossing after W is Y
-    return xs.length > 0 && xs.every(x => x && x !== t && (nextStation(x) === Y || (nextStation(x) === W && stationAfter(x, W) === Y)));
+    return xs.length > 0 && xs.every(x => { if (!x || x === t) return false; const q = onward(x); return q[0] === Y || (q[0] === W && q[1] === Y); });
   });
 }
 // trains already signalled toward Y over a single line were promised a road there: don't take it from them

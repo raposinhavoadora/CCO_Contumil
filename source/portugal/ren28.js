@@ -107,9 +107,12 @@ function fitView(x0, y0, x1, y1) {
   while (z > 0.05 && (y1 - y0) * stretchFor(z) * z > VIEW.H - top) z *= 0.96;
   VIEW.z = z; stretch(stretchFor(z)); VIEW.x = (x0 + x1) / 2; VIEW.y = (y0 + y1) / 2 * VIEW.k - top / 2 / z;
 }
+// what a desk shows: its stations, every signal it works and the signal each of its routes leads to, so that both ends of a route can be clicked
 function deskBox(d) {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const id in NET.st) { const st = NET.st[id]; if (st.desk !== d) continue; x0 = Math.min(x0, st.x1 - 70); x1 = Math.max(x1, st.x2 + 70); y0 = Math.min(y0, st.y1 / VIEW.k - 50); y1 = Math.max(y1, st.y2 / VIEW.k + 40); }
+  const sg = new Set(); for (const s of NET.signals) if (s.desk === d) { sg.add(s); for (const id of s.routes || []) if (ROUTES[id].exit >= 0) { const q = S(ROUTES[id].exit); if (Math.abs(N(q.n).x - N(s.n).x) < 900) sg.add(q); } }
+  for (const s of sg) { const n = N(s.n); x0 = Math.min(x0, n.x - 60); x1 = Math.max(x1, n.x + 60); y0 = Math.min(y0, n.y / VIEW.k - 30); y1 = Math.max(y1, n.y / VIEW.k + 30); }
   return [x0, y0, x1, y1];
 }
 
@@ -226,7 +229,7 @@ function draw() {
   }
   // points
   for (const n of NET.points) {
-    if (!vis(n.x, n.y) || (z < 0.14 && !n.fail)) continue;
+    if (!vis(n.x, n.y) || (z < 0.11 && !n.fail)) continue;
     if (n.fail > 0) { cx.strokeStyle = COL.fail; cx.lineWidth = 1.6 * px; cx.beginPath(); cx.arc(n.x, n.y, 6 * px, 0, 7); cx.stroke(); }
     else if (n.moving > 0 && UI.blink) { cx.fillStyle = '#ffffff'; cx.beginPath(); cx.arc(n.x, n.y, 3 * px, 0, 7); cx.fill(); }
     if (z > 2.4) { cx.font = `500 ${8 * px}px 'IBM Plex Mono', monospace`; cx.fillStyle = COL.faint; cx.textAlign = 'center'; cx.fillText(n.pname.split(' ')[1] || '', n.x, n.y - 7 * px); }
@@ -236,7 +239,7 @@ function draw() {
   if (UI.entry !== null) for (const id of S(UI.entry).routes) { const r = ROUTES[id]; if (r.exit >= 0) exitSet.add(r.exit); else exitNodes.add(r.endNode); }
   for (const s of NET.signals) {
     const p = sigPos(s); if (!vis(p.x, p.y)) continue;
-    if ((s.kind === 'auto' && z < 0.3) || (z < 0.14 && UI.entry !== s.id)) { s._h = null; continue; }
+    if ((s.kind === 'auto' && z < 0.3) || (z < 0.11 && UI.entry !== s.id)) { s._h = null; continue; }
     const off = s.kind === 'main' ? 9 : 7, r = (s.kind === 'main' ? 3.8 : 2.8) * px;
     const hx = p.x + p.lx * off * px, hy = p.y + p.ly * off * px;
     cx.strokeStyle = COL.dim; cx.lineWidth = 1 * px;

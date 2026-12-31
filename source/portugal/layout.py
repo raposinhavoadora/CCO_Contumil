@@ -280,7 +280,7 @@ raw('ELV','Elvas',264.896,24,Y,60,[['II',750,0],['I',750,220],['III',450,200],['
 raw('PTG','Portalegre',216.559,24,Y,'168 + gE',[['I',585,112],['II',585,112],['III',398,112]],"l: 'I', w: 110, vt: 90, W: ['I II III'], E: ['I II III']")
 raw('TVG','Torre das Vargens',174.211,24,Y,'168 + gE',[['I',355,128],['II',750,153],['III',750,153]],"l: 'I', w: 110, vt: 90, W: ['I II III'], E: ['I II III']")
 raw('PSR','Ponte de Sor',163.242,24,Y,'56 + gE',[['I',460,159],['II',460,120],['IV',252,0]],"l: 'I', w: 110, vt: 90, W: ['I II IV'], E: ['I II IV']")
-emit("  S.JFR = ST('JFR', 'Bifurcação Leste-Fronteira', 269.419, 24, S.JEL.x - 10, YN + 1100, [['I', 100, 0, M]], { l: 'I', w: 40, vt: 100, W: ['I', P('I', 36)], E: ['I'] });"); ST.append('JFR')
+emit("  S.JFR = ST('JFR', 'Bifurcação Leste-Fronteira', 269.419, 32, S.JEL.x - 10, YN + 1100, [['I', 100, 0, M]], { l: 'I', w: 40, vt: 100, W: ['I', P('I', 36)], E: ['I'] });"); ST.append('JFR')
 
 # ═══ LINES ═══
 E=lambda i:'E[%d]'%i; W=lambda i:'W[%d]'%i

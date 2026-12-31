@@ -68,8 +68,11 @@ function buildNetwork() {
   put(210, YN, 'CTM', 'Contumil', 2.4, 1, [['II-L', 635, 0], ['I-L', 635, 0], ['IX', 206, 148], ['VIII', 173, 135], ['VII', 188, 0], ['I', 331, 256, M], ['II', 331, 256, M], ['III', 350, 256, M], ['IV', 330, 256, M], ['X', 235, 0], ['V', 198, 0, { depot: 1 }]],
     { c: 'III', bi: true, flatX: true, w: 150, vt: 90, dirRoads: { E: ['I', 'III', 'I-L', 'II-L', 'VIII', 'IX', 'VII'], W: ['II', 'IV', 'I-L', 'II-L', 'VIII', 'IX', 'VII', 'X'] },
       W: ['I-L II-L IX VIII', ['II I VII VIII IX', 'III IV X V']], E: ['I-L II-L IX VIII', ['I VII', 'II III'], ['III II', 'IV X V']] });
+  // Rio Tinto: a controlled station half way along the quadruple track, with crossovers between the two tracks of each pair and between the pairs
+  put(170, YN - 12, 'RTT', 'Rio Tinto', 4.75, 5, [['I', 500, 150, M], ['II', 500, 161, M], ['III', 500, 161, M], ['IV', 500, 161, M]],
+    { c: 'III', bi: true, flatX: true, w: 130, vt: 120, dirRoads: { E: ['I', 'III'], W: ['II', 'IV'] }, W: [['I', 'II III'], ['III II', 'IV']], E: [['I', 'II III'], ['III II', 'IV']] });
   // Ermesinde: goods roads VI–XI on the coast side, towards São Gemil; I–V with platforms. VII and I–III reach both the Minho and the Douro
-  put(330, YN - 24, 'ERM', 'Ermesinde', 8.4, 5, [['XI', 570, 0], ['X', 579, 0], ['IX', 603, 0], ['VIII', 541, 0], ['VII', 561, 0], ['VI', 210, 0], ['I', 311, 301], ['II', 283, 301], ['III', 302, 301], ['IV', 343, 301], ['V', 212, 301]],
+  put(200, YN - 24, 'ERM', 'Ermesinde', 8.4, 5, [['XI', 570, 0], ['X', 579, 0], ['IX', 603, 0], ['VIII', 541, 0], ['VII', 561, 0], ['VI', 210, 0], ['I', 311, 301], ['II', 283, 301], ['III', 302, 301], ['IV', 343, 301], ['V', 212, 301]],
     { c: 'III', bi: true, flatX: true, w: 180, vt: 90, dirRoads: { E: ['I', 'III', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'], W: ['II', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'] },
       W: ['VII VIII IX X XI VI I', ['I VI VII VIII', 'II III'], ['III II', 'IV V']], E: [['I VI VIII IX X XI', 'II III'], ['III II I VII', 'IV V']] });
   const xErm = cx;
@@ -204,9 +207,11 @@ function buildNetwork() {
   // the underpass (passagem inferior) to the Leixões side of Contumil: single track
   sline(s.CMP, s.CMP.ports.E[1], s.CTM, s.CTM.ports.W[0], { v: 60, len: 2000, kmA: 0, kmB: 2.4, ha: 3, hb: 3, tunnel: true, via: [[portX(s.CMP.ports.E[0]) + 25, s.CMP.tracks[15].y], [portX(s.CTM.ports.W[1]) - 5, s.CTM.tracks[1].y]] });
   // quadruple track: the Minho pair on the coast side, the Douro pair inland
-  const RT = [['Rio Tinto', 4.75], ['Águas Santas - Palmilheira', 6.5]];
-  D(s.CTM, 1, s.ERM, 1, 120, RT, { ban: true, kind: 'M' });
-  D(s.CTM, 2, s.ERM, 2, 120, RT, { ban: true, kind: 'D', sn: 'd' });
+  const AS = [['Águas Santas - Palmilheira', 6.5]];
+  D(s.CTM, 1, s.RTT, 0, 120, [], { ban: true, kind: 'M' });
+  D(s.CTM, 2, s.RTT, 1, 120, [], { ban: true, kind: 'D', sn: 'd' });
+  D(s.RTT, 0, s.ERM, 1, 120, AS, { ban: true, kind: 'M' });
+  D(s.RTT, 1, s.ERM, 2, 120, AS, { ban: true, kind: 'D', sn: 'd' });
   D(s.ERM, 0, s.LEA, 0, 140, [['Travagem', 9.7]], { ban: true, via: [[xErm + 40, s.ERM.tracks[6].y + 8], [xErm + 160, YM]] });
   D(s.LEA, 0, s.SFR, 0, 140, [], ban);
   D(s.SFR, 0, s.SRM, 0, 140, [], ban);

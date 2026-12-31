@@ -5,14 +5,16 @@ def r(a,b,n=1):
     assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
 i=s.index("    1: { name: 'Porto"); j=s.index("auto: true } },\n",i)+len("auto: true } },\n")
 D=[(1,'Porto · São Bento · Campanhã · Contumil','Porto','P'),(2,'Gaia-Devesas · General Torres · Francelos · Granja · Esmoriz','Gaia · Espinho','P'),(3,'Ovar · Estarreja · Aveiro · Oliveira do Bairro · Mogofores','Ovar · Aveiro','P'),
-(4,'Linha de Leixões · São Gemil · Leça do Balio · Leixões','Leixões','P'),(5,'Ermesinde · São Romão · Lousado · Famalicão','Ermesinde · Lousado','P'),(6,'Linha de Guimarães','Guimarães','P'),(7,'Nine · Ramal de Braga · Tadim','Nine · Braga','P'),
+(4,'Linha de Leixões · São Gemil · Leça do Balio · Leixões','Leixões','P'),(5,'Rio Tinto · Ermesinde · São Romão · Lousado · Famalicão','Rio Tinto · Ermesinde','P'),(6,'Linha de Guimarães','Guimarães','P'),(7,'Nine · Ramal de Braga · Tadim','Nine · Braga','P'),
 (8,'Minho Norte · Barcelos · Viana do Castelo · Valença','Minho Norte','P'),(9,'Douro · Valongo · Penafiel · Caíde · Marco','Douro urbano','P'),(10,'Douro · Régua · Pinhão · Tua · Pocinho · Barca d’Alva','Alto Douro','P'),(11,'Linha do Vouga (via métrica)','Vouga','P'),
 (12,'Lisboa Santa Apolónia · Braço de Prata · Oriente · Bobadela','Santa Apolónia · Oriente','L'),(13,'Linha de Cintura · Sete Rios · Entrecampos · Roma-Areeiro · Campolide-A · Alcântara-Terra','Cintura','L'),(14,'Linha de Sintra · Rossio · Benfica · Amadora · Cacém · Sintra','Sintra','L'),
 (15,'Linha de Cascais · Cais do Sodré · Algés · Oeiras · Cascais','Cascais','L'),(16,'Alverca · Castanheira · Azambuja · Setil · Linha de Vendas Novas','Azambuja · Setil','L'),(17,'Santarém · Entroncamento · Lamarosa · Tomar','Entroncamento','L'),(18,'Fátima · Pombal · Soure · Alfarelos · Verride','Pombal · Alfarelos','L'),
 (19,'Coimbra-B · Taveiro · Souselas · Pampilhosa','Coimbra','L'),(20,'Oeste Sul · Meleças · Malveira · Torres Vedras · Caldas da Rainha','Oeste Sul','L'),(21,'Oeste Norte · Marinha Grande · Leiria · Louriçal · Figueira da Foz','Oeste Norte','L'),
-(22,'Linha da Beira Alta · Mortágua · Mangualde · Guarda · Vilar Formoso','Beira Alta','L'),(23,'Linha da Beira Baixa · Abrantes · Castelo Branco · Covilhã','Beira Baixa','L'),(24,'Linha do Leste · Ponte de Sor · Portalegre · Elvas · Ajuda','Leste · Elvas','L'),
+(22,'Linha da Beira Alta · Mortágua · Mangualde · Guarda · Vilar Formoso','Beira Alta','L'),(23,'Linha da Beira Baixa · Abrantes · Ródão · Castelo Branco','Abrantes · C. Branco','L'),(24,'Linha do Leste · Ponte de Sor · Torre das Vargens · Portalegre','Leste','L'),
 (25,'Margem Sul · Pragal · Coina · Pinhal Novo · Barreiro · Setúbal','Margem Sul','L'),(26,'Poceirão · Bombel · Vendas Novas · Águas de Moura · Praias-Sado','Poceirão · V. Novas','S'),(27,'Alentejo · Casa Branca · Évora · Beja · Ourique','Alentejo','S'),
-(28,'Linha do Sul · Grândola · Ermidas-Sado · Sines · Funcheira','Sul · Sines','S'),(29,'Linha do Algarve · Tunes · Lagos · Faro · Vila Real de Santo António','Algarve','S')]
+(28,'Linha do Sul · Pinheiro · Grândola · Ermidas-Sado · Sines','Sul · Sines','S'),(29,'Linha do Algarve · Tunes · Lagos · Faro · Vila Real de Santo António','Algarve','S'),
+(30,'Linha do Sul · Funcheira · Amoreiras-Odemira · Santa Clara-Sabóia · São Marcos · Messines-Alte · até Tunes','Funcheira · Tunes','S'),(31,'Linha da Beira Baixa · Alcains · Fundão · Covilhã · Belmonte · até à Guarda','Fundão · Covilhã','L'),
+(32,'Elvas · Ajuda · linha nova de Évora · São Miguel de Machede · Bencatel','Elvas · linha nova','L')]
 REG={'P':'CCO Porto','L':'CCO Lisboa','S':'CCO Setúbal'}
 s=s[:i]+',\n'.join("    %d: { name: '%s', short: '%s', reg: '%s', auto: true }"%(n,a,b,REG[c]) for n,a,b,c in D)+' },\n'+s[j:]
 # quadruple track: which pair a train belongs to

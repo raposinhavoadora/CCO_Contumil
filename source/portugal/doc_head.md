@@ -1,12 +1,12 @@
 # Portugal 2028: what is real and what is assumed
 
-301 stations, 14 junctions and 262 halts. The part north of Aveiro is the same as in the CCO Contumil 2028 page, so corrections apply to both.
+302 stations, 14 junctions and 261 halts. The part north of Aveiro is the same as in the CCO Contumil 2028 page, so corrections apply to both.
 
 ## Taken from the documents
 
 - **Stations, tracks, usable lengths and platform lengths:** IP Diretório da Rede 2028 (Anexo 2.3.3). Every length was compared with the document by a script. The exceptions are listed under "Invented lengths".
 - **Single, double and multiple track, and top speeds:** the maps in Anexos 2.3.1 and 2.3.7. The Évora – Elvas speeds and the Elvas junctions come from section 2.3.7.
-- **Control centres:** the annex that assigns each station to CCO Porto, Lisboa or Setúbal. The split into 29 desks is invented.
+- **Control centres:** the annex that assigns each station to CCO Porto, Lisboa or Setúbal. The split into 32 desks is invented.
 - **Kilometre points:** the line diagrams on Portuguese Wikipedia, checked against CP's running times.
 - **Passenger trains:** CP's timetable valid from 13 December 2026, with real numbers and times. Exceptions: Cascais (8 November 2026), Algarve (19 July 2026), Vouga (December 2025) and Sado (December 2024) are the newest CP publishes.
 
@@ -25,6 +25,17 @@
 
 The times of these trains are invented, fitted around CP's trains.
 
+## Extra trains on the quieter lines
+
+Between 41 and 53 trains per shift are invented to give the quieter lines more to do. They are fitted in last. One that would wait more than 12 minutes at crossings (freight: 25), or fill a station that others need, does not run.
+
+- **InterRegional:** Setúbal – Faro.
+- **Regional:** Funcheira – Faro, Faro – Vila Real de Santo António, Lagos – Tunes, Pinhal Novo – Évora, Casa Branca – Beja, Vendas Novas – Setil, Entroncamento – Elvas, Entroncamento – Castelo Branco, Castelo Branco – Guarda, Guarda – Vilar Formoso, Coimbra-B – Mangualde, Mira Sintra-Meleças – Caldas da Rainha, Caldas da Rainha – Figueira da Foz.
+- **Vouga:** one round trip Sernada – Oliveira de Azeméis, which CP serves by taxi.
+- **Freight:** fuel Sines – Loulé, containers Entroncamento – Badajoz by the Linha do Leste, and more containers, cement and wood.
+
+They are numbered 9200 to 9501, and 54011 to 79008 for freight. The Linha do Norte, Minho, Cintura, Sintra and Cascais lines get no extra passenger trains, because they are full.
+
 ## Assumptions (corrections welcome)
 
 1. **Points.** The document gives track lengths, not where the points are. The tables below show which tracks connect to which line at each end.
@@ -39,16 +50,18 @@ The times of these trains are invented, fitted around CP's trains.
 10. **Sines.** The document has no passenger platforms, so a two-track station is added.
 11. **Praias do Sado-A.** A single-platform track where the Sado trains turn, beside the freight line.
 12. **Junction capacity.** Three connections are drawn as their own single track for part of the way, although in reality they share a track with the main line: Xabregas – Santa Apolónia, the Beiras curve – Cerdeira, and Torre Vã – Ourique.
-13. **Overtaking.** Outside Espinho – Nine there is no two-way running. Slow trains wait in a loop while a faster one passes.
-14. **Night train length.** 180 m for Valença – Vila Real de Santo António, because Olhão and Tavira have short tracks.
-15. **Freight.** The flows are real ones (Sines, Leixões, Vilar Formoso, Neves Corvo, cement, steel, paper, cars), but numbers, times and lengths are invented. Longest train: 600 m.
-16. **Rescue units.** 17 invented bases.
-17. **Extra trains that did not fit.** The added services in the table above always run, as do the InterRegionais and Braga – Viana trains. A few extra urban, cruise and freight trains with no reasonable path do not run in some shifts.
+13. **Rio Tinto.** The document lists it as a halt with two tracks. With four tracks it is an invented station, with 500 m tracks and crossovers at both ends, so that trains can change track between Contumil and Ermesinde.
+14. **Overtaking.** Outside Espinho – Nine there is no two-way running. Slow trains wait in a loop while a faster one passes.
+15. **Night train length.** 180 m for Valença – Vila Real de Santo António, because Olhão and Tavira have short tracks.
+16. **Freight.** The flows are real ones (Sines, Leixões, Vilar Formoso, Neves Corvo, cement, steel, paper, cars), but numbers, times and lengths are invented. Longest train: 600 m.
+17. **Rescue units.** 17 invented bases.
+18. **Extra trains that did not fit.** The added services in the table above always run, as do the InterRegionais and Braga – Viana trains. A few extra urban, cruise and freight trains with no reasonable path do not run in some shifts.
 
 The assumptions for the north (Minho, Douro, Vouga, Leixões) are in [the list for the northern version](../2028/ASSUMPTIONS.md).
 
 ## Invented lengths
 
+- Rio Tinto (500 m).
 - Campolide-A (300 m), Taveiro (300 m), Pedra Furada and Jerumelo (250 m): the document gives platforms but no usable track length.
 - Cascais tracks L3 to L5: the document gives a length only for one track.
 - Sines, Praias do Sado-A, Chelas terminal (lengths taken from Roma-Areeiro's service tracks), Torre Vã and the 14 junctions.

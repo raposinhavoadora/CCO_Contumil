@@ -10,7 +10,7 @@ These are games. They have no connection to IP or CP.
 
 # The 2028 version
 
-- **Network:** 86 stations and 108 halts, from Aveiro to Valença, Braga, Guimarães, Leixões, the whole Douro line and the Vouga (metre gauge), with the track and platform lengths of the Diretório da Rede.
+- **Network:** 87 stations and 107 halts, from Aveiro to Valença, Braga, Guimarães, Leixões, the whole Douro line and the Vouga (metre gauge), with the track and platform lengths of the Diretório da Rede.
 - **Added to the real network:** the Douro line reopened from Pocinho to Barca d'Alva; four tracks between Contumil and Ermesinde (two for the Minho, two for the Douro); and two-way signalling on every track (*via banalizada*) from Espinho to Nine, including São Bento, so a fast train can overtake on the opposite track.
 - **Services:** CP's timetable, plus Gaia – Barcelos, Braga – Viana, InterRegionais Guimarães – Viana, Pocinho – Valença and Braga – Vigo, Douro cruise specials, historic trains and freight. Trains reverse at Ermesinde, Lousado and Nine where there is no direct curve.
 - **Desks:** eleven, each manual or automatic (ARS), with Socorro units at Contumil, Ovar, Nine, Viana do Castelo, Régua and Sernada.
@@ -20,10 +20,10 @@ What is real and what is assumed, station by station: [2028/ASSUMPTIONS.md](2028
 
 # The Portugal version
 
-- **Network:** 301 stations and 262 halts, from Valença to Vila Real de Santo António, in the detail of the Diretório da Rede. It includes the new Évora – Elvas line and, reopened for the game, Beja – Ourique and Pocinho – Barca d'Alva.
-- **Services:** CP's timetable from 13 December 2026, the Lisboa suburban lines, Fertagus and freight, between 311 and 574 trains a shift.
+- **Network:** 302 stations and 261 halts, from Valença to Vila Real de Santo António, in the detail of the Diretório da Rede. It includes the new Évora – Elvas line and, reopened for the game, Beja – Ourique and Pocinho – Barca d'Alva.
+- **Services:** CP's timetable from 13 December 2026, the Lisboa suburban lines, Fertagus and freight, plus invented extra trains on the quieter lines: between 354 and 615 trains a shift.
 - **Added services:** Intercidades Lisboa – Évora – Elvas, Sines – Lisboa, Elvas – Porto and Évora – Porto; night trains Lisboa – Madrid and Valença – Vila Real de Santo António; the Sud Express, whose Lisboa and Porto parts join and divide at Guarda; and regionals Elvas – Évora – Beja – Faro.
-- **Desks:** 29, grouped under CCO Porto, CCO Lisboa and CCO Setúbal, each manual or automatic, with 17 Socorro bases.
+- **Desks:** 32, grouped under CCO Porto, CCO Lisboa and CCO Setúbal, each manual or automatic, with 17 Socorro bases.
 - **Shifts:** Tuesday 05:30–10:00, Saturday 07:00–11:30, Friday 16:30–21:00 and Friday night 20:30–01:30.
 
 What is real and what is assumed, station by station: [portugal/ASSUMPTIONS.md](portugal/ASSUMPTIONS.md).
@@ -72,7 +72,7 @@ The 2030 timetables are invented and the layout is schematic, but they follow th
 | Stations, tracks and lines, northern page | `north/net_body.js` |
 | Signalling, trains and automatic dispatching | `*/eng28.js`; national changes in `portugal/pnat.py` and `hold.js` |
 | CP trains | `*/cpdata.json`; national from `portugal/gentt2.py`, then the northern part is cut out by `north/northcut.py` |
-| Added trains and freight | `north/tt_body.js`; `portugal/south_tt.js` and `goods.js` |
+| Added trains and freight | `north/tt_body.js`; `portugal/south_tt.js`, `goods.js` and `more_tt.js` (extra trains on the quieter lines) |
 | Drawing, panels and texts | `*/ren28.js`, `*/ui28.js`, `*/shell28.html`; national changes in `portugal/pren2.py`, `pui2.py` and `help.html` |
 
 To test a shift without a browser, from `source/north` or `source/portugal` after a build: `node msim.js wk 1 3` runs the weekday shift with breakdowns and random seed 3 (`wk`, `sat`, `fri`, and `ngt` in the national version) and prints punctuality, delays and any stuck trains.

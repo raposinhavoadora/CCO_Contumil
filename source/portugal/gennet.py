@@ -49,6 +49,8 @@ def typ(t,rs,tops=()):
     W={'D':D,'S':S,'E':None}[t[0]]; E={'D':D,'S':S,'E':None}[t[1]]
     order=[r for r in rs if r[0] in tops]+[r for r in rs if r[0]=='I']+[r for r in rs if r[0]=='II']+[r for r in rs if r[0] not in tops and r[0] not in('I','II')]
     return order,W,E
+# long lines shared out between desks, so that each desk fits on the screen with its signals visible
+SPLIT={**dict.fromkeys(('FUN','AMO','LZN','SCS','SMC','MSS'),30),**dict.fromkeys(('ACN','LDS','CNV','VPZ','FDA','TTS','COV','BMT','JBE'),31),**dict.fromkeys(('SMM','BNC','AJU','JEV','JEL','ELV'),32)}
 def st(ID,name,km,desk,key=None,t='DD',h=0,gap=None,vt=None,w=None,y='YN',tops=(),rs=None,o='',**k):
     rs=rs or roads(key or name,tops=tops,**k)
     order,W,E=typ(t,rs,tops)
@@ -60,12 +62,12 @@ def st(ID,name,km,desk,key=None,t='DD',h=0,gap=None,vt=None,w=None,y='YN',tops=(
     q.append('vt: %d'%(vt or 90))
     q.append('W: [%s]'%(W or '')); q.append('E: [%s]'%(E or ''))
     if o: q.append(o)
-    emit("  put(%s, %s, '%s', '%s', %s, %d, %s, { %s });"%((40+56*h) if gap is None else gap,y,ID,name.replace("'","’"),km,desk,js_roads(order),', '.join(q)))
+    emit("  put(%s, %s, '%s', '%s', %s, %d, %s, { %s });"%((40+56*h) if gap is None else gap,y,ID,name.replace("'","’"),km,SPLIT.get(ID,desk),js_roads(order),', '.join(q)))
     ST.append(ID)
 def raw(ID,name,km,desk,y,gap,rs,o):
     if isinstance(gap,int) and gap<12: gap=40+56*gap
     rs=[(q+['M' if q[0] in('I','II') else ''])[:4] if len(q)==3 else q for q in rs]
-    emit("  put(%s, %s, '%s', '%s', %s, %d, %s, { %s });"%(gap,y,ID,name,km,desk,js_roads(rs) if isinstance(rs,list) else rs,o)); ST.append(ID)
+    emit("  put(%s, %s, '%s', '%s', %s, %d, %s, { %s });"%(gap,y,ID,name,km,SPLIT.get(ID,desk),js_roads(rs) if isinstance(rs,list) else rs,o)); ST.append(ID)
 LINES=[]
 def ln(kind,a,b,v,halts=(),o=''):
     H='['+', '.join("['%s', %s]"%(n,k) for n,k in halts)+']'
